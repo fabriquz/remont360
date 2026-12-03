@@ -1,0 +1,23 @@
+{
+  "name": "remont360",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:up": "docker compose up -d",
+    "db:migrate": "pnpm --filter @remont360/db migrate:dev",
+    "db:seed": "pnpm --filter @remont360/db seed",
+    "db:reset": "pnpm --filter @remont360/db reset"
+  },
+  "devDependencies": {
+    "turbo": "2.11.13",
+    "typescript": "5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["@prisma/client", "@prisma/engines", "prisma", "esbuild", "@nestjs/core", "sharp", "unrs-resolver"]
+  }
+}

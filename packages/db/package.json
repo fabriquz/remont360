@@ -1,0 +1,23 @@
+{
+  "name": "@remont360/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PostgreSQL şeması (Prisma) ve örnek veri seti",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" } },
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "prisma generate && tsup src/index.ts --format esm,cjs --dts --clean --external @prisma/client",
+    "typecheck": "prisma generate && tsc --noEmit",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "seed": "tsx prisma/seed.ts",
+    "reset": "prisma migrate reset --force"
+  },
+  "prisma": { "seed": "tsx prisma/seed.ts" },
+  "dependencies": { "@prisma/client": "6.19.3" },
+  "devDependencies": { "prisma": "6.19.3", "tsup": "8.5.0", "tsx": "4.20.3", "typescript": "5.9.3", "@remont360/shell": "workspace:*" }
+}

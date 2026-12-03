@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "tagline": "Ta'miringiz shaffof, pulingiz xavfsiz"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "today": "Bugun",
+    "panel": "Panel",
+    "messages": "Xabarlar",
+    "profile": "Profil",
+    "project": "Loyiham",
+    "payments": "To'lovlar",
+    "report": "Hisobot",
+    "projects": "Loyihalar",
+    "pending": "Kutilmoqda",
+    "users": "Foydalanuvchilar"
+  },
+  "groups": {
+    "CUSTOMER": "Mijoz",
+    "CONTRACTOR": "Ijrochi",
+    "MANAGEMENT": "Boshqaruv",
+    "SUPPLIER": "Yetkazib beruvchi"
+  },
+  "permissions": {
+    "customer.owner": "Uy egasi",
+    "customer.viewReports": "Hisobotlarni ko'radi",
+    "customer.viewBudget": "Byudjetni ko'radi",
+    "customer.approveStage": "Bosqichni tasdiqlaydi",
+    "contractor.lead": "Brigada boshlig'i",
+    "contractor.worker": "Usta",
+    "mgmt.control": "Nazorat",
+    "mgmt.finance": "Moliya",
+    "mgmt.admin": "Admin",
+    "supplier.member": "Yetkazib beruvchi"
+  },
+  "stages": {
+    "KARASUV": "Karasuv",
+    "ROUGH": "Qora ishlar",
+    "MEYMONXONA": "Mehmonxona",
+    "PAINT": "Bo'yoq va bezak",
+    "TURNKEY": "Kalit topshirish"
+  },
+  "status": {
+    "done": "Tugallandi",
+    "waiting": "Tasdig'ingizni kutmoqda",
+    "active": "Davom etmoqda",
+    "dispute": "Nizo",
+    "planned": "Navbatda",
+    "paid": "To'langan"
+  },
+  "login": {
+    "title": "Kirish",
+    "subtitle": "Demo hisoblardan birini tanlang",
+    "demoNote": "Bu demo o'rnatma. Barcha ismlar va raqamlar namunaviy.",
+    "continue": "Davom etish",
+    "phoneSoon": "Telefon va SMS kod orqali kirish keyingi bosqichda (M1) qo'shiladi."
+  },
+  "home": {
+    "greeting": "Salom",
+    "approveCta": "Ko'rish va tasdiqlash",
+    "stageDone": "{stage} tugadi",
+    "waitingApproval": "Tasdig'ingizni kutmoqda",
+    "budget": "Byudjet",
+    "inBank": "Bankda xavfsiz",
+    "paid": "To'langan",
+    "pending": "Tasdiq kutilmoqda",
+    "remaining": "Bankda qolgan",
+    "total": "Umumiy byudjet",
+    "todayReport": "Bugungi hisobot",
+    "schedule": "Jadval",
+    "next": "Keyingisi",
+    "target": "Maqsad",
+    "stagesOf": "{done} / {total} bosqich",
+    "uploadReport": "Hisobot yuklash",
+    "noReportYet": "Bugun hali hisobot yo'q",
+    "todayTasks": "Bugungi ishlar",
+    "myProjects": "Loyihalarim",
+    "myPayments": "To'lovlarim",
+    "activeProjects": "{count} faol loyiha",
+    "yourPermissions": "Ruxsatlaringiz",
+    "qualityQueue": "Sifat tasdig'i",
+    "payoutQueue": "To'lov topshirig'i",
+    "noProject": "Hali loyihangiz yo'q",
+    "sample": "Namunaviy ma'lumot"
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Til",
+    "theme": "Ko'rinish",
+    "themeLight": "Yorug'",
+    "themeDark": "Qorong'i",
+    "themeSystem": "Telefonga ko'ra",
+    "logout": "Chiqish",
+    "permissions": "Ruxsatlarim"
+  },
+  "soon": {
+    "title": "Bu bo'lim tez orada",
+    "body": "Bu ekran o'z moduli bilan keladi."
+  },
+  "modules": {
+    "foundation": "Asos"
+  }
+}

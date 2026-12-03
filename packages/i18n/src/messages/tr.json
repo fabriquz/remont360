@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "tagline": "Tadilatınız şeffaf, paranız güvende"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "today": "Bugün",
+    "panel": "Panel",
+    "messages": "Mesajlar",
+    "profile": "Profil",
+    "project": "Projem",
+    "payments": "Ödemeler",
+    "report": "Rapor",
+    "projects": "Projeler",
+    "pending": "Bekleyenler",
+    "users": "Kullanıcılar"
+  },
+  "groups": {
+    "CUSTOMER": "Müşteri",
+    "CONTRACTOR": "Uygulayıcı",
+    "MANAGEMENT": "Yönetim",
+    "SUPPLIER": "Tedarikçi"
+  },
+  "permissions": {
+    "customer.owner": "Ev sahibi",
+    "customer.viewReports": "Raporları görür",
+    "customer.viewBudget": "Bütçeyi görür",
+    "customer.approveStage": "Aşamayı onaylar",
+    "contractor.lead": "Ekip lideri",
+    "contractor.worker": "Usta",
+    "mgmt.control": "Kontrol",
+    "mgmt.finance": "Finans",
+    "mgmt.admin": "Admin",
+    "supplier.member": "Tedarikçi"
+  },
+  "stages": {
+    "KARASUV": "Karasuv",
+    "ROUGH": "Kaba İnşaat",
+    "MEYMONXONA": "Meymonxona",
+    "PAINT": "Boya ve Dekorasyon",
+    "TURNKEY": "Anahtar Teslim"
+  },
+  "status": {
+    "done": "Tamamlandı",
+    "waiting": "Onayınızı bekliyor",
+    "active": "Devam ediyor",
+    "dispute": "Anlaşmazlık",
+    "planned": "Sırada",
+    "paid": "Ödendi"
+  },
+  "login": {
+    "title": "Giriş",
+    "subtitle": "Demo hesaplardan birini seçin",
+    "demoNote": "Bu bir demo kurulumdur. Tüm isimler ve rakamlar örnek veridir.",
+    "continue": "Devam",
+    "phoneSoon": "Telefon ve SMS kodu ile giriş bir sonraki adımda (M1) gelir."
+  },
+  "home": {
+    "greeting": "Merhaba",
+    "approveCta": "Bak ve onayla",
+    "stageDone": "{stage} bitti",
+    "waitingApproval": "Onayınızı bekliyor",
+    "budget": "Bütçe",
+    "inBank": "Bankada güvende",
+    "paid": "Ödendi",
+    "pending": "Onay bekliyor",
+    "remaining": "Bankada kalan",
+    "total": "Toplam bütçe",
+    "todayReport": "Bugünkü rapor",
+    "schedule": "Takvim",
+    "next": "Sıradaki",
+    "target": "Hedef",
+    "stagesOf": "{done} / {total} aşama",
+    "uploadReport": "Rapor yükle",
+    "noReportYet": "Bugün henüz rapor yok",
+    "todayTasks": "Bugünkü işler",
+    "myProjects": "Projelerim",
+    "myPayments": "Ödemelerim",
+    "activeProjects": "{count} aktif proje",
+    "yourPermissions": "İzinleriniz",
+    "qualityQueue": "Kalite onayı",
+    "payoutQueue": "Ödeme talimatı",
+    "noProject": "Henüz projeniz yok",
+    "sample": "Örnek veri"
+  },
+  "profile": {
+    "title": "Profil",
+    "language": "Dil",
+    "theme": "Görünüm",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Telefona göre",
+    "logout": "Çıkış yap",
+    "permissions": "İzinlerim"
+  },
+  "soon": {
+    "title": "Bu bölüm yakında",
+    "body": "Bu ekran kendi modülüyle gelecek."
+  },
+  "modules": {
+    "foundation": "Altyapı"
+  }
+}

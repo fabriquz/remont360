@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "tagline": "Transparent renovation, protected money"
+  },
+  "nav": {
+    "home": "Home",
+    "today": "Today",
+    "panel": "Panel",
+    "messages": "Messages",
+    "profile": "Profile",
+    "project": "My project",
+    "payments": "Payments",
+    "report": "Report",
+    "projects": "Projects",
+    "pending": "Pending",
+    "users": "Users"
+  },
+  "groups": {
+    "CUSTOMER": "Customer",
+    "CONTRACTOR": "Contractor",
+    "MANAGEMENT": "Management",
+    "SUPPLIER": "Supplier"
+  },
+  "permissions": {
+    "customer.owner": "Home owner",
+    "customer.viewReports": "Sees reports",
+    "customer.viewBudget": "Sees budget",
+    "customer.approveStage": "Approves stages",
+    "contractor.lead": "Team lead",
+    "contractor.worker": "Worker",
+    "mgmt.control": "Control",
+    "mgmt.finance": "Finance",
+    "mgmt.admin": "Admin",
+    "supplier.member": "Supplier"
+  },
+  "stages": {
+    "KARASUV": "Karasuv",
+    "ROUGH": "Rough works",
+    "MEYMONXONA": "Meymonxona",
+    "PAINT": "Paint and decor",
+    "TURNKEY": "Turnkey"
+  },
+  "status": {
+    "done": "Done",
+    "waiting": "Waiting for you",
+    "active": "In progress",
+    "dispute": "Dispute",
+    "planned": "Up next",
+    "paid": "Paid"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Pick a demo account",
+    "demoNote": "This is a demo installation. All names and amounts are sample data.",
+    "continue": "Continue",
+    "phoneSoon": "Phone and SMS code sign-in arrives in the next step (M1)."
+  },
+  "home": {
+    "greeting": "Hello",
+    "approveCta": "Review and approve",
+    "stageDone": "{stage} is finished",
+    "waitingApproval": "Waiting for your approval",
+    "budget": "Budget",
+    "inBank": "Safe in the bank",
+    "paid": "Paid",
+    "pending": "Awaiting approval",
+    "remaining": "Left in the bank",
+    "total": "Total budget",
+    "todayReport": "Today's report",
+    "schedule": "Schedule",
+    "next": "Next",
+    "target": "Target",
+    "stagesOf": "{done} / {total} stages",
+    "uploadReport": "Upload report",
+    "noReportYet": "No report yet today",
+    "todayTasks": "Today's tasks",
+    "myProjects": "My projects",
+    "myPayments": "My payments",
+    "activeProjects": "{count} active projects",
+    "yourPermissions": "Your permissions",
+    "qualityQueue": "Quality check",
+    "payoutQueue": "Payout orders",
+    "noProject": "You have no project yet",
+    "sample": "Sample data"
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "theme": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Match phone",
+    "logout": "Sign out",
+    "permissions": "My permissions"
+  },
+  "soon": {
+    "title": "Coming soon",
+    "body": "This screen arrives with its own module."
+  },
+  "modules": {
+    "foundation": "Foundation"
+  }
+}

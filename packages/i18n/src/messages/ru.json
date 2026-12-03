@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "tagline": "Прозрачный ремонт, деньги в безопасности"
+  },
+  "nav": {
+    "home": "Главная",
+    "today": "Сегодня",
+    "panel": "Панель",
+    "messages": "Сообщения",
+    "profile": "Профиль",
+    "project": "Мой проект",
+    "payments": "Платежи",
+    "report": "Отчёт",
+    "projects": "Проекты",
+    "pending": "Ожидают",
+    "users": "Пользователи"
+  },
+  "groups": {
+    "CUSTOMER": "Клиент",
+    "CONTRACTOR": "Исполнитель",
+    "MANAGEMENT": "Управление",
+    "SUPPLIER": "Поставщик"
+  },
+  "permissions": {
+    "customer.owner": "Владелец",
+    "customer.viewReports": "Видит отчёты",
+    "customer.viewBudget": "Видит бюджет",
+    "customer.approveStage": "Подтверждает этап",
+    "contractor.lead": "Бригадир",
+    "contractor.worker": "Мастер",
+    "mgmt.control": "Контроль",
+    "mgmt.finance": "Финансы",
+    "mgmt.admin": "Админ",
+    "supplier.member": "Поставщик"
+  },
+  "stages": {
+    "KARASUV": "Каркас (Karasuv)",
+    "ROUGH": "Черновые работы",
+    "MEYMONXONA": "Мехмонхона",
+    "PAINT": "Покраска и декор",
+    "TURNKEY": "Под ключ"
+  },
+  "status": {
+    "done": "Завершено",
+    "waiting": "Ждёт вашего подтверждения",
+    "active": "В работе",
+    "dispute": "Спор",
+    "planned": "В очереди",
+    "paid": "Оплачено"
+  },
+  "login": {
+    "title": "Вход",
+    "subtitle": "Выберите демо-аккаунт",
+    "demoNote": "Это демо-установка. Все имена и суммы — примеры.",
+    "continue": "Продолжить",
+    "phoneSoon": "Вход по телефону и SMS-коду появится на следующем шаге (M1)."
+  },
+  "home": {
+    "greeting": "Здравствуйте",
+    "approveCta": "Посмотреть и подтвердить",
+    "stageDone": "{stage}: готово",
+    "waitingApproval": "Ждёт вашего подтверждения",
+    "budget": "Бюджет",
+    "inBank": "В банке, в безопасности",
+    "paid": "Оплачено",
+    "pending": "Ждёт подтверждения",
+    "remaining": "Остаток в банке",
+    "total": "Общий бюджет",
+    "todayReport": "Сегодняшний отчёт",
+    "schedule": "График",
+    "next": "Следующий",
+    "target": "Цель",
+    "stagesOf": "{done} / {total} этапов",
+    "uploadReport": "Загрузить отчёт",
+    "noReportYet": "Сегодня отчёта ещё нет",
+    "todayTasks": "Работы на сегодня",
+    "myProjects": "Мои проекты",
+    "myPayments": "Мои выплаты",
+    "activeProjects": "Активных проектов: {count}",
+    "yourPermissions": "Ваши права",
+    "qualityQueue": "Проверка качества",
+    "payoutQueue": "Платёжные поручения",
+    "noProject": "У вас пока нет проекта",
+    "sample": "Пример данных"
+  },
+  "profile": {
+    "title": "Профиль",
+    "language": "Язык",
+    "theme": "Оформление",
+    "themeLight": "Светлое",
+    "themeDark": "Тёмное",
+    "themeSystem": "Как в телефоне",
+    "logout": "Выйти",
+    "permissions": "Мои права"
+  },
+  "soon": {
+    "title": "Раздел скоро появится",
+    "body": "Этот экран придёт вместе со своим модулем."
+  },
+  "modules": {
+    "foundation": "Основа"
+  }
+}

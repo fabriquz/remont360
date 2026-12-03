@@ -1,0 +1,435 @@
+// remont360 veri modeli (iskelet).
+// Her şey Proje etrafında döner; para, rapor ve onay kayıtları bir Aşamaya bağlanır.
+// Para tutarları tam sayı (so'm) ve para birimiyle saklanır.
+// Modüller kendi başlıklarında bu şemayı geliştirir.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserGroup {
+  CUSTOMER
+  CONTRACTOR
+  MANAGEMENT
+  SUPPLIER
+}
+
+enum Locale {
+  uz
+  ru
+  en
+  tr
+}
+
+enum VerificationStatus {
+  REGISTERED
+  DOCUMENTS_APPROVED
+  VERIFIED
+}
+
+enum OrganizationKind {
+  CONTRACTOR_TEAM
+  SUPPLIER
+  OPERATOR
+}
+
+enum ProjectStatus {
+  DRAFT
+  WAITING_BIDS
+  CONTRACTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum StageKind {
+  KARASUV
+  ROUGH
+  MEYMONXONA
+  PAINT
+  TURNKEY
+}
+
+enum StageStatus {
+  PLANNED
+  ACTIVE
+  SUBMITTED
+  QUALITY_APPROVED
+  CUSTOMER_APPROVED
+  PAID
+  DISPUTED
+}
+
+enum TargetEvent {
+  TOY
+  RAMAZAN_HAYIT
+  KURBAN_HAYIT
+  MOVE_IN
+  NONE
+}
+
+enum StylePreset {
+  MODERN
+  CLASSIC
+  MEYMONXONA
+  UNDECIDED
+}
+
+enum PackageTier {
+  ECONOMY
+  STANDARD
+  PREMIUM
+}
+
+enum MediaKind {
+  PHOTO
+  VIDEO
+  DOCUMENT
+}
+
+enum TxKind {
+  DEPOSIT
+  RELEASE
+  REFUND
+  PENALTY
+}
+
+enum ApprovalKind {
+  QUALITY
+  CUSTOMER
+  FINANCE
+}
+
+enum ApprovalDecision {
+  APPROVED
+  REJECTED
+}
+
+enum DisputeStatus {
+  OPEN
+  RESOLVED
+}
+
+enum BidStatus {
+  SUBMITTED
+  ACCEPTED
+  REJECTED
+}
+
+enum NotificationChannel {
+  PUSH
+  SMS
+  TELEGRAM
+}
+
+model User {
+  id           String             @id @default(cuid())
+  phone        String             @unique
+  name         String
+  locale       Locale             @default(uz)
+  group        UserGroup
+  verification VerificationStatus @default(REGISTERED)
+  /// Yalnızca yönetim grubunda: platform düzeyindeki izinler (mgmt.control, mgmt.finance, mgmt.admin)
+  platformPermissions String[]    @default([])
+  isDemo       Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  memberships    ProjectMember[]
+  orgMemberships OrganizationMember[]
+  ownedProjects  Project[]            @relation("ProjectOwner")
+  reports        DailyReport[]
+  approvals      Approval[]
+  messages       Message[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+}
+
+model Organization {
+  id        String           @id @default(cuid())
+  name      String
+  kind      OrganizationKind
+  verified  Boolean          @default(false)
+  rating    Float?
+  createdAt DateTime         @default(now())
+
+  members OrganizationMember[]
+  bids    Bid[]
+  reviews Review[]
+}
+
+model OrganizationMember {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  isLead         Boolean      @default(false)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+}
+
+/// Kullanıcının bir projedeki izinleri. Yetki her zaman proje kapsamında kontrol edilir.
+model ProjectMember {
+  id          String   @id @default(cuid())
+  projectId   String
+  userId      String
+  permissions String[]
+  invitedById String?
+  createdAt   DateTime @default(now())
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  ownerId     String
+  title       String
+  district    String
+  address     String?
+  rooms       String
+  areaM2      Int
+  style       StylePreset   @default(UNDECIDED)
+  tier        PackageTier   @default(STANDARD)
+  targetEvent TargetEvent   @default(NONE)
+  targetDate  DateTime?
+  status      ProjectStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  owner    User            @relation("ProjectOwner", fields: [ownerId], references: [id])
+  members  ProjectMember[]
+  roomList Room[]
+  bids     Bid[]
+  contract Contract?
+  escrow   EscrowAccount?
+  threads  MessageThread[]
+  reviews  Review[]
+}
+
+model Room {
+  id        String  @id @default(cuid())
+  projectId String
+  name      String
+  areaM2    Int?
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Bid {
+  id             String       @id @default(cuid())
+  projectId      String
+  organizationId String
+  amount         BigInt
+  currency       String       @default("UZS")
+  durationDays   Int
+  /// Aşama başına tutar dağılımı: { "KARASUV": 41000000, ... }
+  stageSplit     Json
+  status         BidStatus    @default(SUBMITTED)
+  createdAt      DateTime     @default(now())
+  project        Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  contract       Contract?
+}
+
+model Contract {
+  id                String   @id @default(cuid())
+  projectId         String   @unique
+  bidId             String   @unique
+  targetDate        DateTime
+  dailyPenaltyUZS   BigInt   @default(0)
+  signedAt          DateTime @default(now())
+  project           Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  bid               Bid      @relation(fields: [bidId], references: [id])
+  stages            Stage[]
+}
+
+model Stage {
+  id              String      @id @default(cuid())
+  contractId      String
+  kind            StageKind
+  order           Int
+  budget          BigInt
+  status          StageStatus @default(PLANNED)
+  plannedStart    DateTime?
+  plannedEnd      DateTime?
+  actualStart     DateTime?
+  actualEnd       DateTime?
+  contract        Contract    @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  checklist       ChecklistItem[]
+  reports         DailyReport[]
+  receipts        Receipt[]
+  payoutRequests  PayoutRequest[]
+  disputes        Dispute[]
+
+  @@unique([contractId, kind])
+}
+
+model ChecklistItem {
+  id      String  @id @default(cuid())
+  stageId String
+  title   String
+  order   Int
+  done    Boolean @default(false)
+  stage   Stage   @relation(fields: [stageId], references: [id], onDelete: Cascade)
+}
+
+model DailyReport {
+  id          String   @id @default(cuid())
+  stageId     String
+  authorId    String
+  note        String?
+  progressPct Int
+  createdAt   DateTime @default(now())
+  stage       Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  author      User     @relation(fields: [authorId], references: [id])
+  media       Media[]
+}
+
+model Media {
+  id            String       @id @default(cuid())
+  kind          MediaKind
+  storageKey    String
+  label         String?
+  takenAt       DateTime?
+  lat           Float?
+  lng           Float?
+  dailyReportId String?
+  receiptId     String?
+  dailyReport   DailyReport? @relation(fields: [dailyReportId], references: [id], onDelete: Cascade)
+  receipt       Receipt?     @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+}
+
+model Receipt {
+  id        String   @id @default(cuid())
+  stageId   String
+  supplier  String
+  amount    BigInt
+  currency  String   @default("UZS")
+  items     Json
+  createdAt DateTime @default(now())
+  stage     Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  media     Media[]
+}
+
+/// Projenin bütçe havuzu. Parayı banka tutar; platform yalnızca talimat ve kayıt tutar.
+model EscrowAccount {
+  id           String        @id @default(cuid())
+  projectId    String        @unique
+  bankRef      String?
+  currency     String        @default("UZS")
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+}
+
+model Transaction {
+  id        String        @id @default(cuid())
+  escrowId  String
+  kind      TxKind
+  amount    BigInt
+  stageId   String?
+  createdAt DateTime      @default(now())
+  escrow    EscrowAccount @relation(fields: [escrowId], references: [id], onDelete: Cascade)
+}
+
+model PayoutRequest {
+  id        String     @id @default(cuid())
+  stageId   String
+  amount    BigInt
+  createdAt DateTime   @default(now())
+  stage     Stage      @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  approvals Approval[]
+}
+
+model Approval {
+  id              String           @id @default(cuid())
+  payoutRequestId String
+  kind            ApprovalKind
+  decision        ApprovalDecision
+  byUserId        String
+  note            String?
+  createdAt       DateTime         @default(now())
+  payoutRequest   PayoutRequest    @relation(fields: [payoutRequestId], references: [id], onDelete: Cascade)
+  byUser          User             @relation(fields: [byUserId], references: [id])
+
+  @@unique([payoutRequestId, kind])
+}
+
+model Dispute {
+  id         String        @id @default(cuid())
+  stageId    String
+  openedById String
+  reason     String
+  status     DisputeStatus @default(OPEN)
+  decision   String?
+  createdAt  DateTime      @default(now())
+  stage      Stage         @relation(fields: [stageId], references: [id], onDelete: Cascade)
+}
+
+model MessageThread {
+  id        String    @id @default(cuid())
+  projectId String
+  title     String?
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  messages  Message[]
+}
+
+model Message {
+  id        String        @id @default(cuid())
+  threadId  String
+  authorId  String
+  body      String
+  createdAt DateTime      @default(now())
+  thread    MessageThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  author    User          @relation(fields: [authorId], references: [id])
+}
+
+model Notification {
+  id        String              @id @default(cuid())
+  userId    String
+  channel   NotificationChannel
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime            @default(now())
+  user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id             String       @id @default(cuid())
+  projectId      String
+  organizationId String
+  score          Int
+  comment        String?
+  createdAt      DateTime     @default(now())
+  project        Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+/// Standart aşama ve checklist şablonları (yönetim panelinden düzenlenir).
+model Template {
+  id        String    @id @default(cuid())
+  stageKind StageKind
+  items     String[]
+  locale    Locale    @default(uz)
+}
+
+/// Silinemeyen denetim kaydı: para, onay ve izin değişiklikleri.
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String
+  data      Json?
+  createdAt DateTime @default(now())
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+}
