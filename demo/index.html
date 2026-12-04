@@ -1909,7 +1909,7 @@ window.R360_OWN_D={
 "NASIL ÇALIŞIR":["QANDAY ISHLAYDI","КАК ЭТО РАБОТАЕТ","HOW IT WORKS"],"PAKETLER":["PAKETLAR","ПАКЕТЫ","PACKAGES"],"KİMLER İÇİN":["KIMLAR UCHUN","ДЛЯ КОГО","WHO IT'S FOR"],"Kimler için?":["Kimlar uchun?","Для кого?","Who is it for?"],
 "Nasıl çalışır":["Qanday ishlaydi","Как это работает","How it works"],"Başla":["Boshlash","Начать","Start"],
 "Paranın tamamı bankada görünür":["Pulning hammasi bankda ko'rinadi","Вся сумма видна в банке","The full amount is visible in the bank"],"Tüm işler tek planla":["Barcha ishlar bitta reja bilan","Все работы одним планом","All jobs in one plan"],"Kalan işler para görününce açılır":["Qolgan ishlar pul ko'ringach ochiladi","Остальные работы откроются, когда появятся деньги","Remaining jobs open when the money shows"],"Aynı garanti, aynı kalite kontrolü":["O'sha kafolat, o'sha sifat nazorati","Та же гарантия, тот же контроль","Same warranty, same quality control"],
-"Hızlı işlemler":["Tezkor amallar","Быстрые действия","Quick actions"],"Bankada güvende":["Bankda xavfsiz","Под защитой банка","Safe in the bank"],"Onayınızda":["Tasdig'ingizda","Ждёт вас","Awaiting you"],"Onaylayınca banka partnere öder":["Tasdiqlasangiz bank hamkorga to'laydi","После подтверждения банк платит партнёру","Approve and the bank pays the partner"],"Elektrik tesisatı bitti":["Elektr tarmog'i tugadi","Электропроводка готова","Electrical wiring done"],"Eşyanızı krediyle alın":["Jihozni kreditga oling","Мебель в кредит","Buy furnishing on credit"],"Paranız bankada bekler":["Pulingiz bankda turadi","Деньги ждут в банке","Your money waits in the bank"],"Akışı kendiniz deneyin":["O'zingiz sinab ko'ring","Попробуйте сами","Try it yourself"],
+"Hızlı işlemler":["Tezkor amallar","Быстрые действия","Quick actions"],"Belgelerim":["Hujjatlarim","Мои документы","My documents"],"Remont15 ve esnek tadilat":["Remont15 va moslashuvchan ta'mir","Remont15 и гибкий ремонт","Remont15 and flexible renovation"],"Tapu, sözleşme, dekont, garanti":["Kadastr, shartnoma, kvitansiya, kafolat","Право собственности, договор, квитанция, гарантия","Deed, contract, receipt, warranty"],"Ödemeler, kredi, sigorta":["To'lovlar, kredit, sug'urta","Платежи, кредит, страхование","Payments, loan, insurance"],"Garanti belgeleri, arıza bildir":["Kafolat hujjatlari, nosozlik xabari","Гарантии, сообщить о неисправности","Warranties, report a fault"],"Size özel bildirimler":["Sizga oid bildirishnomalar","Ваши уведомления","Your notifications"],"Sık sorulanlar, canlı destek":["Ko'p so'raladigan savollar, jonli yordam","Частые вопросы, живая поддержка","FAQ, live support"],"Onay, teminat, sigorta belgeleri":["Tasdiq, kafolat puli, sug'urta hujjatlari","Одобрение, залог, страховые документы","Approval, collateral, insurance documents"],"Mülk sahiplerinin puanları":["Mulk egalari baholari","Оценки владельцев","Owner ratings"],"Mülk sahiplerinin gördüğü işler":["Mulk egalari ko'radigan ishlar","Работы, которые видят владельцы","Work owners see"],"Kapasite ve iş takvimi":["Quvvat va ish jadvali","Загрузка и график работ","Capacity and schedule"],"Bankada güvende":["Bankda xavfsiz","Под защитой банка","Safe in the bank"],"Onayınızda":["Tasdig'ingizda","Ждёт вас","Awaiting you"],"Onaylayınca banka partnere öder":["Tasdiqlasangiz bank hamkorga to'laydi","После подтверждения банк платит партнёру","Approve and the bank pays the partner"],"Elektrik tesisatı bitti":["Elektr tarmog'i tugadi","Электропроводка готова","Electrical wiring done"],"Eşyanızı krediyle alın":["Jihozni kreditga oling","Мебель в кредит","Buy furnishing on credit"],"Paranız bankada bekler":["Pulingiz bankda turadi","Деньги ждут в банке","Your money waits in the bank"],"Akışı kendiniz deneyin":["O'zingiz sinab ko'ring","Попробуйте сами","Try it yourself"],
 "8 adımda garantili remont":["8 qadamda kafolatli ta'mir","Ремонт с гарантией за 8 шагов","Guaranteed renovation in 8 steps"],
 "Tapu ya da noter onaylı yetki belgesi":["Kadastr hujjati yoki notarial ishonchnoma","Свидетельство или нотариальная доверенность","Title deed or notarised authority"],
 "Keşif yok, planınızı yüklersiniz":["O'lchov yo'q, rejangizni yuklaysiz","Без замера, вы загружаете план","No site visit, you upload your plan"],
@@ -3986,11 +3986,15 @@ function vProfile(){
   const ps=isPM(u)?["pm"]:u.group==="MANAGEMENT"?(u.perms||[]):[...new Set(myProjects(u).flatMap(p=>[...perms(p,u)]))].filter(x=>!["viewReports","viewBudget","approve"].includes(x)||u.group==="CUSTOMER"&&!myProjects(u).some(p=>p.members[u.id]?.includes("owner")));
   const fam=myProjects(u).filter(p=>p.members[u.id]?.includes("owner")).flatMap(p=>Object.entries(p.members).filter(([id])=>U(id).group==="CUSTOMER"&&id!==u.id).map(([id])=>({p,id})));
   return head(GROUP_TR[u.group]+(o?" · "+o.name:""),esc(u.name),`<span class="avatar" style="width:48px;height:48px;font-size:16px">${initials(u.name)}</span>`)+
+  (()=>{const hr=(a,i,t,sub)=>`<button class="k-row hrow" ${a}><span class="hic">${ic6(i)}</span><span class="k-t">${t}<small>${sub}</small></span>${ic6("chev")}</button>`;
+   const L=u.group==="CUSTOMER"?[['data-go="paket"',"r:paketler","Paketler","Remont15 ve esnek tadilat"],['data-go="docs"',"doc","Belgelerim","Tapu, sözleşme, dekont, garanti"],['data-go="finans"',"r:bankada-para","Finans","Ödemeler, kredi, sigorta"],['data-go="garanti"',"r:garanti-merkezi","Garanti merkezi","Garanti belgeleri, arıza bildir"],['data-act="go" data-r="notifs"',"r:bildirim","Bildirimler","Size özel bildirimler"],['data-go="destek"',"r:destek","Destek","Sık sorulanlar, canlı destek"]]
+    :u.group==="PARTNER"||u.group==="CONTRACTOR"?[['data-act="go" data-r="basvuru"',"r:onayli","Başvuru ve belgeler","Onay, teminat, sigorta belgeleri"],['data-act="go" data-r="ppuan"',"star","Puanım","Mülk sahiplerinin puanları"]].concat(PFM.allowed(u)?[['data-act="go" data-r="portfolyo"',"r:fotograf-rapor","Portfolyom","Mülk sahiplerinin gördüğü işler"]]:[]).concat(u.group==="CONTRACTOR"?[['data-act="go" data-r="kapasite"',"cal","Takvimim","Kapasite ve iş takvimi"]]:[]).concat([['data-act="go" data-r="notifs"',"r:bildirim","Bildirimler","Size özel bildirimler"],['data-act="go" data-r="destek"',"r:destek","Destek","Sık sorulanlar, canlı destek"]])
+    :[['data-act="go" data-r="notifs"',"r:bildirim","Bildirimler","Size özel bildirimler"]];
+   return `<section class="k-card hesap"><div class="k-ch"><div><b>Hesabım</b></div></div><div class="hgrid">${L.map(x=>hr(...x)).join("")}</div></section>`})()+
   `<div class="glass pad"><div class="label" style="margin:0">İZİNLERİM</div><div class="chips">${(u.group==="CUSTOMER"&&myProjects(u).some(p=>p.members[u.id]?.includes("owner"))?["owner"]:ps).map(x=>pill("acc",PERM_TR[x]||x)).join("")||pill("mut","–")}</div>${o?`<div class="kv"><span>Firma</span><b>${o.name} · ★ ${o.rating}</b></div>`:""}</div>`+
   (o&&o.kind==="design"?box("brush","Portfolyo","Mülk sahiplerinin gördüğü işler",tiles(["Meymonxona","Salon","Yatak odası","Mutfak","Banyo","Salon"],{style:"Meymonxona",color:"Doğal ahşap"}),{id:"pf"}):"")+
   (fam.length?box("users","Yetki verilen kişiler","Ne göreceğine siz karar verirsiniz",fam.map(({p,id})=>`<div class="kv"><b>${U(id).name}</b><span>${esc(p.title)}</span></div><div class="chips">${["viewReports","viewBudget","approve"].map(k=>`<button class="chip" data-act="famperm" data-p="${p.id}" data-u="${id}" data-k="${k}" aria-pressed="${p.members[id].includes(k)}">${PERM_TR[k]}</button>`).join("")}</div>`).join("")+hint("Değişiklik hemen geçerli olur. Aziz hesabıyla girip deneyebilirsiniz."),{open:true,id:"fam"}):"")+
-  (u.group==="PARTNER"||u.group==="CONTRACTOR"?`<section class="k-card"><div class="k-ch"><div><b>Hesabım</b></div></div>${kRow(null,"Başvuru ve belgeler","",null,"basvuru")}${kRow(null,"Puanım","",null,"ppuan")}${kRow(null,"Destek","",null,"destek")}</section>`:"")+
-  box("cog","Görünüm",{system:"Telefona göre",light:"Açık",dark:"Koyu"}[S.theme],`<div class="chips">${[["system","Telefona göre"],["light","Açık"],["dark","Koyu"]].map(([k,l])=>`<button class="chip" data-act="theme" data-v="${k}" aria-pressed="${S.theme===k}">${l}</button>`).join("")}</div>`,{id:"thm"})+
+
   box("globe","Dil",LANGS.find(x=>x[0]===(S.lang||"tr"))[2],`<div class="chips">${LANGS.map(([k,s,n])=>`<button class="chip" data-act="setlang" data-v="${k}" aria-pressed="${k===(S.lang||"tr")}">${n}</button>`).join("")}</div>${hint("Dil seçimi tüm ekranlara uygulanır. Demoda ana ekranlar çevrildi; gerçek sürümde tüm metinler uzman çevirisinden geçer.")}`,{id:"lng"})+
   `<div class="row2"><button class="btn ghost" data-act="logout">${ic("users")} Tür değiştir</button><button class="btn ghost" data-act="site">${ic("home")} Tanıtım sitesi</button></div>`;
 }
@@ -4043,13 +4047,13 @@ const ROUTES={
 };
 function applyTheme(){const r=document.documentElement;const a=ACCENTS[S.accent]||ACCENTS[0];r.style.setProperty("--acc-l",a[1]);r.style.setProperty("--acc-d",a[2]);if(S.theme==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme)}
 function render(keep){
-  applyTheme();document.documentElement.classList.toggle("r15d",!!(V.uid&&U(V.uid)));const root=document.getElementById("root");
+  applyTheme();{const li=!!(V.uid&&U(V.uid));document.documentElement.classList.toggle("r15d",li);if(li)document.documentElement.setAttribute("data-theme","light")}const root=document.getElementById("root");
   const open=keep?new Set([...document.querySelectorAll("details[data-k]")].filter(d=>d.open).map(d=>d.dataset.k)):null;
   const closed=keep?new Set([...document.querySelectorAll("details[data-k]")].filter(d=>!d.open).map(d=>d.dataset.k)):null;
   const y=window.scrollY;
   if(!V.uid||!U(V.uid)){root.innerHTML=viewLogin()+(V.toast?`<div class="toast" role="status">${esc(V.toast)}</div>`:"");document.documentElement.lang=S.lang||"tr";R360I18N.apply(root,S.lang);if(!keep)window.scrollTo(0,0);return}
   const u=me();const R=ROUTES[u.group];if(!R[V.route])V.route="home";
-  if(u.group==="CUSTOMER"&&!["profile","notifs"].includes(V.route)){root.innerHTML=`<div class="own">${OWNER.html()}</div>`+(V.toast?`<div class="toast" role="status">${esc(V.toast)}</div>`:"");document.documentElement.lang=S.lang||"tr";R360I18N.apply(root,S.lang);window.scrollTo({top:keep?y:0,behavior:"instant"});return}
+  if(u.group==="CUSTOMER"){root.innerHTML=`<div class="own">${["profile","notifs"].includes(V.route)?OWNER.html(`<div class="k6 r15in">${R[V.route]()}</div>`):OWNER.html()}</div>`+(V.toast?`<div class="toast" role="status">${esc(V.toast)}</div>`:"");document.documentElement.lang=S.lang||"tr";R360I18N.apply(root,S.lang);window.scrollTo({top:keep?y:0,behavior:"instant"});return}
   const items=nav();const navKey=V.route==="project"||V.route==="stage"?"projects":V.route==="wizard"?"home":V.route;
   const body=R[V.route]();const nU=unread(u);
   root.innerHTML=`<div class="app">
@@ -4375,7 +4379,7 @@ function navGroups(u=me()){
   if(u.group==="CUSTOMER")return [["Ana",[["home","Ana sayfa","blue"],["notifs","Bildirimler","orange"],["profile","Profil","gray"]]]];
   const old=navOld().map(([k,i,l],n)=>[k,l,CYC[n%CYC.length]]);
   if(u.group==="MANAGEMENT")return [["Ana",old],["Yönetim",[["satis","Satış takibi","violet",1],["onay","Partner onayları","green",1],["rapor","Komisyon raporu","orange",1],["paz","Pazarlama","pink",1],["sikayet","Destek talepleri","teal",1]]]];
-  const extra=(u.group==="CONTRACTOR"?[["kapasite","Takvimim","blue",1]]:[]).concat(PFM.allowed(u)?[["portfolyo","Portfolyom","violet",1]]:[]);
+  const extra=[];
   return [["",old.concat(extra)]]
 }
 function nav(){return navGroups().flatMap(g=>g[1]).map(([k,l])=>[k,OLDICON[k]||"list",l])}
@@ -4693,6 +4697,7 @@ return {view,strip,drawer,allowed,fill};
 
 ROUTES.PARTNER.portfolyo=PFM.view;ROUTES.CONTRACTOR.portfolyo=PFM.view;
 const __R=render,__LANG=()=>langBtn(),__LNG=()=>S.lang||"tr",__NAME=()=>esc(me().name),__FIRST=()=>esc(first(me().name)),__INI=()=>initials(me().name);
+window.__r15home=()=>{if(V.route==="profile"||V.route==="notifs")V.route="home"};
 const OWNER=(function(){
 
 const I={
@@ -4758,7 +4763,9 @@ const cartCount=pid=>{const c=cart(pid);return (c.mimar?1:0)+Object.keys(c.jobs)
 
 const toast=t=>{let T=document.getElementById("otoast");if(!T){T=document.createElement("div");T.id="otoast";document.body.appendChild(T)}T.textContent=(typeof L_==="function"?L_(t):t);T.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>T.classList.remove("on"),1800)};
 const head=(h,p)=>`<div class="ph"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div><span class="tag">ÖRNEK VERİ</span></div>`;
-const card=(h,sub,body,right="")=>`<section class="card"><div class="ch"><div><b>${h}</b>${sub?`<small>${sub}</small>`:""}</div>${right}</div>${body}</section>`;
+const CC=(()=>{try{return JSON.parse(localStorage.getItem("r15-cc")||"{}")}catch(e){return {}}})();
+const ckey=h=>String(h).replace(/<[^>]*>/g,"").replace(/["'&<>]/g,"").replace(/\d+/g,"#").trim().slice(0,60);
+const card=(h,sub,body,right="")=>{const k=ckey(h);return `<details class="card cc" data-ck="${k}" ${CC[k]?"":"open"}><summary class="ch"><div><b>${h}</b>${sub?`<small>${sub}</small>`:""}</div><span class="chr">${right}<span class="ccv">${ic("chev")}</span></span></summary>${body}</details>`};
 const row=(n,t,s,right,a)=>`<${a?"button":"div"} class="row" ${a||""}>${n!=null?`<span class="n">${n}</span>`:""}<span class="t">${t}${s?`<small>${s}</small>`:""}</span>${right||""}${a?ic("chev"):""}</${a?"button":"div"}>`;
 const alert=(k,t)=>`<div class="alert ${k}">${ic(k==="ok"?"ok":k==="info"?"info":"warn")}<div>${t}</div></div>`;
 const pill=(t,k="")=>`<span class="pill ${k}">${t}</span>`;
@@ -4857,8 +4864,7 @@ V.new=()=>{const c=S.pmc;const wm=S.ch.wm!=="0",we=S.ch.we!=="0",jsel=S.ch.jsel|
  `<div><button class="btn" ${ready?"":"disabled"} data-newprop="1">${ic("plus")}Mülkü ekle, yetki adımına geç</button></div>`};
 V.prop=()=>{const p=P();const si=SK.indexOf(p.step);
  return `<div class="phead"><div class="top2"><div><h1>${p.t}</h1><p>${p.k} · Proje yöneticisi: <b>${p.pm[0]}</b> (${p.pm[1].toLowerCase()})</p></div><div class="acts">${pill(p.done?"Teslim edildi":p.mode,p.done?"ok":"")}<button class="btn ghost sm" data-tab="sepet">${ic("cart")}Sepet · ${cartCount(S.pid)}</button></div></div>
-  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)">%${p.done?100:pct(p)}<span class="bar"><i style="width:${p.done?100:pct(p)}%"></i></span>${p.step==="takip"&&p.day?`${p.day}. gün / 15`:stepName(p)}</div>
-  ${(()=>{const ci=SK.indexOf(S.tab);if(ci<0)return "";const g=GROUPS.find(x=>x[2].includes(S.tab));const st=g[2].filter(k=>!skipStep(p,k)).map(k=>{const oi=SK.indexOf(k);return `<button class="chip" data-tab="${k}" aria-pressed="${S.tab===k}">${TABS.find(x=>x[0]===k)[1]}${oi<si||p.done?' ✓':''}</button>`}).join("");return `<div class="chips" style="margin:2px 0 -2px">${st}</div><div class="stepnav"><button class="btn ghost sm" ${ci?`data-tab="${bwd(p,SK[ci-1])}"`:"disabled"}>${ic("back")}Önceki</button><span style="font-size:13px;color:var(--muted);text-align:center"><span class="k-dot" style="display:inline-block;background:${g[1]};margin-right:6px"></span>${g[0]} · <b style="color:var(--fg)">${ci+1}. ${TABS.find(x=>x[0]===S.tab)[1]}</b></span><button class="btn ghost sm" ${ci<SK.length-1?`data-tab="${fwd(p,SK[ci+1])}"`:"disabled"}>Sonraki${ic("chev")}</button></div>`})()}</div>`+
+  ${(()=>{const ci=SK.indexOf(S.tab);const pg=`<span class="pmini">%${p.done?100:pct(p)}<span class="bar"><i style="width:${p.done?100:pct(p)}%"></i></span>${p.step==="takip"&&p.day?`${p.day}. gün / 15`:""}</span>`;if(ci<0)return `<div class="stepnav2">${pg}</div>`;const g=GROUPS.find(x=>x[2].includes(S.tab));const st=g[2].filter(k=>!skipStep(p,k)).map(k=>{const oi=SK.indexOf(k);return `<button class="chip" data-tab="${k}" aria-pressed="${S.tab===k}">${TABS.find(x=>x[0]===k)[1]}${oi<si||p.done?' ✓':''}</button>`}).join("");return `<div class="stepnav2"><button class="btn ghost sm" ${ci?`data-tab="${bwd(p,SK[ci-1])}"`:"disabled"} aria-label="Önceki">${ic("back")}</button><div class="chips">${st}</div>${pg}<button class="btn ghost sm" ${ci<SK.length-1?`data-tab="${fwd(p,SK[ci+1])}"`:"disabled"}>Sonraki${ic("chev")}</button></div>`})()}</div>`+
  (SK.indexOf(S.tab)>si&&S.tab!=="takip"?alert("info",`Bu adım sırası gelince açılır. Şu anki adım: <b>${STEPS[si][1]}</b>. Önizleme için gösteriliyor.`):"")+(T[S.tab]||T.takip)(p)};
 const T={};
 const nextBtn=(k,t,dis)=>`<div><button class="btn" data-adv="${k}" ${dis?"disabled":""}>${t}${ic("chev")}</button></div>`;
@@ -5062,20 +5068,21 @@ let callTimer=null;
 const startCall=()=>{clearInterval(callTimer);const t0=Date.now()+1500;setTimeout(()=>{if(S.sheet&&S.sheet.k==="call"){S.sheet.on=true}},1500);callTimer=setInterval(()=>{const el=document.getElementById("calltime");if(!el||!S.sheet||S.sheet.k!=="call"){clearInterval(callTimer);return}const sec=Math.max(0,Math.floor((Date.now()-t0)/1000));el.textContent=Date.now()<t0?"Bağlanıyor…":`Görüşmede · ${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`},500)};
 
 const title=()=>S.r==="prop"?P().t:S.r==="new"?"Yeni mülk":(MENU.find(m=>m[0]===S.r)||["","Ana sayfa"])[1];
+let OVR=false;
 function topNav(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null;
  const it=k=>{if(skipStep(P(),k))return "";const [kk,t,i]=TABS.find(x=>x[0]===k);const oi=SK.indexOf(k);return `<button class="ddi" data-go="prop" data-pid="${S.pid}" data-tab="${k}" aria-current="${cu===k}">${ic(i)}<span>${t}</span>${oi===si&&!P().done?'<em class="now">Şimdi</em>':oi<si||P().done?'<em class="okm">✓</em>':""}</button>`};
- const one=(k,t,i)=>`<button class="tnb" ${go(k)} aria-current="${navKey()===k}">${ic(i)}<span>${t}</span>${k==="home"&&pending().length?`<em class="cnt">${pending().length}</em>`:""}</button>`;
+ const one=(k,t,i)=>`<button class="tnb" ${go(k)} aria-current="${!OVR&&navKey()===k}">${ic(i)}<span>${t}</span>${k==="home"&&pending().length?`<em class="cnt">${pending().length}</em>`:""}</button>`;
  const dd=(t,i,cur,badge,body)=>`<details class="tnd"><summary class="tnb" aria-current="${cur}">${ic(i)}<span>${t}</span>${badge}<span class="cv">${ic("chev")}</span></summary><div class="ddm">${body}</div></details>`;
  const GI={"Planlama":"r:mimari-plan","Partner ve ürün":"r:isler-partnerler","Finans ve sözleşme":"r:bankada-para","Uygulama":"r:proje-takibi"};
  return `<nav class="tnav">${one("home","Ana sayfa","home")}`+
-  dd("Projeler","folder",["props","new","paket"].includes(S.r),"",`<button class="ddi" ${go("props")}>${ic("folder")}<span>Mülklerim</span></button><button class="ddi" ${go("new")}>${ic("plus")}<span>Yeni mülk</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><div class="ddl">PROJELER</div>${Object.entries(PROPS).map(([id,q])=>`<button class="ddi" data-go="prop" data-pid="${id}" data-tab="${q.step==="takip"||q.done?"takip":q.step}" aria-current="${S.r==="prop"&&id===S.pid}"><span class="pdot"></span><span>${q.t}</span></button>`).join("")}`)+
+  dd("Projeler","folder",["props","new"].includes(S.r),"",`<button class="ddi" ${go("props")}>${ic("folder")}<span>Mülklerim</span></button><button class="ddi" ${go("new")}>${ic("plus")}<span>Yeni mülk</span></button><div class="ddl">PROJELER</div>${Object.entries(PROPS).map(([id,q])=>`<button class="ddi" data-go="prop" data-pid="${id}" data-tab="${q.step==="takip"||q.done?"takip":q.step}" aria-current="${S.r==="prop"&&id===S.pid}"><span class="pdot"></span><span>${q.t}</span></button>`).join("")}`)+
   GROUPS.map(([g,c,L])=>{const ks=L.filter(k=>!skipStep(P(),k));if(!ks.length)return "";const ix=ks.map(k=>SK.indexOf(k));const now=!P().done&&ix.includes(si);const done=P().done||ix.every(i=>i<si);
    return dd(g,GI[g]||"flow",!!cu&&ks.includes(cu),now?'<em class="now">Şimdi</em>':done?'<em class="okm">✓</em>':"",`<div class="ddl">${P().t}</div>`+ks.map(it).join(""))}).join("")+
-  one("docs","Belgeler","doc")+one("finans","Finans","r:finans")+one("garanti","Garanti merkezi","shield")+one("destek","Destek","help")+`</nav>`}
+  `</nav>`}
 const bankChip=()=>`<button class="bchip" ${go("finans")}><span><small>Bankada güvende</small><b>${cur(inBank())}</b></span><span class="bi">${ic("r:bankada-para")}</span></button>`;
-function html(){return `<div class="app">${side()}<div><header class="top"><span class="mbrand">${LOGO("lg2")}<span>remont<i>15</i></span></span><h2>${S.r==="home"?"":title()}</h2>${bankChip()}
- <button class="tb hide-m" data-sheet="search" aria-label="Ara">${ic("search")}</button>${__LANG()}<button class="tb" data-sheet="notifs" aria-label="Bildirimler">${ic("bell")}${unread()?`<span class="nb">${unread()}</span>`:""}</button><button class="av" data-act="go" data-r="profile" title="Profil">${__INI()}</button></header>${topNav()}
- <main class="main"><div class="wrap">${(V[S.r]||V.home)()}<p class="note">Demo · isimler, fiyatlar ve süreler örnektir</p></div></main></div></div>
+function html(ov){OVR=ov!=null;return `<div class="app">${side()}<div><header class="top"><span class="mbrand">${LOGO("lg2")}<span>remont<i>15</i></span></span><h2>${S.r==="home"||ov?"":title()}</h2>${bankChip()}
+ <button class="tb hide-m" data-sheet="search" aria-label="Ara">${ic("search")}</button>${__LANG()}<button class="tb" data-sheet="notifs" aria-label="Bildirimler">${ic("bell")}${unread()?`<span class="nb">${unread()}</span>`:""}</button><details class="tnd avd"><summary class="av" title="Profil">${__INI()}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><button class="ddi" ${go("docs")}>${ic("doc")}<span>Belgelerim</span></button><button class="ddi" ${go("finans")}>${ic("r:bankada-para")}<span>Finans</span></button><button class="ddi" ${go("garanti")}>${ic("shield")}<span>Garanti merkezi</span></button><button class="ddi" ${go("destek")}>${ic("help")}<span>Destek</span></button></div></details></header>${topNav()}
+ <main class="main"><div class="wrap">${ov!=null?ov:(V[S.r]||V.home)()}</div></main></div></div>
  <nav class="tabbar">${[["home","Ana sayfa","home"],["props","Mülklerim","folder"],["drawer","Modüller","flow"],["docs","Belgeler","doc"],["destek","Destek","help"]].map(([k,t,i])=>k==="drawer"?`<button data-drawer="1" aria-current="${S.r==="prop"}">${ic(i)}${t}</button>`:`<button ${go(k)} aria-current="${navKey()===k}">${k==="home"&&pending().length?'<span class="dotb"></span>':""}${ic(i)}${t}</button>`).join("")}</nav>
  ${S.drawer?`<div class="drawer" data-drawer="0"><div class="in"><div class="brand">${LOGO("lg3")}<div><b>remont<i>15</i></b><small>Modüller</small></div></div>${menuHTML()}</div></div>`:""}
  <button class="help" data-help="1">${ic("help")}<span>Yardım</span></button>
@@ -5140,11 +5147,10 @@ const PKG=[["Remont15","En hızlı, mükemmel tadilat sihirbazı","15 günde tes
 const pkgCard=([n,s,d,L,c],full)=>`<section class="pk ${c}"><div class="pkh"><span class="seal sm">${ic("shield")}Garantili</span><b>${n}</b><small>${s}</small><div class="pkd">${d}</div></div>${full?`<ul>${L.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul>`:""}<div class="acts"><button class="btn sm" data-pkgnew="${n}">${ic("plus")}Bu paketle yeni mülk</button>${full&&PROPS[S.pid]&&SK.indexOf(P().step)<=SK.indexOf("finans")&&!P().bankOk?`<button class="btn ghost sm" data-pkgapply="${n}" ${P().mode===n?"disabled":""}>${P().mode===n?`${P().t}: seçili`:`${P().t} projesine uygula`}</button>`:""}${full?"":`<button class="btn ghost sm" ${go("paket")}>Karşılaştır</button>`}</div></section>`;
 V.home=()=>{const late=Object.entries(PROPS).find(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");const pd=pending();const act=Object.values(PROPS).filter(p=>!p.done).length;
  return head("Merhaba, "+__FIRST(),`${Object.keys(PROPS).length} mülk · tutarlar örnek, $`)+
- `<div class="sec15">Hızlı işlemler</div>`+`<div class="qas">${[[go("new"),"Yeni mülk","plus","blue"],[gop(S.pid,"takip"),"Proje takibi","track","teal"],[gop(S.pid,"isler"),"Partner seç","flow","orange"],[gop(S.pid,"sepet"),"Sepetim","cart","violet"],[go("paket"),"Paketler","r:paketler","blue"],[go("finans"),"Finans","r:finans","green"],[gop(S.pid,"sozlesme"),"Didox","pen","red"],[go("garanti"),"Garanti","shield","green"]].map(a=>qa(...a)).join("")}</div>`+`<div class="kpis">${kpi("Aktif proje",act,`${Object.keys(PROPS).length} mülk`)}${kpi("Bankada güvende",cur(inBank()),"İşi onaylayınca ödenir","ok")}${kpi("Bekleyen iş",pd.reduce((a,x)=>a+(+x[0]||1),0),"Dokunun, ilgili adım açılsın",pd.length?"warn":"")}${kpi("Garanti belgesi",garCount(),"Geçerli","ok")}</div>`+
+ `<div class="sec15">Hızlı işlemler</div>`+`<div class="qas">${[[go("new"),"Yeni mülk","plus","blue"],[gop(S.pid,"takip"),"Proje takibi","track","teal"],[gop(S.pid,"isler"),"Partner seç","flow","orange"],[gop(S.pid,"sepet"),"Sepetim","cart","violet"]].map(a=>qa(...a)).join("")}</div>`+`<div class="kpis k3">${kpi("Aktif proje",act,`${Object.keys(PROPS).length} mülk`)}${kpi("Bekleyen iş",pd.reduce((a,x)=>a+(+x[0]||1),0),"Dokunun, ilgili adım açılsın",pd.length?"warn":"")}${kpi("Garanti belgesi",garCount(),"Geçerli","ok")}</div>`+
  
  (late?alert("bad",`<b>${late[1].t} · ${late[1].day}. gün:</b> ${WG[late[1].late][0].toLowerCase()} 1 gün geride. Yetkili kişi ek ekip istedi.`):"")+
- `<div class="g2">`+card("Bekleyen işler","Dokunun, ilgili adım açılsın",pd.length?pd.map(([n,t,p,tb])=>row(n,t,p?PROPS[p].t:"Tüm projeler","",p?gop(p,tb):'data-sheet="notifs"')).join(""):`<div class="cb" style="color:var(--muted)">Bekleyen iş yok.</div>`)+
- card("Paketler","Remont15 ya da esnek tadilat",`<div class="pks">${PKG.map(x=>pkgCard(x,false)).join("")}</div>`)+`</div>`+
+ card("Bekleyen işler","Dokunun, ilgili adım açılsın",pd.length?`<div class="rows2">`+pd.map(([n,t,p,tb])=>row(n,t,p?PROPS[p].t:"Tüm projeler","",p?gop(p,tb):'data-sheet="notifs"')).join("")+`</div>`:`<div class="cb" style="color:var(--muted)">Bekleyen iş yok.</div>`)+
  card("Projeler","Hangi adımda",projTable(),`<button class="btn ghost sm" ${go("new")}>${ic("plus")}Yeni mülk</button>`)};
 V.props=()=>head("Mülklerim","Her mülk yetki kanıtıyla başlar")+card(`${Object.keys(PROPS).length} mülk`,"",projTable(),`<button class="btn sm" ${go("new")}>${ic("plus")}Yeni mülk ekle</button>`);
 V.paket=()=>head("Paketler","İki yol var, ikisi de garantili")+`<div class="pks big">${PKG.map(x=>pkgCard(x,true)).join("")}</div>`+
@@ -5288,10 +5294,56 @@ html.r15d .own .kp{background:#fff;border:1px solid #DCEBF8}
 @media (max-width:899px){html.r15d .tnav{display:none}html.r15d .bchip small{display:none}html.r15d .own .top h2{display:none}html.r15d .own .qas{grid-template-columns:repeat(2,minmax(0,1fr))}html.r15d .own .qa{padding:11px;font-size:13px}html.r15d .own .qa .ti{width:30px;height:30px}}
 @media (min-width:900px){html.r15d .devr{top:auto;bottom:18px;left:18px;right:auto}html.r15d .devr-pn{top:auto;bottom:calc(100% + 8px);left:0;right:auto}}
 @media (prefers-reduced-motion:reduce){html.r15d .own .qa{transition:none}}
+
+/* kompakt + açılır kutular */
+html.r15d .own .wrap{gap:9px}
+html.r15d details.cc>summary.ch{list-style:none;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
+html.r15d details.cc>summary.ch::-webkit-details-marker{display:none}
+html.r15d details.cc:not([open])>summary.ch{border-bottom:0}
+html.r15d details.cc>summary.ch:hover{background:#F6FBFF}
+html.r15d .own .ch{padding:8px 14px;flex-wrap:nowrap}
+html.r15d .chr{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+html.r15d .ccv{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#5F7088;background:#F0F7FE}
+html.r15d .ccv svg{width:13px;height:13px;transform:rotate(90deg);transition:transform .15s}
+html.r15d details.cc:not([open]) .ccv svg{transform:rotate(0)}
+html.r15d .own .kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.r15d .own .kp{padding:9px 13px}
+html.r15d .own .qa{padding:10px 12px}
+html.r15d .own .qa .ti{width:32px;height:32px}
+html.r15d .rows2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html.r15d .rows2>*:nth-child(odd){border-right:1px solid var(--line)}
+html.r15d .own .phead{padding:10px 14px;gap:8px}
+html.r15d .stepnav2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html.r15d .stepnav2 .chips{flex:1;min-width:0}
+html.r15d .pmini{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#5F7088;white-space:nowrap}
+html.r15d .pmini .bar{width:120px}
+html.r15d .stepnav2>.pmini:only-child .bar{width:260px}
+html.r15d .own .alert{padding:8px 12px}
+@media (min-width:900px){html.r15d .devr{top:59px!important;bottom:auto!important;left:auto!important;right:16px!important;transform:none}html.r15d .devr-fab{padding:4px 10px 4px 4px;border-radius:9px;gap:6px;box-shadow:none;background:#0E2440}html.r15d .devr-fab svg{width:13px;height:13px;padding:4px}html.r15d .devr-fab>span{display:none}html.r15d .devr-fab::after{content:"Rol";font-size:12px;font-weight:600}html.r15d .devr-pn{top:calc(100% + 8px)!important;bottom:auto!important;left:auto!important;right:0!important;transform:none}}
+@media (max-width:899px){html.r15d .rows2{grid-template-columns:minmax(0,1fr)}html.r15d .rows2>*{border-right:0!important}html.r15d .own .kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}html.r15d .pmini .bar{width:70px}}
+
+html.r15d .avd summary.av{display:grid;place-items:center;list-style:none;cursor:pointer}
+html.r15d .avd summary.av::-webkit-details-marker{display:none}
+html.r15d .ddm.ddr{left:auto;right:0;min-width:190px}
+html.r15d .own .top{z-index:8}html.r15d .topbar{z-index:8!important}
+
+html.r15d .own .r15in .opt{flex-direction:row;align-items:center;text-align:left;gap:12px;padding:10px 12px;width:100%}
+html.r15d .own .r15in{display:flex;flex-direction:column;gap:9px}
+html.r15d .hesap .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html.r15d .hrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 14px;cursor:pointer}
+html.r15d .hrow:hover{background:#F3F9FF}
+html.r15d .hrow .k-t{flex:1;min-width:0}html.r15d .hrow small{display:block;color:#5F7088;font-size:12px}
+html.r15d .hrow>svg{width:15px;height:15px;color:#8A9AB0}
+html.r15d .hic{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#E8F4FF;color:#2F6FE4;flex:none}
+html.r15d .hic svg{width:18px;height:18px}
+@media (max-width:700px){html.r15d .hesap .hgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.tnd")&&d.open)document.querySelectorAll("details.tnd[open]").forEach(x=>{if(x!==d)x.open=false})},true);
 document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("details.tnd"))document.querySelectorAll("details.tnd[open]").forEach(x=>x.open=false)},true);
+document.addEventListener("click",e=>{try{if(document.querySelector(".own")&&e.target.closest&&e.target.closest(".own [data-go],.own [data-tab],.own [data-pid],.own [data-pkgnew]")&&window.__r15home)window.__r15home()}catch(x){}},true);
+document.addEventListener("click",e=>{const sm=e.target.closest&&e.target.closest("summary.ch");if(sm){const b=e.target.closest("button,a,input,select,label");if(b&&sm.contains(b))e.preventDefault()}},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.cc")){const k=d.dataset.ck;if(!k)return;let c={};try{c=JSON.parse(localStorage.getItem("r15-cc")||"{}")}catch(x){}if(d.open)delete c[k];else c[k]=1;try{localStorage.setItem("r15-cc",JSON.stringify(c))}catch(x){}if(typeof CC!=="undefined"){if(d.open)delete CC[k];else CC[k]=1}}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll("details.tnd[open]").forEach(x=>x.open=false)});
 </script>
 </body></html>
