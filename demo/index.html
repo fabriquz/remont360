@@ -1761,7 +1761,13 @@ function twinInner(id){const t=TW[id];const L=levels(t.st);const sel=t.sel;
 document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("[data-r15room]");if(!r)return;const box=r.closest(".r15v-tw");if(!box)return;const id=box.id.slice(6);const t=TW[id];if(!t)return;const i=+r.dataset.r15room;t.sel=t.sel===i?null:i;box.innerHTML=twinInner(id);if(window.R360I18N&&window.__r15lng)window.R360I18N.apply(box,window.__r15lng())});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gv]");if(!b)return;e.preventDefault();e.stopPropagation();setGv(b.dataset.gv);const d=b.closest("details");if(d)d.open=false;(window.__r15rerender||(()=>location.reload()))()},true);
 const sw=()=>{const v=gv();return `<div class="r15v-sw" role="group" aria-label="Görünüm"><span>Görünüm</span><button type="button" data-gv="klasik" aria-pressed="${v==="klasik"}">Klasik</button><button type="button" data-gv="ikiz" aria-pressed="${v==="ikiz"}">İkiz</button></div>`};
-const css=`.r15v-map{position:relative;margin:0 auto!important}.r15v-hm{margin-top:14px}.r15v-map svg{position:absolute;inset:0;width:100%;height:100%}.r15v-map path{stroke:#9CC3E3;stroke-width:1;vector-effect:non-scaling-stroke}.r15v-map path.sel{stroke:#2F7FD0;stroke-width:2}
+const T_=t=>{const l=document.documentElement.lang||"tr";return l!=="tr"&&window.R360I18N?window.R360I18N.tr(t,l):t};
+const tg=()=>{const v=gv();const b=(k,i,t)=>`<button type="button" data-gv="${k}" aria-pressed="${v===k}" title="${esc(T_(t))}"><svg class="r15v-i" viewBox="0 0 24 24">${i}</svg><span>${esc(T_(t==="Klasik görünüm"?"Klasik":"İkiz"))}</span></button>`;
+ return `<div class="r15v-tg" role="group" aria-label="${esc(T_("Görünüm"))}">${b("klasik",'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',"Klasik görünüm")}${b("ikiz",'<path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',"İkiz görünüm: harita ve ev ikizi")}</div>`};
+const put=()=>{document.querySelectorAll("header.top,header.topbar").forEach(h=>{const old=h.querySelector(".r15v-tg");const want=gv();if(old&&old.dataset.v===want&&old.dataset.l===(document.documentElement.lang||"tr"))return;if(old)old.remove();const lw=h.querySelector(".langw");if(!lw)return;const d=document.createElement("div");d.innerHTML=tg();const el=d.firstChild;el.dataset.v=want;el.dataset.l=document.documentElement.lang||"tr";lw.parentNode.insertBefore(el,lw)})};
+new MutationObserver(()=>put()).observe(document.documentElement,{childList:true,subtree:true});
+const css=`.r15v-tg{display:inline-flex;gap:2px;padding:3px;border:1px solid #DCE8F2;border-radius:11px;background:#F3F8FC;margin-right:6px;flex:none}.r15v-tg button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;border-radius:8px;padding:5px 9px;font:600 12.5px Inter,system-ui,sans-serif;color:#5A6B7E;cursor:pointer;min-height:30px}.r15v-tg button[aria-pressed=true]{background:#fff;color:#2F7FD0;box-shadow:0 1px 3px #2f7fd033}.r15v-tg .r15v-i{width:16px;height:16px}@media(max-width:760px){.r15v-tg span{display:none}.r15v-tg button{padding:5px 7px}}
+.r15v-map{position:relative;margin:0 auto!important}.r15v-hm{margin-top:14px}.r15v-map svg{position:absolute;inset:0;width:100%;height:100%}.r15v-map path{stroke:#9CC3E3;stroke-width:1;vector-effect:non-scaling-stroke}.r15v-map path.sel{stroke:#2F7FD0;stroke-width:2}
 .r15v-lbl{position:absolute;transform:translate(-50%,12px);font:700 10px/1 Inter,system-ui,sans-serif;color:#4A6A8A;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;pointer-events:none}
 .r15v-bd{position:absolute;transform:translate(-50%,-78%);border:0;background:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;box-shadow:0 2px 8px #13202f26;padding:0;cursor:pointer;color:#13202F}.r15v-bd b{font:800 12px Manrope,Inter,sans-serif;position:relative}.r15v-bd.big{width:40px;height:40px}
 .r15v-bd i{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#d6e4ef 0);-webkit-mask:radial-gradient(circle,transparent calc(50% - 3.5px),#000 calc(50% - 3px));mask:radial-gradient(circle,transparent calc(50% - 3.5px),#000 calc(50% - 3px))}
@@ -3200,7 +3206,7 @@ Remont15: ______________`]];
 "Mülklerim haritası":["Mulklarim xaritasi","Мои объекты на карте","My properties on the map"],"Toshkent shahri semtleri":["Toshkent shahri tumanlari","Районы Ташкента","Tashkent city districts"],
 "Uygulayıcılar haritada":["Ijrochilar xaritada","Исполнители на карте","Contractors on the map"],"Mülkünüz":["Mulkingiz","Ваш объект","Your property"],"Bu iş için partner sayısı semt semt":["Bu ish uchun hamkorlar soni tumanma-tuman","Число партнёров по районам","Partners for this job, by district"],
 "Haritada projeler":["Loyihalar xaritada","Проекты на карте","Projects on the map"],"Aktif proje":["Faol loyiha","Активные проекты","Active projects"],"Bölgeler":["Viloyatlar","Регионы","Regions"],"Proje yok":["Loyiha yo'q","Нет проектов","No projects"],
-"Mülke dokunun, mülk sayfası açılır":["Mulkni bosing, mulk sahifasi ochiladi","Нажмите на объект, чтобы открыть его","Tap a property to open it"],"İkiz görünüm":["Egizak ko'rinish","Вид «Двойник»","Twin view"]
+"Mülke dokunun, mülk sayfası açılır":["Mulkni bosing, mulk sahifasi ochiladi","Нажмите на объект, чтобы открыть его","Tap a property to open it"],"İkiz görünüm":["Egizak ko'rinish","Вид «Двойник»","Twin view"],"Klasik görünüm":["Klassik ko'rinish","Классический вид","Classic view"],"İkiz görünüm: harita ve ev ikizi":["Egizak ko'rinish: xarita va uy egizagi","Вид «Двойник»: карта и двойник дома","Twin view: map and home twin"]
 });
 
 window.R360I18N=(()=>{
@@ -5393,7 +5399,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
  const M0=V.mulk;if(M0)V.mulk=()=>{const h=M0();if(!isI())return h;const i=h.indexOf('<details class="card');return i<0?twinCard(P())+h:h.slice(0,i)+twinCard(P())+h.slice(i)};
  for(const k of["takip","saha","teslim","konsept"]){const f=T[k];if(f)T[k]=p=>{const h=f(p);return isI()?twinCard(p)+h:h}}
  {const f=T.isler;T.isler=p=>{const h=f(p);return isI()?islerMap(p)+h:h}}
- const HT=html;html=ov=>HT(ov).replace(/(<div class="ddm ddr">[\s\S]*?)(<\/div><\/details>)/,(m,x,y)=>x+VIS.sw()+y);
+ 
 }
 
 return {html};})();
