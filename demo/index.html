@@ -2044,7 +2044,7 @@ window.R360_OWN_D={
 "Ana sayfa":["Bosh sahifa","Главная","Home"],
 "Belgeler":["Hujjatlar","Документы","Documents"],
 "Finans":["Moliya","Финансы","Finance"],
-"Destek":["Yordam","Поддержка","Support"],
+"Destek":["Yordam","Поддержка","Support"],"Hesabım":["Mening hisobim","Мой аккаунт","My account"],
 "Modüller":["Modullar","Модули","Modules"],
 "Yardım":["Yordam","Помощь","Help"],
 "Proje seç":["Loyihani tanlang","Выберите проект","Choose project"],
@@ -3989,6 +3989,7 @@ function vProfile(){
   `<div class="glass pad"><div class="label" style="margin:0">İZİNLERİM</div><div class="chips">${(u.group==="CUSTOMER"&&myProjects(u).some(p=>p.members[u.id]?.includes("owner"))?["owner"]:ps).map(x=>pill("acc",PERM_TR[x]||x)).join("")||pill("mut","–")}</div>${o?`<div class="kv"><span>Firma</span><b>${o.name} · ★ ${o.rating}</b></div>`:""}</div>`+
   (o&&o.kind==="design"?box("brush","Portfolyo","Mülk sahiplerinin gördüğü işler",tiles(["Meymonxona","Salon","Yatak odası","Mutfak","Banyo","Salon"],{style:"Meymonxona",color:"Doğal ahşap"}),{id:"pf"}):"")+
   (fam.length?box("users","Yetki verilen kişiler","Ne göreceğine siz karar verirsiniz",fam.map(({p,id})=>`<div class="kv"><b>${U(id).name}</b><span>${esc(p.title)}</span></div><div class="chips">${["viewReports","viewBudget","approve"].map(k=>`<button class="chip" data-act="famperm" data-p="${p.id}" data-u="${id}" data-k="${k}" aria-pressed="${p.members[id].includes(k)}">${PERM_TR[k]}</button>`).join("")}</div>`).join("")+hint("Değişiklik hemen geçerli olur. Aziz hesabıyla girip deneyebilirsiniz."),{open:true,id:"fam"}):"")+
+  (u.group==="PARTNER"||u.group==="CONTRACTOR"?`<section class="k-card"><div class="k-ch"><div><b>Hesabım</b></div></div>${kRow(null,"Başvuru ve belgeler","",null,"basvuru")}${kRow(null,"Puanım","",null,"ppuan")}${kRow(null,"Destek","",null,"destek")}</section>`:"")+
   box("cog","Görünüm",{system:"Telefona göre",light:"Açık",dark:"Koyu"}[S.theme],`<div class="chips">${[["system","Telefona göre"],["light","Açık"],["dark","Koyu"]].map(([k,l])=>`<button class="chip" data-act="theme" data-v="${k}" aria-pressed="${S.theme===k}">${l}</button>`).join("")}</div>`,{id:"thm"})+
   box("globe","Dil",LANGS.find(x=>x[0]===(S.lang||"tr"))[2],`<div class="chips">${LANGS.map(([k,s,n])=>`<button class="chip" data-act="setlang" data-v="${k}" aria-pressed="${k===(S.lang||"tr")}">${n}</button>`).join("")}</div>${hint("Dil seçimi tüm ekranlara uygulanır. Demoda ana ekranlar çevrildi; gerçek sürümde tüm metinler uzman çevirisinden geçer.")}`,{id:"lng"})+
   `<div class="row2"><button class="btn ghost" data-act="logout">${ic("users")} Tür değiştir</button><button class="btn ghost" data-act="site">${ic("home")} Tanıtım sitesi</button></div>`;
@@ -4373,21 +4374,21 @@ function navGroups(u=me()){
   if(u.group==="CUSTOMER")return [["Ana",[["home","Ana sayfa","blue"],["notifs","Bildirimler","orange"],["profile","Profil","gray"]]]];
   const old=navOld().map(([k,i,l],n)=>[k,l,CYC[n%CYC.length]]);
   if(u.group==="MANAGEMENT")return [["Ana",old],["Yönetim",[["satis","Satış takibi","violet",1],["onay","Partner onayları","green",1],["rapor","Komisyon raporu","orange",1],["paz","Pazarlama","pink",1],["sikayet","Destek talepleri","teal",1]]]];
-  const extra=(u.group==="CONTRACTOR"?[["basvuru","Başvuru ve belgeler","green",1],["kapasite","Takvimim","blue",1],["ppuan","Puanım","orange",1]]:[["basvuru","Başvuru ve belgeler","green",1],["ppuan","Puanım","orange",1]]).concat(PFM.allowed(u)?[["portfolyo","Portfolyom","violet",1]]:[]);
-  return [["Ana",old],["Partner",extra],["Diğer",[["destek","Destek","teal",1]]]]
+  const extra=(u.group==="CONTRACTOR"?[["kapasite","Takvimim","blue",1]]:[]).concat(PFM.allowed(u)?[["portfolyo","Portfolyom","violet",1]]:[]);
+  return [["",old.concat(extra)]]
 }
 function nav(){return navGroups().flatMap(g=>g[1]).map(([k,l])=>[k,OLDICON[k]||"list",l])}
 const ICON6={portfolyo:"r:fotograf-rapor",home:"home",projects:"folder",kesif:"r:mimari-plan",fiyat:"calc",takvim:"cal",malzeme:"box",degisiklik:"swap",teslim:"r:teslim-garanti",garanti:"r:garanti-merkezi",belge:"doc",puan:"star",credit:"r:bankada-para",payments:"wallet",destek:"r:destek",basvuru:"r:onayli",kapasite:"cal",ppuan:"star",satis:"funnel",onay:"r:onayli",rapor:"wallet",paz:"mega",sikayet:"r:sorun-bildir",report:"camera",messages:"chat",pending:"r:kontrol-listesi",orders:"r:sepet",deliveries:"box",concepts:"doc",loans:"r:banka",policies:"r:sigorta",users:"badge",catalog:"r:urun-hizmet-partneri",settings:"tool",bids:"calc"};
 function tabs6(u=me()){const flat=navGroups(u).flatMap(g=>g[1]).map(x=>x[0]);
   const pref=flat.slice(0,4);
   return pref.map(k=>[k,(navGroups(u).flatMap(g=>g[1]).find(x=>x[0]===k)||[k,k])[1]])}
-const navKey6=()=>V.route==="project"||V.route==="stage"?"projects":V.route==="wizard"?"home":V.route;
+const navKey6=()=>V.route==="project"||V.route==="stage"?"projects":V.route==="wizard"?"home":["basvuru","ppuan","destek"].includes(V.route)?"profile":V.route;
 function sideHTML(){const u=me();const nk=navKey6();
   return `<aside class="side k6side"><button class="brand" data-act="site" title="Tanıtım sitesi">${logo()}<span class="bwrap">${WORD}<small>${GROUP_TR[u.group]} · ${esc(first(u.name))}</small></span></button>
-   ${navGroups(u).map(([g,L])=>`<div class="k-grp">${g}</div>${L.map(([k,l,c,nw])=>{const b=badge(k);return `<button class="navbtn" data-act="go" data-r="${k}" aria-current="${nk===k}"><span class="k-dot" style="background:${COL[c][0]}"></span><span class="nl">${l}</span>${b?`<span class="k-cnt">${b}</span>`:""}</button>`}).join("")}`).join("")}
+   ${navGroups(u).map(([g,L])=>`${g?`<div class="k-grp">${g}</div>`:""}${L.map(([k,l,c,nw])=>{const b=badge(k);return `<button class="navbtn" data-act="go" data-r="${k}" aria-current="${nk===k}"><span class="k-dot" style="background:${COL[c][0]}"></span><span class="nl">${l}</span>${b?`<span class="k-cnt">${b}</span>`:""}</button>`}).join("")}`).join("")}
    <small class="sidetag">${SLOGAN}</small></aside>`}
 function tabHTML(){const nk=navKey6();return `<nav class="tabbar">${tabs6().map(([k,l])=>`<button data-act="go" data-r="${k}" aria-current="${nk===k}">${badge(k)?'<span class="dotb"></span>':""}${ic6(ICON6[k])}<span class="tl">${l}</span></button>`).join("")}<button data-k6="drawer" data-v="1">${ic6("menu")}<span class="tl">Menü</span></button></nav>`}
-const titleOf=()=>{const k=navKey6();const f=navGroups().flatMap(g=>g[1]).find(x=>x[0]===k);return f?f[1]:V.route==="notifs"?"Bildirimler":V.route==="profile"?"Profil":V.route==="choices"?"Onay bekleyenler":""};
+const titleOf=()=>{const k=navKey6();const f=navGroups().flatMap(g=>g[1]).find(x=>x[0]===k);return f?f[1]:{basvuru:"Başvuru ve belgeler",ppuan:"Puanım",destek:"Destek"}[V.route]||(V.route==="notifs"?"Bildirimler":V.route==="profile"?"Profil":V.route==="choices"?"Onay bekleyenler":"")};
 
 /* ---------- küçük yapı taşları ---------- */
 const kHead=(h,p,tg=true)=>`<div class="k-ph"><div><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div>${tg?'<span class="k-tag">ÖRNEK VERİ</span>':""}</div>`;
@@ -4823,12 +4824,17 @@ const navKey=()=>S.r==="new"?"props":S.r;
 const GROUPS=[["Hazırlık","#2F6FE4",["yetki","plan","mimar","konsept"]],["Seçim","#E08A1E",["isler","esya","sepet"]],["Finans ve sözleşme","#1E9E6A",["finans","sozlesme"]],["Uygulama","#7B5CE0",["takip","teslim"]]];
 const navBtn=([k,t,i])=>`<button class="nav" ${go(k)} aria-current="${navKey()===k}">${ic(i)}${t}${k==="home"&&pending().length?`<span class="cnt">${pending().length}</span>`:""}</button>`;
 function menuHTML(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null;
+ const gBtn=([g,c,L])=>{const ks=L.filter(k=>!skipStep(P(),k));if(!ks.length)return "";const ix=ks.map(k=>SK.indexOf(k));const now=!P().done&&ix.includes(si);const done=P().done||ix.every(i=>i<si);const to=now?SK[si]:ks[0];
+  return `<button class="nav sub" data-go="prop" data-pid="${S.pid}" data-tab="${to}" aria-current="${!!cu&&ks.includes(cu)}"><span class="k-dot" style="background:${c}"></span><span class="nt">${g}</span>${now?'<span class="cnt">Şimdi</span>':done?'<span class="okm">✓</span>':""}</button>`};
+ if(true)return navBtn(["home","Ana sayfa","home"])+navBtn(["props","Mülklerim","folder"])+navBtn(["paket","Paketler","r:paketler"])+
+ `<div class="msel"><div class="label">PROJELER</div><select data-psel aria-label="Proje seç">${Object.entries(PROPS).map(([id,q])=>`<option value="${id}" ${id===S.pid?"selected":""}>${q.t} projesi</option>`).join("")}</select></div>`+
+ GROUPS.map(gBtn).join("")+`<div class="sep"></div>`+navBtn(["docs","Belgeler","doc"])+navBtn(["finans","Finans","r:finans"])+navBtn(["garanti","Garanti merkezi","shield"]);
  const it=k=>{if(skipStep(P(),k))return "";const [kk,t,i]=TABS.find(x=>x[0]===k);const oi=SK.indexOf(k);return `<button class="nav sub" data-go="prop" data-pid="${S.pid}" data-tab="${k}" aria-current="${cu===k}">${ic(i)}<span class="nt">${t}</span>${oi===si&&!P().done?'<span class="cnt">Şimdi</span>':oi<si||P().done?'<span class="okm">✓</span>':""}</button>`};
  return navBtn(["home","Ana sayfa","home"])+navBtn(["props","Mülklerim","folder"])+navBtn(["paket","Paketler","r:paketler"])+
  `<div class="msel"><div class="label">PROJELER</div><select data-psel aria-label="Proje seç">${Object.entries(PROPS).map(([id,q])=>`<option value="${id}" ${id===S.pid?"selected":""}>${q.t} projesi</option>`).join("")}</select></div>`+
  GROUPS.map(([g,c,L])=>{const open=!S.closed[g];return `<button class="grp" data-grp="${g}"><span class="k-dot" style="background:${c}"></span>${g}<span class="chv" style="transform:rotate(${open?90:0}deg)">${ic("chev")}</span></button>${open?L.map(it).join(""):""}`}).join("")+
  `<div class="sep"></div>`+navBtn(["docs","Belgeler","doc"])+navBtn(["finans","Finans","r:finans"])+navBtn(["garanti","Garanti merkezi","shield"])+navBtn(["destek","Destek","help"])}
-function side(){return `<aside class="side"><div class="brand">${LOGO("lg1")}<div><b>remont<i>15</i></b><small>Mülk sahibi · ${__NAME()}</small></div></div>${menuHTML()}<div class="slogan">${ic("shield")}<span><b>Garantili remont</b>15 günde teslim remont</span></div></aside>`}
+function side(){return `<aside class="side"><div class="brand">${LOGO("lg1")}<div><b>remont<i>15</i></b><small>Mülk sahibi · ${__NAME()}</small></div></div>${menuHTML()}</aside>`}
 const stepName=p=>p.done?"Teslim edildi":STEPS.find(s=>s[0]===p.step)[1];
 const V={};
 V.home=()=>{const late=Object.entries(PROPS).find(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");
@@ -4848,7 +4854,7 @@ V.new=()=>{const c=S.pmc;const wm=S.ch.wm!=="0",we=S.ch.we!=="0",jsel=S.ch.jsel|
 V.prop=()=>{const p=P();const si=SK.indexOf(p.step);
  return `<div class="phead"><div class="top2"><div><h1>${p.t}</h1><p>${p.k} · Proje yöneticisi: <b>${p.pm[0]}</b> (${p.pm[1].toLowerCase()})</p></div><div class="acts">${pill(p.done?"Teslim edildi":p.mode,p.done?"ok":"")}<button class="btn ghost sm" data-tab="sepet">${ic("cart")}Sepet · ${cartCount(S.pid)}</button></div></div>
   <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)">%${p.done?100:pct(p)}<span class="bar"><i style="width:${p.done?100:pct(p)}%"></i></span>${p.step==="takip"&&p.day?`${p.day}. gün / 15`:stepName(p)}</div>
-  ${(()=>{const ci=SK.indexOf(S.tab);if(ci<0)return "";const g=GROUPS.find(x=>x[2].includes(S.tab));return `<div class="stepnav"><button class="btn ghost sm" ${ci?`data-tab="${bwd(p,SK[ci-1])}"`:"disabled"}>${ic("back")}Önceki</button><span style="font-size:13px;color:var(--muted);text-align:center"><span class="k-dot" style="display:inline-block;background:${g[1]};margin-right:6px"></span>${g[0]} · <b style="color:var(--fg)">${ci+1}. ${TABS.find(x=>x[0]===S.tab)[1]}</b></span><button class="btn ghost sm" ${ci<SK.length-1?`data-tab="${fwd(p,SK[ci+1])}"`:"disabled"}>Sonraki${ic("chev")}</button></div>`})()}</div>`+
+  ${(()=>{const ci=SK.indexOf(S.tab);if(ci<0)return "";const g=GROUPS.find(x=>x[2].includes(S.tab));const st=g[2].filter(k=>!skipStep(p,k)).map(k=>{const oi=SK.indexOf(k);return `<button class="chip" data-tab="${k}" aria-pressed="${S.tab===k}">${TABS.find(x=>x[0]===k)[1]}${oi<si||p.done?' ✓':''}</button>`}).join("");return `<div class="chips" style="margin:2px 0 -2px">${st}</div><div class="stepnav"><button class="btn ghost sm" ${ci?`data-tab="${bwd(p,SK[ci-1])}"`:"disabled"}>${ic("back")}Önceki</button><span style="font-size:13px;color:var(--muted);text-align:center"><span class="k-dot" style="display:inline-block;background:${g[1]};margin-right:6px"></span>${g[0]} · <b style="color:var(--fg)">${ci+1}. ${TABS.find(x=>x[0]===S.tab)[1]}</b></span><button class="btn ghost sm" ${ci<SK.length-1?`data-tab="${fwd(p,SK[ci+1])}"`:"disabled"}>Sonraki${ic("chev")}</button></div>`})()}</div>`+
  (SK.indexOf(S.tab)>si&&S.tab!=="takip"?alert("info",`Bu adım sırası gelince açılır. Şu anki adım: <b>${STEPS[si][1]}</b>. Önizleme için gösteriliyor.`):"")+(T[S.tab]||T.takip)(p)};
 const T={};
 const nextBtn=(k,t,dis)=>`<div><button class="btn" data-adv="${k}" ${dis?"disabled":""}>${t}${ic("chev")}</button></div>`;
