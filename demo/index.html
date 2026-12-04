@@ -5156,7 +5156,7 @@ function topNav(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null
    return dd(g,GI[g]||"flow",!!cu&&L.includes(cu),now?'<em class="now">Şimdi</em>':done?'<em class="okm">✓</em>':"",`<div class="ddl">${P().t}</div>`+L.map(it).join(""))}).join("")+
   `</nav>`}
 const bankChip=()=>`<button class="bchip" ${go("finans")}><span><small>Bankada güvende</small><b>${cur(inBank())}</b></span><span class="bi">${ic("r:bankada-para")}</span></button>`;
-function html(ov){OVR=ov!=null;if(S.r==="prop"){S.lt=S.lt||{};S.lt[S.pid]=S.tab}syncHash();return `<div class="app${S.lpc?" lpc":""}" style="--pc:${pcol(S.pid)}">${side()}<div><header class="top"><span class="mbrand">${LOGO("lg2")}<span>remont<i>15</i></span></span><h2>${S.r==="home"||S.r==="prop"||S.r==="mulk"||ov?"":title()}</h2>${bankChip()}
+function html(ov){OVR=ov!=null;if(S.r==="prop"){S.lt=S.lt||{};S.lt[S.pid]=S.tab}syncHash();return `<div class="app${S.lpc?" lpc":""}" style="--pc:${pcol(S.pid)}">${side()}<div><header class="top"><span class="mbrand">${LOGO("lg2")}<span>remont<i>15</i></span></span><h2>${S.r==="home"||S.r==="prop"||S.r==="mulk"||ov?"":title()}</h2><nav class="qbar">${[["new","Yeni mülk","plus","blue"],["docs","Belgelerim","doc","teal"],["finans","Finans","r:bankada-para","orange"],["garanti","Garanti","shield","violet"]].map(([r,t,i,c])=>`<button class="qb g-${c}" ${go(r)} title="${t}" aria-current="${!OVR&&S.r===r}"><span class="qi">${ic(i)}</span><span>${t}</span></button>`).join("")}</nav>${bankChip()}
  <button class="tb hide-m" data-sheet="search" aria-label="Ara">${ic("search")}</button>${__LANG()}<button class="tb" data-sheet="notifs" aria-label="Bildirimler">${ic("bell")}${unread()?`<span class="nb">${unread()}</span>`:""}</button><details class="tnd avd"><summary class="av" title="Profil">${__INI()}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><button class="ddi" ${go("docs")}>${ic("doc")}<span>Belgelerim</span></button><button class="ddi" ${go("finans")}>${ic("r:bankada-para")}<span>Finans</span></button><button class="ddi" ${go("garanti")}>${ic("shield")}<span>Garanti merkezi</span></button><button class="ddi" ${go("destek")}>${ic("help")}<span>Destek</span></button></div></details></header>${ctx()==="genel"?`<nav class="tnav"><span class="tgen">${ic("r:bina")}<b>Tüm mülkler</b><small>Bir projeyle çalışmak için soldan seçin</small></span></nav>`:topNav()}
  <main class="main"><div class="wrap">${ov!=null?ov:(V[S.r]||V.home)()}</div></main></div></div>
  <nav class="tabbar">${[["home","Ana sayfa","home"],["props","Mülklerim","folder"],["drawer","Modüller","flow"],["profile","Profil","user"]].map(([k,t,i])=>k==="profile"?`<button data-act="go" data-r="profile">${ic(i)}${t}</button>`:k==="drawer"?`<button data-drawer="1" aria-current="${S.r==="prop"}">${ic(i)}${t}</button>`:`<button ${go(k)} aria-current="${navKey()===k}">${k==="home"&&pending().length?'<span class="dotb"></span>':""}${ic(i)}${t}</button>`).join("")}</nav>
@@ -5552,8 +5552,8 @@ html.r15d .spin{width:16px;height:16px;border-radius:50%;border:2px solid #CFE2F
 html.r15d .ws b,html.r15d .ws small{text-decoration:none!important}
 html.r15d .wdemo{border-style:dashed!important;color:#1859C9!important}
 
-html.r15d .own .lptiles{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px 2px 2px}
-html.r15d .own .lptile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;border-radius:10px;padding:8px 9px;color:#fff;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;min-width:0;box-shadow:0 3px 10px rgba(30,90,160,.12)}
+html.r15d .own .lptiles{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 2px 2px}
+html.r15d .own .lptile{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;border-radius:10px;padding:7px 2px;font-size:10.5px!important;color:#fff;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;min-width:0;box-shadow:0 3px 10px rgba(30,90,160,.12)}
 html.r15d .own .lptile span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.r15d .own .lptile svg{width:16px!important;height:16px!important;color:#fff!important;flex:none}
 html.r15d .own .lptile.g-blue{background:linear-gradient(135deg,#3B82F6,#60A5FA)}html.r15d .own .lptile.g-teal{background:linear-gradient(135deg,#14A3B8,#3CC9D9)}html.r15d .own .lptile.g-orange{background:linear-gradient(135deg,#F59E2E,#FBBF5A)}html.r15d .own .lptile.g-violet{background:linear-gradient(135deg,#8B5CF6,#E25C9A)}
@@ -5578,6 +5578,17 @@ html.r15d .spc{display:flex;align-items:center;gap:12px;padding:20px 16px 8px}ht
 html.r15d .skv{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:6px 8px}html.r15d .skv>div{padding:10px 8px;border-bottom:1px solid #EEF3F9}html.r15d .skv small{display:block;color:#7486A0;font-size:11.5px}html.r15d .skv b{font-size:13.5px;color:#14243C}
 html.r15d .sproj .sbody>.btn{margin:auto 16px 16px;justify-content:center}
 @media (max-width:899px){html.r15d .slides{grid-auto-columns:88%}html.r15d .slide{height:400px}html.r15d .shead{flex-direction:column;align-items:stretch}html.r15d .snav{justify-content:space-between}html.r15d .sk b{font-size:19px}html.r15d .shead h1{font-size:20px}}
+
+html.r15d .own aside.side.lp .lptiles{display:none!important}
+html.r15d .own .qbar{display:flex;gap:6px;margin-right:6px}
+html.r15d .own .qb{display:flex;align-items:center;gap:7px;border:1px solid #DCEBF8;background:#fff;border-radius:11px;padding:5px 11px 5px 5px;font-size:13px;font-weight:600;color:#14243C;cursor:pointer;white-space:nowrap}
+html.r15d .own .qb:hover{border-color:#9DC0F5}
+html.r15d .own .qb .qi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff}
+html.r15d .own .qb .qi svg{width:15px!important;height:15px!important;color:#fff!important}
+html.r15d .own .qb.g-blue .qi{background:linear-gradient(135deg,#3B82F6,#60A5FA)}html.r15d .own .qb.g-teal .qi{background:linear-gradient(135deg,#14A3B8,#3CC9D9)}html.r15d .own .qb.g-orange .qi{background:linear-gradient(135deg,#F59E2E,#FBBF5A)}html.r15d .own .qb.g-violet .qi{background:linear-gradient(135deg,#8B5CF6,#E25C9A)}
+html.r15d .own .qb[aria-current="true"]{border-color:#2F6FE4;background:#EEF4FE}
+@media (max-width:1279px){html.r15d .own .qb{padding:5px}html.r15d .own .qb>span:last-child{display:none}}
+@media (max-width:899px){html.r15d .own .qbar{display:none}}
 </style>
 <script>
 document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.tnd")&&d.open)document.querySelectorAll("details.tnd[open]").forEach(x=>{if(x!==d)x.open=false})},true);
