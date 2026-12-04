@@ -4868,7 +4868,7 @@ const ptab=(id,q)=>(S.lt&&S.lt[id])||(q.step==="takip"||q.done?"takip":q.step);
 function treeHTML(){const pd=pending().length;
  const props=Object.entries(PROPS).map(([id,q])=>{const on=id===S.pid;const c=pcol(id);const pc=q.done?100:pct(q);
   return `<div class="lpm${on?" on":""}" style="--pc:${c}"><button class="nav lpp" data-go="mulk" data-pid="${id}" aria-current="${S.r==="mulk"&&on}" title="${q.t} · ${q.k}"><span class="pdot"></span><span class="nt1">${sname(id)}</span><em class="lpc2">%${pc}</em></button>${on?`<button class="nav lpj" data-go="prop" data-pid="${id}" data-tab="${ptab(id,q)}" aria-current="${S.r==="prop"}" title="Tadilat projesi"><span class="nt1">Tadilat projesi · <i>${stepName(q)}</i></span></button>`:""}</div>`}).join("");
- return `<button class="nav lph" ${go("home")} aria-current="${S.r==="home"}" title="Ana sayfa">${ic("home")}<span class="nt">Ana sayfa</span>${pd?`<span class="cnt">${pd}</span>`:""}</button><div class="lpl">MÜLKLERİM</div><div class="lplist">${props}</div><button class="nav lpn" ${go("new")} title="Yeni mülk">${ic("plus")}<span class="nt">Yeni mülk</span></button>`}
+ return `<button class="nav lph" ${go("home")} aria-current="${S.r==="home"}" title="Ana sayfa">${ic("home")}<span class="nt">Ana sayfa</span>${pd?`<span class="cnt">${pd}</span>`:""}</button><div class="lpl lplh"><span>MÜLKLERİM</span><button class="lpadd" ${go("new")} title="Yeni mülk" aria-label="Yeni mülk">${ic("plus")}</button></div><div class="lplist">${props}</div>`}
 function side(){return `<aside class="side lp"><div class="brand">${LOGO("lg1")}<div class="bt"><b>remont<i>15</i></b><small>Mülk sahibi · ${__NAME()}</small></div></div>${treeHTML()}<button class="lpt" data-lpc="1" title="Paneli daralt / aç">${ic("chev")}<span class="nt">Paneli daralt</span></button></aside>`}
 const stepName=p=>p.done?"Teslim edildi":STEPS.find(s=>s[0]===p.step)[1];
 const V={};
@@ -5502,6 +5502,12 @@ html.r15d .own .pc2 .pp>span{display:flex;flex-direction:column;align-items:flex
 html.r15d .own .pc2 .pf-strip{margin-top:3px;padding:2px 8px 2px 3px!important}html.r15d .own .pc2 .pf-strip .pf-ph{width:22px!important;height:22px!important}
 html.r15d .pvtag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#5F7088;background:#EEF4FB;border:1px solid #DCEBF8;border-radius:20px;padding:3px 10px;margin:0 0 10px}
 html.r15d .pvtag svg{width:13px;height:13px}
+
+html.r15d .own .lplh{display:flex;align-items:center;justify-content:space-between;padding-right:4px!important}
+html.r15d .own .lpadd{width:22px;height:22px;border-radius:6px;border:1px solid #CFE2F5;background:#F4F9FE;color:#1859C9;display:grid;place-items:center;cursor:pointer;padding:0}
+html.r15d .own .lpadd:hover{background:#1859C9;color:#fff;border-color:#1859C9}
+html.r15d .own .lpadd svg{width:13px;height:13px}
+html.r15d .own .app.lpc .lplh{display:flex!important;justify-content:center;padding:8px 0 3px!important}html.r15d .own .app.lpc .lplh span{display:none}
 </style>
 <script>
 document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.tnd")&&d.open)document.querySelectorAll("details.tnd[open]").forEach(x=>{if(x!==d)x.open=false})},true);
