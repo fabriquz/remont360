@@ -1,5 +1,235 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>remont360</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%232F7BF6%27/%3E%3Cpath d=%27M10.2 16.4 16 11.2l5.8 5.2v7.1h-3.9v-3.9h-3.8v3.9h-3.9z%27 fill=%27white%27/%3E%3C/svg%3E">
+<title>remont360</title>
+<style>
+/* remont360 ikon seti: lacivert + yeşil */
+.dbox{max-width:520px;gap:12px}
+.dbox .ehead h1{font-size:20px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.door{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px 12px;border:1.5px solid #DFE6EF;border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:#0E1B2C;transition:border-color .15s,background .15s}
+.door:hover{border-color:#B9CBE3}
+.door[aria-pressed="true"]{border-color:#0E2240;background:#F4F8FD;box-shadow:0 0 0 3px rgba(14,34,64,.08)}
+.door .dico{width:44px;height:44px;border-radius:11px;background:#EEF4FD;display:grid;place-items:center;color:#0E2240}
+.door .dico svg{width:24px;height:24px}
+.door b{font-size:13.5px;line-height:1.2}
+.door small{font-size:11px;color:#5F7088;line-height:1.3}
+.dph{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#5F7088}
+.dph input{font:inherit;font-size:15px;font-weight:500;color:#0E1B2C;border:1px solid #DFE6EF;border-radius:10px;padding:11px 12px;background:#fff}
+.dph input:focus{outline:2px solid #2F6FE4;outline-offset:0}
+.dnote{color:#5F7088;font-size:11.5px;text-align:center}
+@media (max-width:440px){.doors{gap:6px}.door{padding:12px 4px 10px}.door small{display:none}.door b{font-size:12.5px}}
+svg .r2{stroke:var(--r360-acc,#17A06A)} svg .r3{stroke:#D23F3F} svg .r3f{fill:#D23F3F}
+.btn.primary,.k-btn:not(.ghost),.chip[aria-pressed="true"],.k-chip[aria-pressed="true"],.big-btn,.msg.mine,.tick,.dot,.pill,.k-pill,.alert,.k-alert,.ico.ok,.ico.warn,.ico.bad,.fillbtn,.k-badge,.own .btn,.own .pill,.own .alert,.own .cnt{--r360-acc:currentColor}
+.own .nav svg,.k6side .navbtn svg,.own .tb svg,.k-search svg,.iconbtn svg{color:#0E2240}
+.own .nav[aria-current="true"] svg,.k6side .navbtn[aria-current="true"] svg{color:var(--acc,#2F6FE4)}
+.own .ti,.k-ti{background:#EEF4FD!important}
+.own .ti svg,.k-ti svg{color:#0E2240!important}
+/* Tanıtım sitesi v2: sade, kurumsal */
+.site.lp.x{max-width:none;padding:0;gap:0;background:#fff}
+.x-w{max-width:1120px;margin:0 auto;padding:0 24px}
+.x-nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.x-nav .x-w{display:flex;align-items:center;gap:28px;height:60px}.x-nav .lp-links{font-size:14px;gap:24px}
+.x-hero{background:var(--nv);color:#fff;overflow:hidden}
+.x-hero .x-w{position:relative;min-height:440px;display:flex;align-items:center}
+.x-plan{position:absolute;right:-20px;top:50%;transform:translateY(-50%);width:560px;max-width:58%;color:#fff;opacity:.13;pointer-events:none}
+.x-htxt{position:relative;max-width:620px;padding:64px 0}
+.x-over{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6FD6A8}
+.x-hero h1{color:#fff;font-size:58px;line-height:1.04;letter-spacing:-.035em;margin:14px 0 14px}
+.x-tri{font-family:var(--f-display);font-size:22px;font-weight:600;color:#fff;opacity:.92;margin:0 0 10px;letter-spacing:-.01em}
+.x-lead{font-size:17px;color:#AFC0D8;margin:0}
+.x-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.x-hero .lp-btn{background:var(--gr);border-color:var(--gr)}.x-hero .lp-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.x-trust{border-bottom:1px solid var(--ln)}
+.x-trust .x-w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.x-trust .x-w>div{display:flex;gap:12px;padding:22px 20px 22px 0}
+.x-trust svg{width:20px;height:20px;color:var(--gr);flex:none;margin-top:2px}.x-trust b{display:block;font-size:14px;color:var(--nv)}.x-trust small{color:#5F7088;font-size:13px;line-height:1.45}
+.x-sec{padding:56px 0}.x-alt{background:#F5F7FA;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.x-sh{margin-bottom:24px}.x-sh small{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gr)}.x-sh h2{font-size:30px;letter-spacing:-.025em;color:var(--nv);margin:6px 0 0}
+.x-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln)}
+.x-steps li{padding:20px 20px 22px 0;border-bottom:1px solid var(--ln);display:flex;flex-direction:column;gap:4px}
+.x-n{font-family:var(--f-display);font-size:13px;font-weight:700;color:var(--gr);margin-bottom:6px}
+.x-steps b{font-size:16px;color:var(--nv)}.x-steps small{color:#5F7088;font-size:13.5px;line-height:1.45}
+.x-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.x-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.x-list li{display:flex;gap:14px}.x-list svg{width:20px;height:20px;color:var(--gr);flex:none;margin-top:2px}.x-list b{display:block;color:var(--nv);font-size:15px}.x-list small{color:#5F7088;font-size:14px}
+.x .lp-mock{box-shadow:0 20px 50px rgba(11,29,56,.16);border:1px solid var(--ln)}
+.x-pk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.x-pk>div{border:1px solid var(--nv);background:var(--nv);color:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:6px}.x-pk>div.alt{background:#fff;color:var(--nv);border-color:var(--ln)}
+.x-pk b{font-family:var(--f-display);font-size:24px;letter-spacing:-.02em}.x-pk>div>small{color:#A9BAD3;font-size:14px}.x-pk>div.alt>small{color:#5F7088}
+.x-pk ul{list-style:none;margin:14px 0 20px;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14.5px}.x-pk li{display:flex;gap:9px;align-items:center}.x-pk li svg{width:16px;height:16px;color:#3FD39A;flex:none}.x-pk .alt li svg{color:var(--gr)}
+.x-pk .lp-btn{align-self:flex-start;background:var(--gr);border-color:var(--gr)}.x-pk .alt .lp-btn{background:var(--nv);border-color:var(--nv);color:#fff}
+.x-final{background:var(--nv);color:#fff;padding:44px 0}
+.x-final .x-w{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.x-final h2{color:#fff;font-size:26px;letter-spacing:-.02em}.x-final p{color:#AFC0D8;margin:6px 0 0}
+.x-roles{display:flex;gap:10px;flex-wrap:wrap}
+.x-roles button{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:11px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.x-roles button:hover{background:rgba(255,255,255,.12)}.x-roles svg{width:17px;height:17px}.x-roles svg:last-child{width:15px;height:15px;opacity:.6}
+.x-foot{padding:22px 0}.x-foot .x-w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.x-foot small{color:#5F7088;font-size:12.5px}.x-foot .brand{font-size:16px;padding:0}
+@media (max-width:899px){.x-hero h1{font-size:40px}.x-htxt{padding:48px 0}.x-plan{max-width:90%;right:-30%;opacity:.08}.x-trust .x-w,.x-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.x-split,.x-pk{grid-template-columns:minmax(0,1fr);gap:28px}.x-sec{padding:40px 0}}
+@media (max-width:520px){.x-w{padding:0 16px}.x-nav .x-w{gap:12px}.x-hero h1{font-size:34px}.x-tri{font-size:18px}.x-trust .x-w,.x-steps{grid-template-columns:minmax(0,1fr)}.x-trust .x-w>div{padding:16px 0;border-bottom:1px solid var(--ln)}.x-pk>div{padding:22px}.x-roles,.x-roles button{width:100%}.x-mtbl{}}
+/* v3: güçlü renk, renkli ikon karoları, ürün görseli */
+.y{--bl:#2563EB;--tl:#14B8A6;--nv:#0A1A33}
+.y-ti{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#E8F0FF,#DCE8FB);color:#0E2240;box-shadow:inset 0 0 0 1px rgba(37,99,235,.14)}
+.y-ti svg{width:24px;height:24px}.y-ti.g{background:linear-gradient(135deg,#E4F7EE,#D3F0E3);box-shadow:inset 0 0 0 1px rgba(23,160,106,.18)}
+.y-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 10%,rgba(37,99,235,.55),transparent 60%),radial-gradient(700px 420px at 70% 110%,rgba(20,184,166,.35),transparent 60%),linear-gradient(160deg,#0A1A33 0%,#0D2347 55%,#0B2A4A 100%)}
+.y-hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:540px;padding-bottom:70px}
+.y .x-htxt{padding:56px 0 0}
+.y-over{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7EE8BC;background:rgba(23,160,106,.14);border:1px solid rgba(126,232,188,.3);border-radius:99px;padding:6px 14px 6px 10px}
+.y-over svg{width:18px;height:18px}.y-over .r2{stroke:#7EE8BC}
+.y-hero h1{color:#fff;font-size:60px;line-height:1.03;letter-spacing:-.035em;margin:20px 0 16px}
+.y-hero h1 em{font-style:normal;background:linear-gradient(90deg,#60A5FA,#2DD4BF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.y .x-tri{font-size:22px;color:#fff}.y .x-lead{color:#B6C6DE}
+.y-hero .lp-btn{background:linear-gradient(135deg,#17A06A,#14B87F);border-color:transparent;box-shadow:0 10px 24px rgba(23,160,106,.35)}
+body{margin:0}.y-hero .lp-btn.ghost{color:#fff;background:rgba(255,255,255,.06);box-shadow:none;border-color:rgba(255,255,255,.3)}
+.y-vis{position:relative;height:420px;margin-top:40px}
+.y-plan{position:absolute;inset:0;width:100%;height:100%;color:#7FB2FF;opacity:.35}
+.y-card{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;color:#0E2240;border-radius:14px;padding:12px 14px;box-shadow:0 24px 50px rgba(3,10,25,.45);font-size:13px}
+.y-card small{display:block;color:#5F7088;font-size:12px}.y-card b{display:block;font-size:14px}.y-card b.gr{font-size:22px;color:#17A06A;letter-spacing:-.01em}
+.y-c1{top:26px;left:4%}
+.y-c2{top:70px;right:2%;flex-direction:column;align-items:stretch;gap:8px;width:200px}.y-c2 .lp-pb{height:7px}.y-c2 .lp-pb i{background:linear-gradient(90deg,var(--bl),var(--tl))}
+.y-row{display:flex;justify-content:space-between;align-items:baseline}.y-row b{font-size:16px}
+.y-c3{top:205px;left:10%;right:6%}.y-c3>span:nth-child(2){flex:1}
+.y-c4{bottom:18px;right:4%;max-width:300px}
+.y-trust{margin-top:-46px;position:relative;z-index:2}
+.y-tbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--ln);border-radius:16px;box-shadow:0 18px 40px rgba(10,26,51,.10)}
+.y-tbox>div{display:flex;gap:12px;padding:20px 18px;border-right:1px solid var(--ln)}.y-tbox>div:last-child{border-right:0}
+.y-tbox b{display:block;font-size:14px;color:var(--nv)}.y-tbox small{color:#5F7088;font-size:12.5px;line-height:1.45}
+.y-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.y-steps li{position:relative;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .2s,border-color .2s}
+.y-steps li:hover{border-color:#BFD3F5;box-shadow:0 12px 28px rgba(10,26,51,.08)}
+.y-steps .x-n{position:absolute;top:16px;right:18px;color:#9AB0D0;margin:0}
+.y-steps .y-ti{margin-bottom:10px}.y-steps b{font-size:16px;color:var(--nv)}.y-steps small{color:#5F7088;font-size:13.5px;line-height:1.45}
+.y .x-alt{background:linear-gradient(180deg,#F3F7FD,#EEF4FB)}
+.y .x-list li{align-items:center}
+.y-pk>div{position:relative;overflow:hidden}
+.y-pk>div:not(.alt){background:radial-gradient(500px 260px at 100% 0%,rgba(37,99,235,.55),transparent 60%),linear-gradient(150deg,#0A1A33,#12305C);border:0}
+.y-pi{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;margin-bottom:8px}.y-pi svg{width:28px;height:28px}.y-pi .r2{stroke:#4ADE9F}
+.y-pk .alt .y-pi{background:linear-gradient(135deg,#E4F7EE,#D3F0E3);border-color:transparent;color:#0E2240}
+.y-pk .alt{box-shadow:0 12px 30px rgba(10,26,51,.06)}
+.y-final{background:radial-gradient(700px 300px at 90% 0%,rgba(37,99,235,.5),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(20,184,166,.3),transparent 60%),#0A1A33}
+.y-final .x-roles svg:first-child{width:20px;height:20px}.y-final .r2{stroke:#4ADE9F}
+@media (max-width:899px){.y-hgrid{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0}.y-hero h1{font-size:42px}.y-vis{height:380px;margin-top:10px}.y-tbox,.y-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.y-tbox>div{border-right:0;border-bottom:1px solid var(--ln)}}
+@media (max-width:520px){.y-hero h1{font-size:36px}.y-vis{height:360px}.y-c1{left:0}.y-c2{right:0;width:170px;top:96px}.y-c3{left:0;right:0;top:190px}.y-c4{right:0;left:12%;bottom:10px}.y-tbox,.y-steps{grid-template-columns:minmax(0,1fr)}}
+/* v4: dijital inşaat üst bölüm */
+.z-hero{--cy:#38D6F0;--am:#F5A524;background:radial-gradient(800px 460px at 80% 30%,rgba(56,214,240,.16),transparent 60%),radial-gradient(500px 300px at 10% 100%,rgba(245,165,36,.10),transparent 60%),linear-gradient(180deg,#0A0E13 0%,#0F1620 100%)}
+.z-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(56,214,240,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,214,240,.07) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 100%);pointer-events:none}
+.z-hero .x-w{position:relative}
+.z-hero .y-over{color:var(--am);background:rgba(245,165,36,.10);border-color:rgba(245,165,36,.35)}.z-hero .y-over svg{color:var(--am)}.z-hero .y-over .r2{stroke:var(--am)}
+.z-hero h1 em{background:linear-gradient(90deg,#FFC24B,#F58A24)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent}
+.z-hero .x-lead{color:#9FB0C2}
+.z-vis{height:auto;aspect-ratio:560/470;margin-top:30px}
+.z-iso{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.z-iso .g{stroke:rgba(56,214,240,.16);stroke-width:.8}
+.z-iso .fl{fill:rgba(56,214,240,.05);stroke:none}
+.z-iso .wet{fill:rgba(23,160,106,.28);stroke:#2BD99A;stroke-width:1}
+.z-iso .wa{fill:rgba(56,214,240,.14);stroke:var(--cy);stroke-width:1.2}
+.z-iso .win{fill:rgba(160,230,255,.30);stroke:var(--cy);stroke-width:1}
+.z-iso .wb{fill:rgba(56,214,240,.05);stroke:var(--cy);stroke-width:1.1;stroke-dasharray:5 5}
+.z-iso .door{fill:#0D131B;stroke:var(--cy);stroke-width:1}
+.z-iso .wc{fill:rgba(56,214,240,.10);stroke:var(--cy);stroke-width:1}
+.z-iso .st{stroke:rgba(56,214,240,.35);stroke-width:.8}
+.z-iso .e{stroke:var(--cy);stroke-width:1.6}
+.z-iso .el{fill:none;stroke:var(--am);stroke-width:2;stroke-dasharray:6 4}
+.z-iso .pl{fill:none;stroke:#2BD99A;stroke-width:2.4}
+.z-iso .ce{fill:rgba(96,165,250,.10);stroke:#7FB2FF;stroke-width:1;stroke-dasharray:3 4}
+.z-iso .dm{stroke:rgba(200,220,235,.55);stroke-width:1}
+.z-iso .dt{fill:rgba(200,220,235,.8);font-size:11px;font-family:var(--f-body);letter-spacing:.04em}
+.z-iso .nd{fill:#0A0E13;stroke:var(--cy);stroke-width:1.6}
+.z-scan{position:absolute;left:4%;right:4%;top:6%;height:2px;background:linear-gradient(90deg,transparent,var(--cy),transparent);box-shadow:0 0 18px 4px rgba(56,214,240,.35);opacity:.7;animation:zscan 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes zscan{from{top:6%}to{top:86%}}
+@media (prefers-reduced-motion:reduce){.z-scan{animation:none;display:none}}
+.z-tag{position:absolute;transform:translate(-8px,-50%);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:11.5px;font-weight:600;color:#E8F1F8;background:rgba(10,14,19,.82);border:1px solid rgba(56,214,240,.35);border-radius:99px;padding:4px 10px 4px 8px;backdrop-filter:blur(4px)}
+.z-tag i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 0 3px rgba(56,214,240,.2)}
+.z-tag.ok i{background:#2BD99A;box-shadow:0 0 0 3px rgba(43,217,154,.2)}.z-tag.warn i{background:var(--am);box-shadow:0 0 0 3px rgba(245,165,36,.2)}.z-tag.acc i{background:#7FB2FF}
+.z-c1{left:-2%;bottom:4%}
+.z-c2{right:-2%;top:-2%;width:190px;flex-direction:column;align-items:stretch;gap:8px}.z-c2 .lp-pb{height:7px}.z-c2 .lp-pb i{background:linear-gradient(90deg,#F5A524,#FFC24B)}
+@media (max-width:899px){.z-vis{margin-top:0}.z-c1{left:0}.z-c2{right:0}}
+@media (max-width:520px){.z-tag{font-size:10px;padding:3px 8px 3px 6px}.z-tag.warn{left:38%!important;top:20%!important}.z-tag.acc{left:48%!important;top:30%!important}.z-c2{display:none}.z-c1{bottom:0}}
+.z-ai b{font-size:11px;letter-spacing:.04em;background:var(--am);color:#0A0E13;border-radius:5px;padding:1px 6px}
+.z-slogan{display:inline-block;margin:0 0 10px;font-family:var(--f-display);font-size:17px;font-weight:600;color:#BFF3FF;border-left:3px solid var(--cy);padding:2px 0 2px 12px}
+.z-aitag{position:absolute;left:30%;top:2%;display:flex;align-items:center;gap:10px;background:rgba(10,14,19,.88);border:1px solid rgba(56,214,240,.55);border-radius:12px;padding:8px 12px 8px 8px;color:#fff;font-weight:700;font-size:14px;box-shadow:0 0 30px rgba(56,214,240,.25)}
+.z-aitag>b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#38D6F0,#2563EB);font-size:13px;color:#fff}
+.z-aitag small{display:block;font-size:11px;font-weight:600;color:#8FD9EA;letter-spacing:.02em}
+@media (max-width:520px){.z-aitag{left:4%;top:-4%;font-size:12.5px}.z-aitag>b{width:28px;height:28px}.z-slogan{font-size:15px}}
+/* v6: Remont15 canlı aşamalar */
+.z-right{position:relative;margin-top:30px}
+.z-right .z-vis{margin-top:0}
+.zs{transition:opacity .7s ease}
+.z-right .zs:not(.s0){opacity:0}
+.z-right.on1 .s1,.z-right.on2 .s2,.z-right.on3 .s3,.z-right.on4 .s4,.z-right.on5 .s5{opacity:1}
+.z-right.cur1 .s1,.z-right.cur2 .s2,.z-right.cur3 .s3,.z-right.cur4 .s4,.z-right.cur5 .s5{filter:drop-shadow(0 0 6px rgba(56,214,240,.7))}
+.z-iso .dash{stroke-dasharray:5 5}
+.z-iso .w0{fill:rgba(56,214,240,.04);stroke:var(--cy);stroke-width:1}
+.z-iso .ac .bt,.z-iso .ac .bx,.z-iso .ac .by{fill:#CFE8F2;stroke:#0A0E13;stroke-width:.6}
+.z-iso .scr{fill:rgba(150,170,190,.28);stroke:none}
+.z-iso .pla{fill:rgba(170,190,210,.30);stroke:#9FC4D8;stroke-width:1}
+.z-iso .door{fill:#0D131B;stroke:var(--cy);stroke-width:1}
+.z-iso .winh{fill:#0D131B;stroke:var(--cy);stroke-width:1}
+.z-iso .ce{fill:rgba(235,242,250,.55);stroke:#fff;stroke-width:1}.z-iso .cel{stroke:rgba(140,160,180,.6);stroke-width:.7}
+.z-iso .tile,.z-iso .tilew{fill:rgba(120,205,225,.55);stroke:#BDEFFA;stroke-width:.8}.z-iso .tl{stroke:rgba(255,255,255,.65);stroke-width:.6}
+.z-iso .paint{fill:#EFE7DA;stroke:#fff;stroke-width:.8}.z-iso .paint2{fill:#E2D8C8;stroke:#fff;stroke-width:.8}
+.z-iso .wood{fill:#B98A5E;stroke:none}.z-iso .wl{stroke:rgba(90,60,35,.45);stroke-width:.7}
+.z-iso .doorp{fill:#7A5634;stroke:#3E2A18;stroke-width:1}
+.z-iso .glass{fill:rgba(160,225,255,.75);stroke:#fff;stroke-width:1.4}.z-iso .mul{stroke:#fff;stroke-width:1.4}
+.z-iso .fu .bt{fill:#F4F6F8}.z-iso .fu .bx{fill:#C9D2DC}.z-iso .fu .by{fill:#DDE3EA}.z-iso .fu polygon,.z-iso .fu2 polygon{stroke:#55657A;stroke-width:.6}
+.z-iso .fu2 .bt{fill:#5B7FA6}.z-iso .fu2 .bx{fill:#3F5F84}.z-iso .fu2 .by{fill:#4C6E95}
+.z-iso .rug polygon{fill:#2F4A6A;stroke:none}
+.z-iso .lamp{fill:#FFE4A3;filter:drop-shadow(0 0 8px #FFC24B)}
+.z-live{right:-2%;top:-4%;width:230px;flex-direction:column;align-items:stretch;gap:6px}
+.z-lh{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#5F7088;letter-spacing:.03em}
+.z-dot{width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:zpulse 1.4s infinite}
+@keyframes zpulse{70%{box-shadow:0 0 0 7px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.zl{display:none}.zl0{display:block}
+.z-right.cur1 .zl0,.z-right.cur2 .zl0,.z-right.cur3 .zl0,.z-right.cur4 .zl0,.z-right.cur5 .zl0,.z-right.cur6 .zl0{display:none}
+.z-right.cur1 .zl1,.z-right.cur2 .zl2,.z-right.cur3 .zl3,.z-right.cur4 .zl4,.z-right.cur5 .zl5,.z-right.cur6 .zl6{display:block}
+.zl b{font-size:15px}.zl small{font-size:11.5px}
+.z-pb{height:6px;background:#E6ECF3;border-radius:6px;overflow:hidden}.z-pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F5A524,#2BD99A);transition:width .7s ease}
+.z-right.cur1 .z-pb i{width:16.6%}.z-right.cur2 .z-pb i{width:33.3%}.z-right.cur3 .z-pb i{width:50%}.z-right.cur4 .z-pb i{width:66.6%}.z-right.cur5 .z-pb i{width:83.3%}.z-right.cur6 .z-pb i{width:100%}
+.z-stamp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:all .5s ease;display:flex;align-items:center;gap:12px;background:#fff;color:#0E2240;border-radius:16px;padding:14px 18px;box-shadow:0 0 0 4px rgba(43,217,154,.35),0 24px 50px rgba(0,0,0,.5)}
+.z-stamp svg{width:40px;height:40px}.z-stamp b{display:block;font-size:18px}.z-stamp small{color:#17A06A;font-weight:700;font-size:12.5px}
+.z-right.cur6 .z-stamp{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.z-tl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;position:relative;z-index:1}
+.z-tl li{display:flex;flex-direction:column;gap:6px;font-size:11px;line-height:1.25;color:#7E90A6;font-weight:600}
+.z-tl li i{height:4px;border-radius:4px;background:rgba(255,255,255,.12);transition:background .5s}
+.z-right.on1 .zt1,.z-right.on2 .zt2,.z-right.on3 .zt3,.z-right.on4 .zt4,.z-right.on5 .zt5,.z-right.on6 .zt6{color:#DDE8F2}
+.z-right.on1 .zt1 i,.z-right.on2 .zt2 i,.z-right.on3 .zt3 i,.z-right.on4 .zt4 i,.z-right.on5 .zt5 i,.z-right.on6 .zt6 i{background:#2BD99A}
+.z-right.cur1 .zt1 i,.z-right.cur2 .zt2 i,.z-right.cur3 .zt3 i,.z-right.cur4 .zt4 i,.z-right.cur5 .zt5 i{background:var(--am)}
+.z-right.cur1 .zt1,.z-right.cur2 .zt2,.z-right.cur3 .zt3,.z-right.cur4 .zt4,.z-right.cur5 .zt5,.z-right.cur6 .zt6{color:#fff}
+.z-hero .y-hgrid{padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){.zs,.z-pb i,.z-stamp,.z-tl li i{transition:none}.z-dot{animation:none}}
+@media (max-width:520px){.z-live{width:180px;right:0;top:-8%}.z-tl li span{display:none}.z-stamp b{font-size:15px}.z-stamp svg{width:30px;height:30px}}
+/* v7: Canlı Remont15 ikizi paneli */
+.zt-panel{position:relative;background:linear-gradient(180deg,#132033,#0F1A2B);border:1px solid rgba(56,214,240,.18);border-radius:20px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.45);margin-top:30px}
+.zt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.zt-title{display:flex;align-items:center;gap:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#E8F1F8;text-transform:uppercase}
+.zt-title i{width:8px;height:8px;border-radius:50%;background:#2BD99A;box-shadow:0 0 0 0 rgba(43,217,154,.6);animation:zpulse2 1.6s infinite}
+@keyframes zpulse2{70%{box-shadow:0 0 0 7px rgba(43,217,154,0)}100%{box-shadow:0 0 0 0 rgba(43,217,154,0)}}
+.zt-tabs{display:flex;gap:2px;background:rgba(255,255,255,.05);border-radius:10px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.zt-tabs button{border:0;background:transparent;color:#9FB0C2;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.zt-tabs button:hover{color:#fff}.zt-tabs button[aria-pressed="true"]{background:#fff;color:#0E2240}
+.zt-stage{position:relative;margin-top:12px;background:radial-gradient(420px 260px at 50% 55%,rgba(56,214,240,.10),transparent 70%),#0A111C;border-radius:14px;overflow:hidden}
+.zt-stage .z-vis{margin:0 auto;width:100%;max-width:560px}
+.zt-stage .z-aitag{left:12px;top:12px}
+.zt-demo{position:absolute;right:12px;top:14px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#7E90A6;text-transform:uppercase}
+.zt-prog{display:flex;align-items:center;gap:12px;margin:12px 2px 10px}
+.zt-dots{display:flex;gap:4px}.zt-dots i{width:14px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);transition:all .4s}
+.z-right.on1 .zt-dots i:nth-child(1),.z-right.on2 .zt-dots i:nth-child(2),.z-right.on3 .zt-dots i:nth-child(3),.z-right.on4 .zt-dots i:nth-child(4),.z-right.on5 .zt-dots i:nth-child(5),.z-right.on6 .zt-dots i:nth-child(6){background:#2BD99A}
+.z-right.cur1 .zt-dots i:nth-child(1),.z-right.cur2 .zt-dots i:nth-child(2),.z-right.cur3 .zt-dots i:nth-child(3),.z-right.cur4 .zt-dots i:nth-child(4),.z-right.cur5 .zt-dots i:nth-child(5){background:var(--am);width:26px}
+.zt-prog .zl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#DDE8F2}.zt-prog .zl small{color:#7E90A6;font-family:var(--f-body);margin-left:8px;display:inline}
+.zt-prog .zl.zl0,.zt-prog .zl{display:none}
+.z-right.cur0 .zt-prog .zl0,.z-right:not([class*="cur"]) .zt-prog .zl0{display:block}
+.z-right.cur1 .zt-prog .zl1,.z-right.cur2 .zt-prog .zl2,.z-right.cur3 .zt-prog .zl3,.z-right.cur4 .zt-prog .zl4,.z-right.cur5 .zt-prog .zl5,.z-right.cur6 .zt-prog .zl6{display:block}
+.zt-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zt-kpi>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px}
+.zt-kpi small{display:block;font-size:11.5px;color:#8DA0B6}.zt-kpi b{display:block;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;color:#fff}.zt-kpi b.g{color:#2BD99A}
+.zt-kpi .zk{display:none}.z-right.cur0 .zk0,.z-right:not([class*="cur"]) .zk0,.z-right.cur1 .zk1,.z-right.cur2 .zk2,.z-right.cur3 .zk3,.z-right.cur4 .zk4,.z-right.cur5 .zk5,.z-right.cur6 .zk6{display:inline}
+.zt-panel .z-stamp{top:46%}
+@media (max-width:520px){.zt-panel{padding:12px;border-radius:16px}.zt-title{font-size:11px}.zt-kpi b{font-size:14px}.zt-kpi>div{padding:8px 9px}.zt-prog .zl small{display:none}.zt-stage .z-aitag{transform:scale(.8);transform-origin:top left;left:8px;top:8px}}
+</style>
+<script>
+var R360I={"giris-musteri": "<path d=\"M3.5 10.5 12 3.8l8.5 6.7\"/><path d=\"M5.5 9v10.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9\"/><circle class=\"r2\" cx=\"12\" cy=\"12.6\" r=\"2.1\"/><path class=\"r2\" d=\"M8.7 20.5c.4-2 1.7-3.3 3.3-3.3s2.9 1.3 3.3 3.3\"/>", "giris-partner": "<rect x=\"3.5\" y=\"7.5\" width=\"17\" height=\"12\" rx=\"2.2\"/><path d=\"M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h7M13.5 12.5h7\"/><rect class=\"r2\" x=\"10.5\" y=\"11\" width=\"3\" height=\"3.2\" rx=\".8\"/>", "giris-uygulayici": "<path d=\"M5.5 16.5V14a6.5 6.5 0 0 1 13 0v2.5\"/><path d=\"M3.5 16.5h17V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18Z\"/><path class=\"r2\" d=\"M10 8.2V6.3a.8.8 0 0 1 .8-.8h2.4a.8.8 0 0 1 .8.8v1.9M10 8.2v3.3M14 8.2v3.3\"/>", "mulk-sahibi": "<path d=\"M3.5 10.5 12 3.8l8.5 6.7\"/><path d=\"M5.5 9v10.5a1 1 0 0 0 1 1H12M18.5 9v2\"/><circle class=\"r2\" cx=\"16.5\" cy=\"14.2\" r=\"2.4\"/><path class=\"r2\" d=\"M16.5 16.6v4M16.5 19h1.6\"/>", "yetki-verilen-kisi": "<circle cx=\"9.5\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 19.5c.6-3 2.9-4.9 6-4.9 1.3 0 2.5.3 3.4.9\"/><path class=\"r2\" d=\"M14.3 17.2l2 2 4.2-4.3\"/>", "mimar": "<circle cx=\"12\" cy=\"5\" r=\"1.6\"/><path d=\"M11.3 6.5 6.5 19.5M12.7 6.5l4.8 13\"/><path class=\"r2\" d=\"M7.6 15.3a9.5 9.5 0 0 0 8.8 0\"/><path d=\"M12 3.4V2.5\"/>", "urun-hizmet-partneri": "<path d=\"M12 3.5 20 7.5v9L12 20.5 4 16.5v-9Z\"/><path d=\"M4 7.5l8 4 8-4M12 11.5v9\"/><path class=\"r2\" d=\"M8 5.5l8 4v3\"/>", "banka": "<path d=\"M3.5 9h17L12 4.2Z\"/><path d=\"M6 11.5v6M10 11.5v6M14 11.5v6M18 11.5v6M3.5 20.5h17\"/><path class=\"r2\" d=\"M11.9 6.9h.2\"/>", "sigorta": "<path d=\"M3.5 12.5A8.5 8.5 0 0 1 20.5 12.5Z\"/><path d=\"M12 12.5v5.8a2 2 0 0 1-4 0M12 4V3\"/><path class=\"r2\" d=\"M12 4c-1.8 1.9-2.6 4.8-2.6 8.5M12 4c1.8 1.9 2.6 4.8 2.6 8.5\"/>", "ekip-lideri": "<circle cx=\"9.5\" cy=\"8.5\" r=\"2.9\"/><path d=\"M4 19.5c.6-2.9 2.8-4.6 5.5-4.6s4.9 1.7 5.5 4.6\"/><path class=\"r2\" d=\"M15.3 5.9a2.9 2.9 0 0 1 0 5.3M17.6 14.8c1.4.7 2.4 2.4 2.9 4.7\"/>", "usta": "<path d=\"M14.7 6.3a4 4 0 0 0-5.1 5.1l-5.4 5.4a1.8 1.8 0 0 0 2.6 2.6l5.4-5.4a4 4 0 0 0 5.1-5.1l-2.4 2.4-2.6-.6-.6-2.6Z\"/>", "proje-yoneticisi": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2\"/><rect x=\"9\" y=\"3\" width=\"6\" height=\"3\" rx=\"1\"/><path class=\"r2\" d=\"M8.3 11l1.3 1.3 2.4-2.4M8.3 16l1.3 1.3 2.4-2.4\"/><path d=\"M14 11.2h1.8M14 16.2h1.8\"/>", "ana-sayfa": "<path d=\"M3.5 10.5 12 3.8l8.5 6.7\"/><path d=\"M5.5 9v10.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9\"/><path class=\"r2\" d=\"M10 20.5V16a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4.5\"/>", "projeler": "<path d=\"M12 3.5 21 8l-9 4.5L3 8Z\"/><path d=\"M3 12l9 4.5 9-4.5\"/><path class=\"r2\" d=\"M3 16l9 4.5 9-4.5\"/>", "paketler": "<path d=\"M4.5 8.5h15v10a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5Z\"/><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"4\" rx=\"1\"/><path class=\"r2\" d=\"M10 12h4\"/>", "remont15": "<circle cx=\"12\" cy=\"13.5\" r=\"7\"/><path d=\"M10 3h4M12 3v3.5M18.3 6.3l1.2 1.2\"/><path class=\"r2\" d=\"M12 6.5A7 7 0 0 1 19 13.5H12Z\"/>", "esnek": "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle class=\"r2\" cx=\"15\" cy=\"7\" r=\"2\"/><circle class=\"r2\" cx=\"9\" cy=\"17\" r=\"2\"/>", "belgeler": "<path d=\"M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8Z\"/><path d=\"M14 3.5V8h4.5\"/><path class=\"r2\" d=\"M9 12.5h6M9 16h4\"/>", "finans": "<path d=\"M4 7.5A1.5 1.5 0 0 1 5.5 6H18a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18Z\"/><path d=\"M15.5 6V4.9a1 1 0 0 0-1.3-.95L5.3 6.4\"/><path class=\"r2\" d=\"M19.5 10.5H16a2 2 0 0 0 0 4h3.5\"/><path class=\"r2\" d=\"M16.2 12.5h.1\"/>", "garanti-merkezi": "<path d=\"M12 3.2 5 5.8v5.4c0 4.4 2.9 8 7 9.6 4.1-1.6 7-5.2 7-9.6V5.8Z\"/><path class=\"r2\" d=\"M8.8 12.2l2.2 2.2 4.3-4.4\"/>", "destek": "<path d=\"M4.5 14v-2a7.5 7.5 0 0 1 15 0v2\"/><rect x=\"3.5\" y=\"13\" width=\"3.5\" height=\"5.5\" rx=\"1.5\"/><rect x=\"17\" y=\"13\" width=\"3.5\" height=\"5.5\" rx=\"1.5\"/><path class=\"r2\" d=\"M18.7 18.5v.5a2 2 0 0 1-2 2h-3\"/>", "yetki": "<path d=\"M11 20.5H6.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5H13l5 5v1.8\"/><path d=\"M13 3.5v5h5M8 12h5M8 15.5h2.5\"/><circle class=\"r2\" cx=\"16.5\" cy=\"15.5\" r=\"2.9\"/><path class=\"r2\" d=\"M15.1 18 14.5 21l2-1 2 1-.6-3\"/>", "mimari-plan": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"1.5\"/><path d=\"M11 3.5V9M3.5 12.5H8M11.5 12.5h9\"/><path class=\"r2\" d=\"M14.5 12.5v8\"/>", "mimar-adim": "<circle cx=\"12\" cy=\"5\" r=\"1.6\"/><path d=\"M11.3 6.5 6.5 19.5M12.7 6.5l4.8 13\"/><path class=\"r2\" d=\"M7.6 15.3a9.5 9.5 0 0 0 8.8 0\"/><path d=\"M12 3.4V2.5\"/>", "konsept-is-akisi": "<rect x=\"3.5\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.2\"/><rect x=\"14.5\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.2\"/><rect class=\"r2\" x=\"9\" y=\"15\" width=\"6\" height=\"5\" rx=\"1.2\"/><path d=\"M6.5 9v3.5h11V9M12 12.5V15\"/>", "isler-partnerler": "<path d=\"M4 6.5h8M4 12h7M4 17.5h5\"/><circle class=\"r2\" cx=\"17.3\" cy=\"9.3\" r=\"2.3\"/><path class=\"r2\" d=\"M13.6 17.5c.4-2 1.9-3.3 3.7-3.3s3.3 1.3 3.7 3.3\"/>", "esya": "<path d=\"M5 11V8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5V11\"/><path d=\"M3.5 13a2 2 0 0 1 4 0v1.5h9V13a2 2 0 0 1 4 0v4.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z\"/><path class=\"r2\" d=\"M6 18.5V20M18 18.5V20\"/>", "sepet": "<path d=\"M3 4h2.2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1\"/><circle class=\"r2\" cx=\"9.5\" cy=\"19.2\" r=\"1.4\"/><circle class=\"r2\" cx=\"17\" cy=\"19.2\" r=\"1.4\"/>", "bankada-para": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"14\" rx=\"2\"/><path d=\"M6.5 18.5v2M17.5 18.5v2\"/><circle class=\"r2\" cx=\"12\" cy=\"11.5\" r=\"3.2\"/><path class=\"r2\" d=\"M12 8.3v1.2M12 13.5v1.2M8.8 11.5H10M14 11.5h1.2\"/>", "didox-sozlesme": "<path d=\"M12 20.5H6.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5H15A1.5 1.5 0 0 1 16.5 5v4\"/><path d=\"M8 8h5.5M8 11.5h4\"/><path class=\"r2\" d=\"M18.7 11.8a1.5 1.5 0 0 1 2.1 2.1l-5.6 5.6-2.9.8.8-2.9Z\"/>", "proje-takibi": "<path d=\"M4 3.5V20h16.5\"/><path d=\"M7.5 7.5h6M10 11.5h7\"/><path class=\"r2\" d=\"M8.5 15.5h5\"/>", "teslim-garanti": "<path d=\"M3.5 10.5 12 3.8l8.5 6.7\"/><path d=\"M5.5 9v10.5a1 1 0 0 0 1 1H11.5M18.5 9v2\"/><path class=\"r2\" d=\"M17 12.5l-3.5 1.3v2.6c0 2 1.4 3.6 3.5 4.3 2.1-.7 3.5-2.3 3.5-4.3v-2.6Z\"/>", "islak-zemin": "<path d=\"M4.5 20.5V6a2.5 2.5 0 0 1 2.5-2.5h3A2.5 2.5 0 0 1 12.5 6v.5\"/><path d=\"M8.5 10.5a4 4 0 0 1 8 0Z\"/><path class=\"r2\" d=\"M9.6 13.5v1M12.5 13.5v1.5M15.4 13.5v1M11 17v1M14 17v1\"/>", "elektrik": "<path d=\"M13.5 3 6 13.5h5.5L10.5 21 18 10.5h-5.5Z\"/>", "su-tesisati": "<path d=\"M9 5.5h6M12 5.5v3\"/><path d=\"M4 11a2.5 2.5 0 0 1 2.5-2.5h9A3.5 3.5 0 0 1 19 12v1.5h-4v-1H6.5A2.5 2.5 0 0 1 4 11Z\"/><path class=\"r2\" d=\"M17 16.5s-1.3 1.5-1.3 2.5a1.3 1.3 0 0 0 2.6 0c0-1-1.3-2.5-1.3-2.5Z\"/>", "duvar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"1.2\"/><path d=\"M3.5 9.7h17M3.5 14.3h17\"/><path class=\"r2\" d=\"M9 5v4.7M15 5v4.7M6.5 9.7v4.6M12 9.7v4.6M17.5 9.7v4.6M9 14.3V19M15 14.3V19\"/>", "zemin": "<path d=\"M3 18.5 7.5 9.5h9l4.5 9Z\"/><path class=\"r2\" d=\"M10 9.5l-1.8 9M14 9.5l1.8 9M5.3 14h13.4\"/>", "boya": "<rect x=\"4\" y=\"3.5\" width=\"13\" height=\"5\" rx=\"1.5\"/><path d=\"M17 6h1.5A1.5 1.5 0 0 1 20 7.5v2a1.5 1.5 0 0 1-1.5 1.5H12a1.5 1.5 0 0 0-1.5 1.5v1.5\"/><rect class=\"r2\" x=\"9\" y=\"14.5\" width=\"3\" height=\"6.5\" rx=\"1\"/>", "alcipan-tavan": "<path d=\"M3.5 5h17M3.5 8.5h17M6 5v3.5M18 5v3.5M12 8.5v2.5\"/><path d=\"M9.5 13.5a2.5 2.5 0 0 1 5 0Z\"/><path class=\"r2\" d=\"M12 16.5v1.8M8.6 16.2l-1.1 1.1M15.4 16.2l1.1 1.1\"/>", "kapi-pencere": "<path d=\"M6 20.5V4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16M3.5 20.5h17\"/><rect class=\"r2\" x=\"9\" y=\"6.5\" width=\"6\" height=\"4.5\" rx=\".8\"/><path d=\"M15 14.5v1.5\"/>", "mobilya": "<rect x=\"4.5\" y=\"3.5\" width=\"15\" height=\"15\" rx=\"1.5\"/><path d=\"M12 3.5v15M6.5 18.5v2M17.5 18.5v2\"/><path class=\"r2\" d=\"M10 9.5v2M14 9.5v2\"/>", "perde-tekstil": "<path d=\"M3.5 4h17\"/><path d=\"M5.5 4v16.5h3.8C8.4 15 9 9 11 4M18.5 4v16.5h-3.8c.9-5.5.3-11.5-1.7-16.5\"/><path class=\"r2\" d=\"M5.5 14h3.6M18.5 14h-3.6\"/>", "akilli-ev": "<path d=\"M3.5 10.5 12 3.8l8.5 6.7\"/><path d=\"M5.5 9v10.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9\"/><path class=\"r2\" d=\"M8.8 14a4.5 4.5 0 0 1 6.4 0M10.6 16.1a1.9 1.9 0 0 1 2.8 0M12 18.3h.01\"/>", "temizlik": "<path d=\"M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6Z\"/><path class=\"r2\" d=\"M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z\"/>", "bugun": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 9.5h17M8 3v4M16 3v4\"/><rect class=\"r2\" x=\"11\" y=\"13\" width=\"4\" height=\"4\" rx=\".8\"/>", "fotograf-rapor": "<path d=\"M4 8a1.5 1.5 0 0 1 1.5-1.5h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z\"/><circle class=\"r2\" cx=\"12\" cy=\"12.8\" r=\"3.3\"/>", "kontrol-listesi": "<path class=\"r2\" d=\"M4 6.5l1.5 1.5 2.5-2.5M4 12l1.5 1.5L8 11M4 17.5l1.5 1.5 2.5-2.5\"/><path d=\"M11 7h9M11 12.5h9M11 18h6\"/>", "malzeme": "<rect x=\"3.5\" y=\"11.5\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"12.5\" y=\"11.5\" width=\"8\" height=\"8\" rx=\"1\"/><rect x=\"8\" y=\"3.5\" width=\"8\" height=\"8\" rx=\"1\"/><path class=\"r2\" d=\"M7.5 11.5v2.5M16.5 11.5v2.5M12 3.5V6\"/>", "sorun-bildir": "<path d=\"M10.3 4.6 3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z\"/><path class=\"r3\" d=\"M12 9.5v4.5M12 17h.01\"/>", "onayli": "<path d=\"M13.45 3.99Q14.91 4.98 16.64 5.31Q18.36 5.64 18.69 7.36Q19.02 9.09 20.01 10.55Q21.00 12.00 20.01 13.45Q19.02 14.91 18.69 16.64Q18.36 18.36 16.64 18.69Q14.91 19.02 13.45 20.01Q12.00 21.00 10.55 20.01Q9.09 19.02 7.36 18.69Q5.64 18.36 5.31 16.64Q4.98 14.91 3.99 13.45Q3.00 12.00 3.99 10.55Q4.98 9.09 5.31 7.36Q5.64 5.64 7.36 5.31Q9.09 4.98 10.55 3.99Q12.00 3.00 13.45 3.99Z\"/><path class=\"r2\" d=\"M8.6 12.2l2.3 2.3 4.5-4.6\"/>", "teminatli": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/><path class=\"r2\" d=\"M12 14.3v2.4\"/>", "sigortali": "<path d=\"M12 3.2 5 5.8v5.4c0 4.4 2.9 8 7 9.6 4.1-1.6 7-5.2 7-9.6V5.8Z\"/><path class=\"r2\" d=\"M8.5 12.3a3.5 3.5 0 0 1 7 0Z\"/><path class=\"r2\" d=\"M12 12.3v2.8a1 1 0 0 1-2 0\"/>", "garantili-muhur": "<circle cx=\"12\" cy=\"10\" r=\"6.8\"/><path class=\"r2\" d=\"M12 6.4 9.2 7.5v2.2c0 1.8 1.1 3.3 2.8 4 1.7-.7 2.8-2.2 2.8-4V7.5Z\"/><path d=\"M8.8 16 7.8 21l2.4-1 1.8 1.6 1.8-1.6 2.4 1-1-5\"/>", "bildirim": "<path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z\"/><path class=\"r2\" d=\"M10 21h4\"/>", "arama": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path class=\"r2\" d=\"M15.5 15.5 20 20\"/>", "dil": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17\"/><path class=\"r2\" d=\"M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5Z\"/>", "profil": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle class=\"r2\" cx=\"12\" cy=\"10\" r=\"3\"/><path class=\"r2\" d=\"M6.6 18.4c1.2-2 3.1-3 5.4-3s4.2 1 5.4 3\"/>", "yukle": "<path class=\"r2\" d=\"M12 15.5V4M7.5 8.5 12 4l4.5 4.5\"/><path d=\"M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15\"/>", "indir": "<path class=\"r2\" d=\"M12 4v11.5M7.5 11 12 15.5l4.5-4.5\"/><path d=\"M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15\"/>", "onayla": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path class=\"r2\" d=\"M8.3 12.3l2.5 2.5 5-5\"/>", "canli-kamera": "<rect x=\"3.5\" y=\"7\" width=\"12\" height=\"10\" rx=\"2\"/><path d=\"M15.5 10.5 20.5 8v8l-5-2.5\"/><circle class=\"r3 r3f\" cx=\"7\" cy=\"10.2\" r=\"1.1\"/>", "goruntulu-gorusme": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><circle class=\"r2\" cx=\"12\" cy=\"9\" r=\"2.3\"/><path class=\"r2\" d=\"M8 17c.6-2 2.1-3.2 4-3.2s3.4 1.2 4 3.2\"/><path d=\"M9 20.5h6\"/>"};var R360M={"home": "ana-sayfa", "folder": "projeler", "doc": "belgeler", "bank": "banka", "help": "destek", "bell": "bildirim", "search": "arama", "globe": "dil", "upload": "yukle", "user": "profil", "camera": "fotograf-rapor", "cam": "canli-kamera", "video": "goruntulu-gorusme", "warn": "sorun-bildir", "alert": "sorun-bildir", "ok": "onayla", "cal": "bugun", "box": "malzeme", "wallet": "finans", "pen": "didox-sozlesme", "track": "proje-takibi", "flow": "isler-partnerler", "sofa": "esya", "cart": "sepet", "lock": "teminatli", "shield": "garanti-merkezi", "tool": "usta", "list": "kontrol-listesi", "hardhat": "giris-uygulayici"};
+function R360X(k){if(typeof k!=="string")return "";if(k.slice(0,2)==="r:")return R360I[k.slice(2)]||"";return R360M[k]?R360I[R360M[k]]:""}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%232F7BF6%27/%3E%3Cpath d=%27M10.2 16.4 16 11.2l5.8 5.2v7.1h-3.9v-3.9h-3.8v3.9h-3.9z%27 fill=%27white%27/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -1028,6 +1258,107 @@ button.k-row:hover{background:var(--k-soft)}
 .own .alert b,.own .alert small{display:inline}.own .alert>div{display:block}
 .own .row b,.own .t b{display:inline}
 #otoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13233A;color:#fff;padding:10px 16px;border-radius:12px;font:14px/1.4 -apple-system,Segoe UI,Inter,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90vw}#otoast.on{opacity:1}
+/* ===== Partner portfolyosu (v11) ===== */
+.pf-ph{aspect-ratio:4/3;max-width:100%;position:relative;display:grid;place-items:center}
+.pf-ph svg{width:22px;height:22px;color:rgba(255,255,255,.78)}
+.pf-ph span{position:absolute;left:6px;bottom:5px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(14,34,64,.55);padding:1px 6px;border-radius:5px}
+.pf-b0{background:linear-gradient(150deg,#8E8A84,#B4AFA7 55%,#7D7973)}.pf-b1{background:linear-gradient(130deg,#9A958C,#C2BCB2 60%,#8A857D)}.pf-b2{background:linear-gradient(160deg,#87837D,#A9A49C 50%,#77736D)}
+.pf-a0{background:linear-gradient(150deg,#D9D3C8,#EFEBE4 55%,#CFC6B8)}.pf-a1{background:linear-gradient(130deg,#C9D4DC,#E8EEF2 60%,#B7C4CE)}.pf-a2{background:linear-gradient(160deg,#D8CDBE,#F1EBE2 50%,#C4B6A3)}
+.pf-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:12px 14px}
+.pf-j{border:1px solid #DCE6F2;border-radius:10px;background:#fff;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;min-width:0;color:inherit}
+button.pf-j{cursor:pointer}button.pf-j:hover{border-color:#2F6FE4}
+.pf-ba{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#DCE6F2}
+.pf-jb{padding:9px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pf-jb b{font-size:13.5px;line-height:1.35}
+.pf-jb small{color:#5F7088;font-size:12px}
+.pf-jf{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.pf-ja{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #DCE6F2;padding:7px 11px}
+.pf-ja button{border:1px solid #DCE6F2;background:#fff;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:600;display:inline-flex;gap:5px;align-items:center;color:#13233A}
+.pf-ja svg,.pf-p svg{width:13px;height:13px;flex:none}
+.pf-p{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;background:#EEF1F5;color:#5F7088}
+.pf-p.ok{background:#E3F5EC;color:#0F7A4F}.pf-p.acc{background:#E6EEFB;color:#1F4FA8}.pf-p.warn{background:#FBF0DE;color:#B8740F}
+.pf-star{color:#E0A21B}
+.pf-tabs{display:flex;gap:4px;border-bottom:1px solid #DCE6F2;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.pf-tabs button{border:0;background:transparent;padding:10px 2px;margin-right:14px;font-weight:600;color:#5F7088;border-bottom:2px solid transparent;white-space:nowrap}
+.pf-tabs button[aria-selected="true"]{color:#2F6FE4;border-bottom-color:#2F6FE4}
+.pf-tabs .c{font-size:11px;background:#EEF1F5;border-radius:99px;padding:0 6px;margin-left:5px;color:#5F7088}
+.pf-empty{color:#5F7088;padding:6px 0;grid-column:1/-1}
+.pf-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px}
+.pf-fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pf-fld.full{grid-column:1/-1}
+.pf-fld input:not([type=checkbox]),.pf-fld select,.pf-fld textarea{border:1px solid #DCE6F2;border-radius:9px;padding:9px 11px;background:#fff;width:100%;font:inherit;color:inherit;min-height:40px}
+.pf-fld textarea{min-height:66px;resize:vertical}
+.pf-up{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pf-upb{aspect-ratio:16/7;max-width:100%;border:1.5px dashed #AFC0D6;border-radius:9px;background:#F6F9FC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#5F7088;font-size:11.5px;text-align:center;padding:4px}
+.pf-upb svg{width:18px;height:18px}
+.pf-upb.on{border-style:solid;border-color:#17A06A;color:#0F7A4F;background:#E3F5EC}
+.pf-chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;grid-column:1/-1}
+.pf-chk input{margin-top:3px;width:16px;height:16px;accent-color:#2F6FE4;flex:none}
+.pf-fa{display:flex;gap:8px;justify-content:flex-end;padding:0 18px 14px;flex-wrap:wrap}
+.pf-fa .k-btn[disabled]{opacity:.45;cursor:not-allowed}
+/* mülk sahibi: partner kartındaki şerit */
+.pf-strip{display:inline-flex;gap:4px;align-items:center;align-self:flex-start;border:1px solid #DCE6F2;background:#F6F9FC;border-radius:9px;padding:3px 9px 3px 3px;font-size:12.5px;font-weight:600;color:#2F6FE4;margin-top:4px;white-space:nowrap;max-width:100%}
+.pf-strip .pf-ph{width:38px;border-radius:6px;overflow:hidden;flex:none}
+.pf-strip .pf-ph svg{width:11px;height:11px}
+.pf-strip:hover{border-color:#2F6FE4}
+.own .pc .pf-strip,.k6 .pf-strip{color:#2F6FE4;font-weight:600;font-size:12.5px}
+.pf-none{display:inline-block;margin-top:4px;font-size:11.5px;color:#5F7088;background:#EEF1F5;border-radius:99px;padding:2px 8px;align-self:flex-start}
+.own .pc .t{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+/* çekmece */
+.pfd-scrim{position:fixed;inset:0;z-index:55;background:rgba(14,34,64,.42);display:flex;justify-content:flex-end}
+.pfd{background:#EEF3F9;color:#13233A;width:min(720px,100%);height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-block:calc(14px + env(safe-area-inset-top,0px)) calc(30px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));animation:pfsl .22s ease both;text-align:left}
+.pfd>*{flex:none}
+@keyframes pfsl{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+.pfd-h{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#0E2240,#1C4A86);color:#fff;border-radius:10px;padding:12px 14px}
+.pfd-h .pa{background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;flex:none}
+.pfd-h b{display:block;font-size:15px}
+.pfd-h small{color:#C8D9F0;font-size:12px;display:block}
+.pfd-x{margin-left:auto;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;flex:none}
+.pfd-x svg{width:16px;height:16px}
+.pfd-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pfd-k>div{background:#fff;border:1px solid #DCE6F2;border-radius:10px;padding:9px 12px;border-top:3px solid #2F6FE4}
+.pfd-k>div.ok{border-top-color:#17A06A}
+.pfd-k small{display:block;color:#5F7088;font-size:12px}
+.pfd-k b{display:block;font-size:19px}
+.pfd-c{background:#fff;border:1px solid #DCE6F2;border-radius:10px;overflow:hidden}
+.pfd-ch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #DCE6F2;flex-wrap:wrap}
+.pfd-ch b{font-size:14px}.pfd-ch small{display:block;color:#5F7088;font-size:12px}
+.pfd-cb{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.pfd-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pfd-chips button{border:1px solid #DCE6F2;background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;color:#13233A}
+.pfd-chips button[aria-pressed="true"]{background:#2F6FE4;border-color:#2F6FE4;color:#fff}
+.pfd-back{border:0;background:transparent;color:#2F6FE4;font-weight:600;display:inline-flex;gap:4px;align-items:center;padding:0;align-self:flex-start}
+.pfd-back svg{width:15px;height:15px}
+.pf-cmp{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden}
+.pf-cmp .pf-ph{position:absolute;inset:0;aspect-ratio:auto}
+.pf-cmp .pf-ph svg{width:30px;height:30px}
+.pf-cmp .pf-top,.pf-cmp .pf-bot{position:absolute;inset:0}
+.pf-cmp .pf-top{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.pf-cmp .pf-ln{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(14,34,64,.2);pointer-events:none}
+.pf-cmp .pf-ph span{top:8px;bottom:auto}.pf-cmp .pf-top span{left:8px}.pf-cmp .pf-bot span{left:auto;right:8px}
+.pf-cmp input{position:absolute;left:0;right:0;bottom:8px;width:calc(100% - 24px);margin:0 12px;accent-color:#fff}
+.pf-th{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pf-th .pf-ph{border-radius:7px;overflow:hidden}.pf-th .pf-ph svg{width:14px;height:14px}
+.pf-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#DCE6F2;border-top:1px solid #DCE6F2}
+.pf-kv>div{background:#fff;padding:8px 14px}
+.pf-kv small{display:block;color:#5F7088;font-size:11.5px}
+.pf-kv b{font-size:13.5px}
+.pf-rv{display:flex;gap:10px;padding:10px 14px;border-top:1px solid #DCE6F2}
+.pf-rv .pa{width:30px;height:30px;border-radius:8px;font-size:12px;background:#E3F5EC;color:#17A06A;display:grid;place-items:center;font-weight:700;flex:none}
+.pf-rv small{color:#5F7088;font-size:12px;display:block}
+.pf-note{display:flex;gap:9px;align-items:flex-start;border-radius:10px;padding:9px 12px;font-size:13px;background:#E3F5EC;color:#0F5A3C;border:1px solid #BFE6D2}
+.pf-note svg{width:17px;height:17px;flex:none;margin-top:1px}
+.pfd-add{border:0;border-radius:10px;min-height:44px;padding:10px 16px;font-weight:600;background:#17A06A;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.pfd-add svg{width:17px;height:17px}
+.pfd-in{border-radius:10px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;background:#E3F5EC;color:#0F7A4F;font-weight:600}
+@media (max-width:860px){
+ .pf-form{grid-template-columns:minmax(0,1fr)}
+ .pf-up{grid-template-columns:1fr 1fr}
+ .pfd-k{grid-template-columns:1fr 1fr}
+ .pf-th{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pf-kv{grid-template-columns:1fr 1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.pfd{animation:none}}
 </style>
 
 <div id="root"></div>
@@ -1243,6 +1574,10 @@ window.R360_OWN_D={
 "Mimari planınızı yükleyin, tadilatınızı baştan sona tek uygulamadan yönetin: mimar, usta, malzeme, eşya ve finans. Paranız bankada, tadilatınız garantili.":["Arxitektura rejangizni yuklang va ta'mirni boshidan oxirigacha bitta ilovada boshqaring: arxitektor, usta, material, jihoz va moliya. Pulingiz bankda, ta'miringiz kafolatli.","Загрузите архитектурный план и ведите ремонт от начала до конца в одном приложении: архитектор, мастера, материалы, мебель и финансы. Деньги в банке, ремонт с гарантией.","Upload your floor plan and run your renovation end to end in one app: architect, crews, materials, furnishing and finance. Your money is in the bank, your renovation is guaranteed."],
 "Mimari planınızı yükleyin. Mimar, partner, eşya ve finansı tek uygulamadan seçin. Paranız bankada, işiniz garantili.":["Arxitektura rejangizni yuklang. Arxitektor, hamkor, jihoz va moliyani bitta ilovada tanlang. Pulingiz bankda, ishingiz kafolatli.","Загрузите архитектурный план. Архитектор, партнёры, мебель и финансы в одном приложении. Деньги в банке, работа с гарантией.","Upload your floor plan. Choose architect, partners, furnishing and finance in one app. Your money is in the bank, your work is guaranteed."],
 "İnşaattan oturuma tadilat.":["Qurilishdan ko'chib kirishgacha ta'mir.","Ремонт от стройки до заселения.","Renovation from build to move-in."],"Hızlı":["Tez","Быстро","Fast"],"Kaliteli":["Sifatli","Качественно","Quality"],
+"Paranız bankada, tadilatınız garantili.":["Pulingiz bankda, ta'miringiz kafolatli.", "Деньги в банке, ремонт с гарантией.", "Your money stays in the bank, your renovation is guaranteed."],"Garantili · Hızlı · Kaliteli":["Kafolatli · Tez · Sifatli", "С гарантией · Быстро · Качественно", "Guaranteed · Fast · Quality"],"TAKİP":["NAZORAT", "КОНТРОЛЬ", "TRACKING"],"Tadilatınızı tek ekrandan izleyin":["Ta'miringizni bitta ekrandan kuzating", "Следите за ремонтом с одного экрана", "Follow your renovation on one screen"],"Siz onaylarsınız, banka öder":["Siz tasdiqlaysiz, bank to'laydi", "Вы подтверждаете, банк платит", "You approve, the bank pays"],"İnşaattan oturuma":["Qurilishdan ko'chib kirishgacha", "От стройки до заселения:", "From build to move-in"],"tadilat.":["ta'mir.", "ремонт.", "renovation."],"Bu sürüm örnek veriyle çalışan bir demodur. Partnerin sözleşme dışı işinden platform sorumlu değildir.":["Bu versiya namuna ma'lumotlar bilan ishlaydigan demo. Hamkorning shartnomadan tashqari ishi uchun platforma javobgar emas.", "Это демо на примерных данных. Платформа не отвечает за работы партнёра вне договора.", "This version is a demo with sample data. The platform is not liable for a partner's work outside the contract."],
+"Yapay zeka destekli Remont15":["Sun'iy intellekt yordamidagi Remont15", "Remont15 на базе искусственного интеллекта", "AI-powered Remont15"],"Ustalık yapay zekadan, garanti bizden.":["Mahorat sun'iy intellektdan, kafolat bizdan.", "Мастерство от ИИ, гарантия от нас.", "Craft by AI, guarantee by us."],"Yeni duvar ustası":["Yangi devor ustasi", "Новый мастер по стенам", "The new wall master"],"Yapay zeka":["Sun'iy intellekt", "Искусственный интеллект", "Artificial intelligence"],
+"Tesisat altyapısı":["Muhandislik tarmoqlari", "Инженерные сети", "Utility rough-in"],"Sıva ve şap":["Suvoq va styajka", "Штукатурка и стяжка", "Plaster and screed"],"Alçıpan tavan ve fayans":["Gipsokarton shift va kafel", "Гипсокартонный потолок и плитка", "Drywall ceiling and tiling"],"Boya ve parke":["Bo'yoq va parket", "Покраска и паркет", "Paint and parquet"],"Kapı, mobilya ve son montaj":["Eshik, mebel va yakuniy montaj", "Двери, мебель и финальный монтаж", "Doors, furniture and final fit-out"],"Elektrik, su, klima":["Elektr, suv, konditsioner", "Электрика, вода, кондиционер", "Electrics, water, A/C"],"Duvar ve zemin":["Devor va pol", "Стены и пол", "Walls and floor"],"Tavan ve ıslak zemin":["Shift va nam zona", "Потолок и мокрая зона", "Ceiling and wet areas"],"Eşya ve son montaj":["Jihoz va yakuniy montaj", "Мебель и финальный монтаж", "Furnishing and final fit-out"],"Remont15 · Canlı":["Remont15 · Jonli", "Remont15 · В эфире", "Remont15 · Live"],
+"Canlı Remont15 ikizi":["Jonli Remont15 egizagi", "Живой двойник Remont15", "Live Remont15 twin"],"Sıva":["Suvoq", "Штукатурка", "Plaster"],"Tavan":["Shift", "Потолок", "Ceiling"],"Aşama":["Bosqich", "Этап", "Stage"],"İmzalı":["Imzolangan", "Подписан", "Signed"],
 "NASIL ÇALIŞIR":["QANDAY ISHLAYDI","КАК ЭТО РАБОТАЕТ","HOW IT WORKS"],"PAKETLER":["PAKETLAR","ПАКЕТЫ","PACKAGES"],"KİMLER İÇİN":["KIMLAR UCHUN","ДЛЯ КОГО","WHO IT'S FOR"],"Kimler için?":["Kimlar uchun?","Для кого?","Who is it for?"],
 "Nasıl çalışır":["Qanday ishlaydi","Как это работает","How it works"],"Başla":["Boshlash","Начать","Start"],
 "Paranın tamamı bankada görünür":["Pulning hammasi bankda ko'rinadi","Вся сумма видна в банке","The full amount is visible in the bank"],"Tüm işler tek planla":["Barcha ishlar bitta reja bilan","Все работы одним планом","All jobs in one plan"],"Kalan işler para görününce açılır":["Qolgan ishlar pul ko'ringach ochiladi","Остальные работы откроются, когда появятся деньги","Remaining jobs open when the money shows"],"Aynı garanti, aynı kalite kontrolü":["O'sha kafolat, o'sha sifat nazorati","Та же гарантия, тот же контроль","Same warranty, same quality control"],
@@ -1975,6 +2310,155 @@ window.R360_OWN_FX=[
  [/^(Görüntülü görüşme|Arama): (.+)$/,(m,i,T)=>T(m[1])+": "+m[2]],
  [/^Yeni (.+)$/,(m,i,T)=>["Yangi ","Новый ","New "][i]+T(m[1]).toLowerCase()]
 ];
+/* Partner portfolyosu çevirileri: [uz, ru, en] */
+((A)=>{for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
+"Portfolyom":["Portfoliom","Моё портфолио","My portfolio"],
+"Portfolyo":["Portfolio","Портфолио","Portfolio"],
+"Mülk sahipleri sizi seçerken bu projeleri görür":["Mulk egalari sizni tanlashda shu loyihalarni ko'radi","Владельцы видят эти проекты, когда выбирают вас","Owners see these projects when choosing you"],
+"Yayında":["E'londa","Опубликовано","Published"],
+"Platformda tamamlanan":["Platformada tugallangan","Завершено на платформе","Completed on platform"],
+"Kendi referanslarım":["O'z referanslarim","Мои референсы","My references"],
+"Kontrol bekleyen":["Tekshiruv kutilmoqda","Ждут проверки","Awaiting review"],
+"Platformda biten işleriniz teslim tutanağı imzalanınca kendiliğinden portfolyoya eklenir. Mülk sahibinin puanı ve yorumu da görünür. Kendi eklediğiniz referanslar platform kontrolünden sonra yayına çıkar. Fiyat gösterilmez. Portfolyo sıralamayı etkilemez.":["Platformada tugagan ishlaringiz topshirish dalolatnomasi imzolanganda portfolioga o'zi qo'shiladi. Mulk egasining bahosi va izohi ham ko'rinadi. O'zingiz qo'shgan referanslar platforma tekshiruvidan keyin e'lon qilinadi. Narx ko'rsatilmaydi. Portfolio reytingga ta'sir qilmaydi.","Работы, завершённые на платформе, сами попадают в портфолио после подписания акта сдачи. Видны оценка и отзыв владельца. Ваши собственные референсы публикуются после проверки платформой. Цены не показываются. Портфолио не влияет на сортировку.","Jobs completed on the platform are added to your portfolio automatically once the handover report is signed. The owner's rating and review are shown too. References you add go live after a platform check. Prices are not shown. The portfolio does not affect ranking."],
+"Projeler":["Loyihalar","Проекты","Projects"],
+"Öne çıkardıklarınız listede ilk sırada görünür":["Ajratib ko'rsatganlaringiz ro'yxatda birinchi turadi","Выделенные вами проекты показываются первыми","Featured projects appear first"],
+"Proje ekle":["Loyiha qo'shish","Добавить проект","Add project"],
+"Öne çıkan":["Ajratilgan","Избранное","Featured"],
+"Platformda tamamlandı":["Platformada tugallandi","Завершено на платформе","Completed on platform"],
+"Referans":["Referans","Референс","Reference"],
+"belgesi kontrol edildi":["hujjati tekshirildi","документ проверен","document checked"],
+"Platform kontrolünde":["Platforma tekshiruvida","На проверке платформы","Under platform review"],
+"Gizli":["Yashirin","Скрыт","Hidden"],
+"mülk sahibi":["mulk egasi","владелец","owner"],
+"Öne çıkar":["Ajratib ko'rsatish","Выделить","Feature"],
+"Öne çıkarmayı kaldır":["Ajratishni olib tashlash","Убрать из избранного","Unfeature"],
+"Düzenle":["Tahrirlash","Изменить","Edit"],
+"Gizle":["Yashirish","Скрыть","Hide"],
+"Göster":["Ko'rsatish","Показать","Show"],
+"Henüz proje yok. Platformda biten ilk işiniz buraya kendiliğinden eklenir.":["Hali loyiha yo'q. Platformada tugagan birinchi ishingiz bu yerga o'zi qo'shiladi.","Проектов пока нет. Первая работа, завершённая на платформе, появится здесь сама.","No projects yet. Your first job completed on the platform will appear here automatically."],
+"Bu sekmede proje yok.":["Bu bo'limda loyiha yo'q.","В этой вкладке проектов нет.","No projects in this tab."],
+"Portfolyo bu hesap türü için kullanılmıyor.":["Bu hisob turi uchun portfolio ishlatilmaydi.","Для этого типа аккаунта портфолио не используется.","Portfolio is not used for this account type."],
+"Referansı düzenle":["Referansni tahrirlash","Изменить референс","Edit reference"],
+"Yeni referans proje":["Yangi referans loyiha","Новый референс-проект","New reference project"],
+"Platform dışında yaptığınız bir iş. Platform kontrolünden sonra yayına çıkar.":["Platformadan tashqarida qilgan ishingiz. Platforma tekshiruvidan keyin e'lon qilinadi.","Работа, выполненная вне платформы. Публикуется после проверки платформой.","A job you did outside the platform. It goes live after a platform check."],
+"Proje başlığı":["Loyiha nomi","Название проекта","Project title"],
+"Örnek: 2+1 daire · banyo yenileme":["Masalan: 2+1 kvartira · hammom ta'miri","Например: 2+1 квартира · ремонт ванной","Example: 2+1 flat · bathroom renovation"],
+"İş türü":["Ish turi","Вид работ","Job type"],
+"Mülk türü":["Mulk turi","Тип объекта","Property type"],
+"Bölge":["Hudud","Район","District"],
+"Bitiş tarihi":["Tugash sanasi","Дата завершения","Completion date"],
+"Alan (m²)":["Maydon (m²)","Площадь (м²)","Area (m²)"],
+"Örnek: 58":["Masalan: 58","Например: 58","Example: 58"],
+"Kanıt belgesi":["Dalil hujjati","Подтверждающий документ","Proof document"],
+"Teslim tutanağı":["Topshirish dalolatnomasi","Акт сдачи","Handover report"],
+"Fatura":["Hisob-faktura","Счёт-фактура","Invoice"],
+"Yapılan işler":["Bajarilgan ishlar","Выполненные работы","Work done"],
+"YAPILAN İŞLER":["BAJARILGAN ISHLAR","ВЫПОЛНЕННЫЕ РАБОТЫ","WORK DONE"],
+"Örnek: söküm, tesisat, su yalıtımı, fayans":["Masalan: buzish, santexnika, gidroizolyatsiya, kafel","Например: демонтаж, сантехника, гидроизоляция, плитка","Example: demolition, plumbing, waterproofing, tiling"],
+"Fotoğraflar · en az bir önce ve bir sonra":["Suratlar · kamida bitta oldin va bitta keyin","Фото · минимум одно до и одно после","Photos · at least one before and one after"],
+"Önce fotoğrafı ekle":["Oldingi surat qo'shish","Добавить фото до","Add before photo"],
+"Sonra fotoğrafı ekle":["Keyingi surat qo'shish","Добавить фото после","Add after photo"],
+"Önce fotoğrafı yüklendi":["Oldingi surat yuklandi","Фото до загружено","Before photo uploaded"],
+"Sonra fotoğrafı yüklendi":["Keyingi surat yuklandi","Фото после загружено","After photo uploaded"],
+"Mülk sahibi bu fotoğrafların yayınlanmasına izin verdi. Açık adres gösterilmez, sadece bölge görünür.":["Mulk egasi bu suratlarni e'lon qilishga ruxsat berdi. To'liq manzil ko'rsatilmaydi, faqat hudud ko'rinadi.","Владелец разрешил публикацию этих фото. Точный адрес не показывается, виден только район.","The owner allowed these photos to be published. The exact address is not shown, only the district."],
+"Kontrole gönder":["Tekshiruvga yuborish","Отправить на проверку","Send for review"],
+"Islak zemin":["Ho'l zonalar","Мокрые зоны","Wet areas"],
+"Duvar ve boya":["Devor va bo'yoq","Стены и покраска","Walls and paint"],
+"Zemin":["Pol","Пол","Floor"],
+"Elektrik":["Elektr","Электрика","Electrical"],
+"Alçıpan ve tavan":["Gipsokarton va shift","Гипсокартон и потолок","Drywall and ceiling"],
+"Komple tadilat":["To'liq ta'mir","Капитальный ремонт","Full renovation"],
+"Konsept proje":["Konsept loyiha","Концепт-проект","Concept project"],
+"İç mimari uygulama":["Interyer ijrosi","Реализация интерьера","Interior implementation"],
+"Ölçüye özel mobilya":["Buyurtma mebel","Мебель на заказ","Made-to-measure furniture"],
+"Perde ve tekstil":["Parda va tekstil","Шторы и текстиль","Curtains and textiles"],
+"Kapı ve pencere":["Eshik va deraza","Двери и окна","Doors and windows"],
+"Akıllı ev ve güvenlik":["Aqlli uy va xavfsizlik","Умный дом и безопасность","Smart home and security"],
+"Beyaz eşya montajı":["Maishiy texnika o'rnatish","Установка бытовой техники","Appliance installation"],
+"Daire":["Kvartira","Квартира","Flat"],
+"Müstakil ev":["Hovli uy","Частный дом","House"],
+"Ofis":["Ofis","Офис","Office"],
+"Dükkân":["Do'kon","Магазин","Shop"],
+"Diğer":["Boshqa","Другое","Other"],
+"Önce":["Oldin","До","Before"],
+"Sonra":["Keyin","После","After"],
+"Proje platform kontrolüne gönderildi":["Loyiha platforma tekshiruviga yuborildi","Проект отправлен на проверку платформы","Project sent for platform review"],
+"Öne çıkarıldı":["Ajratib ko'rsatildi","Выделено","Featured"],
+"Öne çıkarma kaldırıldı":["Ajratish olib tashlandi","Выделение снято","No longer featured"],
+"Proje gizlendi, mülk sahipleri görmez":["Loyiha yashirildi, mulk egalari ko'rmaydi","Проект скрыт, владельцы его не видят","Project hidden, owners won't see it"],
+"Proje yeniden yayında":["Loyiha yana e'londa","Проект снова опубликован","Project is live again"],
+"Örnek veriyle dolduruldu. Kontrol edip gönderin.":["Namuna ma'lumot bilan to'ldirildi. Tekshirib yuboring.","Заполнено примером. Проверьте и отправьте.","Filled with sample data. Check and send."],
+"Portfolyo henüz yok":["Portfolio hali yo'q","Портфолио пока нет","No portfolio yet"],
+"Portfolyo sıralamayı etkilemez.":["Portfolio reytingga ta'sir qilmaydi.","Портфолио не влияет на сортировку.","The portfolio does not affect ranking."],
+"Tüm projeler":["Barcha loyihalar","Все проекты","All projects"],
+"Alan":["Maydon","Площадь","Area"],
+"Bitiş":["Tugash","Завершение","Completed"],
+"teslim tutanağı imzalı":["topshirish dalolatnomasi imzolangan","акт сдачи подписан","handover report signed"],
+"Bu proje platform dışında yapıldı. Partner kanıt belgesini yükledi, platform kontrol etti. Mülk sahibi puanı yok.":["Bu loyiha platformadan tashqarida bajarilgan. Hamkor dalil hujjatini yukladi, platforma tekshirdi. Mulk egasi bahosi yo'q.","Проект выполнен вне платформы. Партнёр загрузил подтверждающий документ, платформа проверила. Оценки владельца нет.","This project was done outside the platform. The partner uploaded a proof document and the platform checked it. There is no owner rating."],
+"Referans proje":["Referans loyiha","Референс-проект","Reference project"],
+"Ortalama puan":["O'rtacha baho","Средняя оценка","Average rating"],
+"İş bitirme belgesi":["Ish tugatish hujjati","Акт о завершении работ","Completion certificate"],
+"Bir projeye dokunun, önce ve sonra fotoğraflarını görün":["Loyihaga bosing, oldin va keyin suratlarini ko'ring","Нажмите на проект, чтобы увидеть фото до и после","Tap a project to see before and after photos"],
+"Platformda tamamlandı: bu platformda yapıldı, teslim tutanağı imzalı, puan gerçek mülk sahibinden. Referans: partner ekledi, platform belgesini kontrol etti. Portfolyo sıralamayı etkilemez.":["Platformada tugallandi: shu platformada bajarilgan, topshirish dalolatnomasi imzolangan, baho haqiqiy mulk egasidan. Referans: hamkor qo'shgan, platforma hujjatini tekshirgan. Portfolio reytingga ta'sir qilmaydi.","Завершено на платформе: выполнено здесь, акт сдачи подписан, оценка от реального владельца. Референс: добавил партнёр, платформа проверила документ. Портфолио не влияет на сортировку.","Completed on platform: done here, handover report signed, rating from a real owner. Reference: added by the partner, document checked by the platform. The portfolio does not affect ranking."],
+"Bu partneri sepete ekle":["Bu hamkorni savatga qo'shish","Добавить партнёра в корзину","Add this partner to cart"],
+"Önce ve sonra karşılaştır":["Oldin va keyinni solishtirish","Сравнить до и после","Compare before and after"],
+"3+1 daire":["3+1 kvartira","3+1 квартира","3+1 flat"],
+"2+1 daire":["2+1 kvartira","2+1 квартира","2+1 flat"],
+"4+1 ev":["4+1 uy","4+1 дом","4+1 house"],
+"Ofis katı":["Ofis qavati","Офисный этаж","Office floor"],
+"banyo ve mutfak yenileme":["hammom va oshxona ta'miri","ремонт ванной и кухни","bathroom and kitchen renovation"],
+"zemin ve duvar":["pol va devor","пол и стены","floor and walls"],
+"alçıpan ve boya":["gipsokarton va bo'yoq","гипсокартон и покраска","drywall and paint"],
+"ıslak hacimler":["ho'l zonalar","мокрые зоны","wet areas"],
+"zemin yenileme":["pol yangilash","обновление пола","floor renewal"],
+"komple tadilat":["to'liq ta'mir","капитальный ремонт","full renovation"],
+"elektrik yenileme":["elektr yangilash","замена электрики","electrical upgrade"],
+"meymonxona konsepti":["mehmonxona konsepti","концепция мехмонханы","meymonxona concept"],
+"modern konsept":["zamonaviy konsept","современная концепция","modern concept"],
+"çalışma alanı konsepti":["ish joyi konsepti","концепция рабочего пространства","workspace concept"],
+"klasik konsept":["klassik konsept","классическая концепция","classic concept"],
+"mağaza konsepti":["do'kon konsepti","концепция магазина","shop concept"],
+"salon ve yatak odası mobilyası":["mehmonxona va yotoqxona mebeli","мебель для гостиной и спальни","living room and bedroom furniture"],
+"ölçüye özel gardırop ve mutfak":["buyurtma shkaf va oshxona","шкаф и кухня на заказ","made-to-measure wardrobe and kitchen"],
+"toplantı ve çalışma mobilyası":["majlis va ish mebeli","мебель для переговорной и работы","meeting and work furniture"],
+"iç kapılar":["ichki eshiklar","межкомнатные двери","interior doors"],
+"PVC pencere":["PVX derazalar","ПВХ окна","PVC windows"],
+"akıllı aydınlatma":["aqlli yoritish","умное освещение","smart lighting"],
+"kamera ve alarm":["kamera va signalizatsiya","камеры и сигнализация","cameras and alarm"],
+"perde ve halı":["parda va gilam","шторы и ковры","curtains and rugs"],
+"Söküm, su tesisatı yenileme, su yalıtımı, fayans, vitrifiye montajı.":["Buzish, suv quvurlarini yangilash, gidroizolyatsiya, kafel, santexnika o'rnatish.","Демонтаж, замена водопровода, гидроизоляция, плитка, установка сантехники.","Demolition, new plumbing, waterproofing, tiling, sanitary ware installation."],
+"Şap tesviyesi, laminat parke, süpürgelik, duvar sıva tamiri.":["Styajka tekislash, laminat, plintus, devor suvoq ta'miri.","Выравнивание стяжки, ламинат, плинтус, ремонт штукатурки.","Screed levelling, laminate flooring, skirting, wall plaster repair."],
+"Bölme duvarlar, asma tavan, iç cephe boyası.":["To'siq devorlar, osma shift, ichki bo'yoq.","Перегородки, подвесной потолок, внутренняя покраска.","Partition walls, suspended ceiling, interior paint."],
+"İki banyo ve çamaşır odası, tesisat ve fayans.":["Ikki hammom va kir yuvish xonasi, santexnika va kafel.","Две ванные и прачечная, сантехника и плитка.","Two bathrooms and a laundry room, plumbing and tiling."],
+"Eski karo söküm, yeni seramik zemin.":["Eski plitkani buzish, yangi keramik pol.","Демонтаж старой плитки, новый керамический пол.","Old tile removal, new ceramic floor."],
+"Tesisat, sıva, şap, fayans, boya ve parke.":["Santexnika, suvoq, styajka, kafel, bo'yoq va parket.","Сантехника, штукатурка, стяжка, плитка, покраска и паркет.","Plumbing, plaster, screed, tiling, paint and parquet."],
+"Yeni pano, kablolama, priz ve anahtarlar.":["Yangi shit, simlar, rozetka va kalitlar.","Новый щиток, проводка, розетки и выключатели.","New panel, wiring, sockets and switches."],
+"Ganch süslemeli tavan, meymonxona, salon ve yatak odaları için konsept ve iş akışı.":["Ganch bezakli shift, mehmonxona, zal va yotoqxonalar uchun konsept va ish tartibi.","Концепция и план работ: потолок с ганчем, мехмонхана, гостиная и спальни.","Concept and workflow for a ganch ceiling, meymonxona, living room and bedrooms."],
+"Açık mutfak, salon ve banyo konsepti, malzeme listesi.":["Ochiq oshxona, zal va hammom konsepti, material ro'yxati.","Концепция открытой кухни, гостиной и ванной, список материалов.","Open kitchen, living room and bathroom concept, materials list."],
+"Açık ofis, toplantı odası ve çay ocağı yerleşimi.":["Ochiq ofis, majlis xonasi va choyxona joylashuvi.","Планировка open space, переговорной и кухни.","Open office, meeting room and kitchenette layout."],
+"Kartonpiyer, sıcak tonlar, salon ve yatak odası.":["Lepnina, iliq ranglar, zal va yotoqxona.","Лепнина, тёплые тона, гостиная и спальня.","Cornices, warm tones, living room and bedroom."],
+"Raf yerleşimi, aydınlatma ve vitrin.":["Javonlar joylashuvi, yoritish va vitrina.","Расстановка стеллажей, освещение и витрина.","Shelving layout, lighting and shop window."],
+"Köşe koltuk, gardırop, yemek masası, montaj.":["Burchak divan, shkaf, ovqat stoli, o'rnatish.","Угловой диван, шкаф, обеденный стол, монтаж.","Corner sofa, wardrobe, dining table, installation."],
+"Sürgülü gardırop, mutfak dolabı, tezgâh.":["Surilma shkaf, oshxona shkafi, stoleshnitsa.","Шкаф-купе, кухонные шкафы, столешница.","Sliding wardrobe, kitchen cabinets, countertop."],
+"Toplantı masası, çalışma masaları, dolaplar.":["Majlis stoli, ish stollari, shkaflar.","Стол для переговоров, рабочие столы, шкафы.","Meeting table, desks, cabinets."],
+"İç kapılar, kasa ve pervaz montajı.":["Ichki eshiklar, romlar va nalichniklar o'rnatish.","Межкомнатные двери, коробки и наличники.","Interior doors, frames and trim installation."],
+"Isıcamlı PVC pencere, söküm ve montaj.":["Ikki qavatli oynali PVX derazalar, buzish va o'rnatish.","Окна ПВХ со стеклопакетом, демонтаж и монтаж.","Double-glazed PVC windows, removal and installation."],
+"Akıllı avize ve aplikler, uygulamayla kontrol.":["Aqlli qandil va bra, ilova orqali boshqaruv.","Умные люстры и бра, управление через приложение.","Smart chandeliers and sconces, app control."],
+"Kameralar, alarm seti, akıllı kilit.":["Kameralar, signalizatsiya, aqlli qulf.","Камеры, сигнализация, умный замок.","Cameras, alarm kit, smart lock."],
+"Ölçüye özel fon perde, tül, salon halısı.":["Buyurtma parda, tyul, zal gilami.","Шторы и тюль на заказ, ковёр для гостиной.","Made-to-measure curtains, sheers, living room rug."],
+"Zamanında bitirdi, temiz çalıştı.":["O'z vaqtida tugatdi, toza ishladi.","Закончили вовремя, работали чисто.","Finished on time, worked cleanly."],
+"İyi iş çıkardı, bir gün gecikti.":["Yaxshi ishladi, bir kun kechikdi.","Хорошая работа, задержка на один день.","Good work, one day late."],
+"Her gün fotoğraf geldi, iş temiz.":["Har kuni surat keldi, ish toza.","Фото приходили каждый день, работа чистая.","Photos came every day, clean work."],
+"Fikirlerini planıma çok iyi uyguladı.":["G'oyalarini rejamga juda yaxshi moslashtirdi.","Отлично применила свои идеи к моему плану.","Applied her ideas to my plan very well."],
+"Revizyonları hızlı yaptı.":["O'zgarishlarni tez kiritdi.","Правки внесла быстро.","Made revisions quickly."],
+"Ölçüler tam oturdu, montaj temiz.":["O'lchamlar aniq tushdi, o'rnatish toza.","Размеры подошли идеально, монтаж аккуратный.","Measurements fit perfectly, clean installation."],
+"Kapılar düzgün, bir kapının ayarı sonradan yapıldı.":["Eshiklar yaxshi, bittasini keyin sozlashdi.","Двери хорошие, одну потом подрегулировали.","Doors are good, one was adjusted later."],
+"Kurulumu anlattı, her şey çalışıyor.":["O'rnatishni tushuntirdi, hammasi ishlayapti.","Объяснил настройку, всё работает.","Explained the setup, everything works."]
+});
+window.R360_OWN_FX.push(
+ [/^(\d+) proje$/,(m,i)=>[`${m[1]} ta loyiha`,`проектов: ${m[1]}`,`${m[1]} projects`][i]],
+ [/^(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) (\d{4})$/,(m,i)=>{const k=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"].indexOf(m[1]);return [["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"],["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],["January","February","March","April","May","June","July","August","September","October","November","December"]][i][k]+" "+m[2]}]
+);
 /* Örnek belgelerin tam metinleri: [uz, ru, en] */
 window.R360_OWN_SAMPLES=[
 [`NOTARIAL TASDIQLANGAN TA'MIR VAKOLATI HUJJATI (ISHONCHNOMA)
@@ -2447,7 +2931,7 @@ const I={
  upload:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>'
 };
-const ic=(n,s=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const ic=(n,s=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${R360X(n)?1.75:s}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${R360X(n)||I[n]}</svg>`;
 const chevI=`<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${I.chev}</svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 
@@ -2652,6 +3136,7 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==7)S=seed();
 let V={scr:"site",uid:null,route:"home",pid:null,tab:null,wiz:null,flow:null,chat:null,toast:null,pick:null};
 try{V.uid=localStorage.getItem(KEY+"-uid")||null}catch(e){}
+{const h=(location.hash||"").slice(1);if(/^giris/.test(h)){V.uid=null;V.scr="enter";V.etype=null;V.adm=false;V.er=null;V.eg=h==="giris-partner"?"PARTNER":h==="giris-uygulayici"?"CONTRACTOR":"CUSTOMER";}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+"-uid",V.uid||"")}catch(e){}};
 
 /* ============ Yardımcılar ============ */
@@ -2767,14 +3252,25 @@ function badge(k){
 /* ============ Giriş ============ */
 function viewLogin(){return V.scr==="enter"?viewEnter():viewSite()}
 const TYPES=[
- ["CUSTOMER",[["u1","home","Mülk sahibiyim","Evimi, ofisimi ya da dükkânımı kullanıma hazırlamak istiyorum"],["u2","users","Yetki verilen kişiyim","Mülk sahibinin noter yetkisiyle sepeti hazırlar, takip ederim"],]],
- ["PARTNER",[["u3","brush","Mimarım","Mimari plana göre konsept proje çizerim"],["F","sofa","Ürün ve hizmet partneriyim","Mobilya, tekstil, akıllı ev, kapı-pencere"],["B","bank","Bankayım","Eşya ve tadilat kredisi veririm"],["S","shield","Sigortacıyım","Tadilat, konut ve eşya sigortası"]]],
- ["CONTRACTOR",[["u5","hardhat","Ekip lideriyim","Ustalarımla işi alır, yönetirim"],["u6","camera","Ustayım","İşimi yapar, fotoğraf yüklerim"],["u7","shield","Proje yöneticisiyim","Mülk sahibi adına denetlerim"]]],
+ ["CUSTOMER",[["u1","r:mulk-sahibi","Mülk sahibiyim","Evimi, ofisimi ya da dükkânımı kullanıma hazırlamak istiyorum"],["u2","r:yetki-verilen-kisi","Yetki verilen kişiyim","Mülk sahibinin noter yetkisiyle sepeti hazırlar, takip ederim"],]],
+ ["PARTNER",[["u3","r:mimar","Mimarım","Mimari plana göre konsept proje çizerim"],["F","r:urun-hizmet-partneri","Ürün ve hizmet partneriyim","Mobilya, tekstil, akıllı ev, kapı-pencere"],["B","r:banka","Bankayım","Eşya ve tadilat kredisi veririm"],["S","r:sigorta","Sigortacıyım","Tadilat, konut ve eşya sigortası"]]],
+ ["CONTRACTOR",[["u5","r:ekip-lideri","Ekip lideriyim","Ustalarımla işi alır, yönetirim"],["u6","r:usta","Ustayım","İşimi yapar, fotoğraf yüklerim"],["u7","r:proje-yoneticisi","Proje yöneticisiyim","Mülk sahibi adına denetlerim"]]],
  ["MANAGEMENT",[["u8","wallet","Finans","Bankaya ödeme talimatı veririm"],["u9","cog","Admin","Partnerleri ve kataloğu yönetirim"]]]];
-const LOGIN_G=[["CUSTOMER",[["u1","home","Dilnoza Yusupova","Mülk sahibi"],["u2","key","Aziz Yusupov","Yetki verilen kişi · yetkisini mülk sahibi içeriden verdi"]]],
+const LOGIN_G=[["CUSTOMER",[["u1","r:mulk-sahibi","Dilnoza Yusupova","Mülk sahibi"],["u2","r:yetki-verilen-kisi","Aziz Yusupov","Yetki verilen kişi · yetkisini mülk sahibi içeriden verdi"]]],
  ["PARTNER",TYPES.find(x=>x[0]==="PARTNER")[1]],["CONTRACTOR",TYPES.find(x=>x[0]==="CONTRACTOR")[1]]];
 const LOGIN_TR={CUSTOMER:"Müşteri girişi",PARTNER:"Partner girişi",CONTRACTOR:"Uygulayıcı girişi",MANAGEMENT:"Yönetim"};
+const DOORS=[["CUSTOMER","Müşteri girişi","Mülk sahibi ve yetki verdiği kişi","r:giris-musteri","+998 90 111 11 11"],["PARTNER","Partner girişi","Mimar, ürün ve hizmet, banka, sigorta","r:giris-partner","+998 90 222 22 21"],["CONTRACTOR","Uygulayıcı girişi","Ekip lideri, usta, proje yöneticisi","r:giris-uygulayici","+998 90 333 33 31"]];
+const DEMO_PH={"901111111":"u1","901111112":"u2","902222221":"u3","902222222":"u4","903333331":"u5","903333332":"u6","903333333":"u7"};
+const DOOR_DEF={CUSTOMER:"u1",PARTNER:"u3",CONTRACTOR:"u5"};
+function phoneLogin(g){const el=document.getElementById("ephone");const n=((el&&el.value)||"").replace(/\D/g,"").replace(/^998/,"");let id=DEMO_PH[n];const u=id&&U(id);if(!u||u.group!==g)id=DOOR_DEF[g];return id}
 function viewEnter(){
+  if(!(V.adm||/yonetim|admin/.test(location.hash))){const g=DOORS.some(x=>x[0]===V.eg)?V.eg:"CUSTOMER";const D=DOORS.find(x=>x[0]===g);
+  return `<div class="site enter ent"><header class="snav"><button class="brand" data-act="site">${logo()}${WORD}</button><div class="tright">${langBtn()}</div></header>
+  <div class="ebox dbox"><div class="ehead"><h1 data-act="admtap">Platforma giriş</h1></div>
+  <div class="doors">${DOORS.map(([k,t,s,i])=>`<button class="door" data-act="egroup" data-v="${k}" aria-pressed="${k===g}"><span class="dico">${ic(i)}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
+  <label class="dph"><span>Telefon numarası</span><input id="ephone" inputmode="tel" value="${D[4]}"></label>
+  <button class="lp-btn big eok" data-act="plogin" data-g="${g}">${D[1]} ${ic("arrow")}</button>
+  <small class="dnote">Demo · parola yok · örnek veri</small></div></div>`;}
   const sub=k=>S.users.filter(u=>u.demo&&u.group==="PARTNER"&&O(u.org)?.kind===({F:"furnish",B:"bank",S:"insurance"}[k]));
   const adm=V.adm||/yonetim|admin/.test(location.hash);const TV=adm?TYPES.filter(x=>x[0]==="MANAGEMENT"):LOGIN_G;const g=TV.some(x=>x[0]===V.eg)?V.eg:TV[0][0];const list=TV.find(x=>x[0]===g)[1];const r=V.er||list[0][0];const multi=["F","B","S"].includes(r);
   return `<div class="site enter ent"><header class="snav"><button class="brand" data-act="site">${logo()}${WORD}</button><div class="tright">${langBtn()}<button class="btn ghost sm" style="width:auto" data-act="site">${ic("back")} Tanıtım</button></div></header>
@@ -2784,24 +3280,44 @@ function viewEnter(){
   ${multi?`<div class="label">FİRMA</div><div class="firms">${sub(r).map(u=>`<button class="chip" data-act="login" data-id="${u.id}">${esc(O(u.org).name)}</button>`).join("")}</div>`:`<button class="lp-btn big eok" data-act="login" data-id="${r}">Giriş yap ${ic("arrow")}</button>`}
   <div class="efoot"><small>Tüm hesaplar birbirine bağlı. İsim ve rakamlar örnek veridir.</small><button class="linkbtn" data-act="reset">Demo verisini sıfırla</button></div></div></div>`;
 }
-function viewSite(){
-  const steps=[["key","Yetki","Tapu ya da noter onaylı yetki belgesi"],["grid","Mimari plan","Keşif yok, planınızı yüklersiniz"],["brush","Mimar ve konsept","Onaylı mimar, 15-20 adımlık iş akışı"],["users","Partner seçimi","Her adımda onaylı partneri seçin"],["sofa","Eşya","Mobilya, halı, beyaz eşya, fiyatıyla"],["bank","Finans","Para bankada görünmeden iş başlamaz"],["doc","Didox sözleşme","Süre, iş, para ve taraflar yazılı"],["camera","Takip ve teslim","Her yenilikte bildirim, garanti belgeleri"]];
-  const grp=[["home","Mülk sahipleri","Yetki, plan, sepet, finans ve takip tek ekranda. Para bankada güvende.","CUSTOMER"],["brush","Mimar, partner, banka","Proje, sipariş ve kredi başvurusu doğrudan size gelir.","PARTNER"],["hardhat","Ustalar ve ekipler","İş listesi, fotoğraf ve hakediş tek ekranda.","CONTRACTOR"],];
-  const gar=[["shield","Onaylı ve teminatlı partner","Platform onaylı partnerler teminat yatırır."],["bank","Para bankada","Her iş, siz onaylayınca bankadan partnere ödenir."],["check","Tadilat sigortası","Uygulama boyunca hasar ve kazaya karşı."],["doc","Didox sözleşme","Süre, iş, para ve taraflar yazılı, e-imzalı."]];
-  const pk=[["Remont15","En hızlı, mükemmel tadilat sihirbazı",["15 günde teslim","Paranın tamamı bankada görünür","Tüm işler tek planla"]],["Esnek tadilat","Elinizdeki paraya göre adım adım",["Bu parayla yapılabilecek işler ve tahmini süre","Kalan işler para görününce açılır","Aynı garanti, aynı kalite kontrolü"]]];
+const ZISO=`<svg class="z-iso" viewBox="0 0 560 470" aria-hidden="true"><g class="zs s0"><line x1="280.0" y1="150.0" x2="73.9" y2="269.0" class="g"/><line x1="309.4" y1="167.0" x2="103.3" y2="286.0" class="g"/><line x1="338.9" y1="184.0" x2="132.8" y2="303.0" class="g"/><line x1="368.3" y1="201.0" x2="162.2" y2="320.0" class="g"/><line x1="397.8" y1="218.0" x2="191.7" y2="337.0" class="g"/><line x1="427.2" y1="235.0" x2="221.1" y2="354.0" class="g"/><line x1="456.7" y1="252.0" x2="250.6" y2="371.0" class="g"/><line x1="486.1" y1="269.0" x2="280.0" y2="388.0" class="g"/><line x1="515.6" y1="286.0" x2="309.4" y2="405.0" class="g"/><line x1="280.0" y1="150.0" x2="515.6" y2="286.0" class="g"/><line x1="250.6" y1="167.0" x2="486.1" y2="303.0" class="g"/><line x1="221.1" y1="184.0" x2="456.7" y2="320.0" class="g"/><line x1="191.7" y1="201.0" x2="427.2" y2="337.0" class="g"/><line x1="162.2" y1="218.0" x2="397.8" y2="354.0" class="g"/><line x1="132.8" y1="235.0" x2="368.3" y2="371.0" class="g"/><line x1="103.3" y1="252.0" x2="338.9" y2="388.0" class="g"/><line x1="73.9" y1="269.0" x2="309.4" y2="405.0" class="g"/><polygon class="w0" points="280.0,150.0 515.6,286.0 515.6,177.2 280.0,41.2"/><polygon class="w0 dash" points="280.0,150.0 73.9,269.0 73.9,160.2 280.0,41.2"/><polygon class="w0" points="368.3,201.0 291.8,245.2 291.8,136.4 368.3,92.2"/><polygon class="w0" points="203.4,194.2 265.3,229.9 265.3,121.1 203.4,85.4"/><line x1="309.4" y1="167.0" x2="309.4" y2="58.2" class="st"/><line x1="338.9" y1="184.0" x2="338.9" y2="75.2" class="st"/><line x1="368.3" y1="201.0" x2="368.3" y2="92.2" class="st"/><line x1="397.8" y1="218.0" x2="397.8" y2="109.2" class="st"/><line x1="427.2" y1="235.0" x2="427.2" y2="126.2" class="st"/><line x1="456.7" y1="252.0" x2="456.7" y2="143.2" class="st"/><line x1="486.1" y1="269.0" x2="486.1" y2="160.2" class="st"/><line x1="280.0" y1="41.2" x2="515.6" y2="177.2" class="e"/><line x1="280.0" y1="41.2" x2="73.9" y2="160.2" class="e"/><line x1="515.6" y1="286.0" x2="515.6" y2="177.2" class="e"/><line x1="73.9" y1="269.0" x2="73.9" y2="160.2" class="e"/><line x1="515.6" y1="286.0" x2="309.4" y2="405.0" class="e"/><line x1="73.9" y1="269.0" x2="309.4" y2="405.0" class="e"/><line x1="50.3" y1="282.6" x2="285.9" y2="418.6" class="dm"/><line x1="73.9" y1="269.0" x2="44.4" y2="286.0" class="dm"/><line x1="309.4" y1="405.0" x2="280.0" y2="422.0" class="dm"/><line x1="539.1" y1="299.6" x2="333.0" y2="418.6" class="dm"/><line x1="515.6" y1="286.0" x2="545.0" y2="303.0" class="dm"/><line x1="309.4" y1="405.0" x2="338.9" y2="422.0" class="dm"/><text x="168.1" y="364.6" class="dt" transform="rotate(30 168.1 364.6)">8.00 m</text><text x="444.1" y="371.1" class="dt" transform="rotate(-30 444.1 371.1)">7.00 m</text></g><g class="zs s1"><polyline class="el" points="291.8,61.6 503.8,184.0"/><polyline class="el" points="324.2,80.3 324.2,138.1"/><polyline class="el" points="397.8,122.8 397.8,180.6"/><polyline class="el" points="492.0,177.2 492.0,235.0"/><polyline class="el" points="268.2,61.6 85.7,167.0"/><polyline class="el" points="103.3,156.8 103.3,214.6"/><polyline class="pl" points="262.3,143.2 215.2,170.4 244.7,201.0"/><polyline class="pl" points="288.8,138.1 356.6,177.2 356.6,153.4"/><polyline class="pl" points="374.2,184.0 403.7,201.0"/><g class="ac"><polygon class="bt" points="433.1,136.4 486.1,167.0 475.8,172.9 422.8,142.3"/><polygon class="bx" points="486.1,182.3 475.8,188.2 475.8,172.9 486.1,167.0"/><polygon class="by" points="422.8,157.7 475.8,188.2 475.8,172.9 422.8,142.3"/></g></g><g class="zs s2"><polygon class="scr" points="280.0,150.0 515.6,286.0 309.4,405.0 73.9,269.0"/><polygon class="pla" points="280.0,150.0 515.6,286.0 515.6,177.2 280.0,41.2"/><polygon class="pla" points="280.0,150.0 73.9,269.0 73.9,160.2 280.0,41.2"/><polygon class="pla" points="368.3,201.0 291.8,245.2 291.8,136.4 368.3,92.2"/><polygon class="pla" points="203.4,194.2 265.3,229.9 265.3,121.1 203.4,85.4"/><polygon class="door" points="156.3,221.4 121.0,241.8 121.0,167.0 156.3,146.6"/><polygon class="winh" points="409.6,190.8 480.2,231.6 480.2,180.6 409.6,139.8"/></g><g class="zs s3"><polygon class="ce" points="368.3,92.2 515.6,177.2 415.4,235.0 268.2,150.0"/><line x1="397.8" y1="109.2" x2="297.7" y2="167.0" class="cel"/><line x1="427.2" y1="126.2" x2="327.1" y2="184.0" class="cel"/><line x1="456.7" y1="143.2" x2="356.6" y2="201.0" class="cel"/><line x1="486.1" y1="160.2" x2="386.0" y2="218.0" class="cel"/><polygon class="tile" points="280.0,150.0 368.3,201.0 291.8,245.2 203.4,194.2"/><line x1="294.7" y1="158.5" x2="218.2" y2="202.7" class="tl"/><line x1="309.4" y1="167.0" x2="232.9" y2="211.2" class="tl"/><line x1="324.2" y1="175.5" x2="247.6" y2="219.7" class="tl"/><line x1="338.9" y1="184.0" x2="262.3" y2="228.2" class="tl"/><line x1="353.6" y1="192.5" x2="277.1" y2="236.7" class="tl"/><line x1="265.3" y1="158.5" x2="353.6" y2="209.5" class="tl"/><line x1="250.6" y1="167.0" x2="338.9" y2="218.0" class="tl"/><line x1="235.8" y1="175.5" x2="324.2" y2="226.5" class="tl"/><line x1="221.1" y1="184.0" x2="309.4" y2="235.0" class="tl"/><line x1="206.4" y1="192.5" x2="294.7" y2="243.5" class="tl"/><polygon class="tilew" points="280.0,150.0 368.3,201.0 368.3,129.6 280.0,78.6"/><line x1="294.7" y1="158.5" x2="294.7" y2="87.1" class="tl"/><line x1="309.4" y1="167.0" x2="309.4" y2="95.6" class="tl"/><line x1="324.2" y1="175.5" x2="324.2" y2="104.1" class="tl"/><line x1="338.9" y1="184.0" x2="338.9" y2="112.6" class="tl"/><line x1="353.6" y1="192.5" x2="353.6" y2="121.1" class="tl"/><line x1="280.0" y1="133.0" x2="368.3" y2="184.0" class="tl"/><line x1="280.0" y1="116.0" x2="368.3" y2="167.0" class="tl"/><line x1="280.0" y1="99.0" x2="368.3" y2="150.0" class="tl"/><line x1="280.0" y1="82.0" x2="368.3" y2="133.0" class="tl"/></g><g class="zs s4"><polygon class="paint" points="368.3,201.0 515.6,286.0 515.6,177.2 368.3,92.2"/><polygon class="paint2" points="203.4,194.2 73.9,269.0 73.9,160.2 203.4,85.4"/><polygon class="winh" points="409.6,190.8 480.2,231.6 480.2,180.6 409.6,139.8"/><polygon class="door" points="156.3,221.4 121.0,241.8 121.0,167.0 156.3,146.6"/><polygon class="wood" points="368.3,201.0 515.6,286.0 309.4,405.0 162.2,320.0"/><polygon class="wood" points="203.4,194.2 291.8,245.2 162.2,320.0 73.9,269.0"/><line x1="218.2" y1="202.7" x2="88.6" y2="277.5" class="wl"/><line x1="232.9" y1="211.2" x2="103.3" y2="286.0" class="wl"/><line x1="247.6" y1="219.7" x2="118.1" y2="294.5" class="wl"/><line x1="262.3" y1="228.2" x2="132.8" y2="303.0" class="wl"/><line x1="277.1" y1="236.7" x2="147.5" y2="311.5" class="wl"/><line x1="368.3" y1="201.0" x2="162.2" y2="320.0" class="wl"/><line x1="383.1" y1="209.5" x2="176.9" y2="328.5" class="wl"/><line x1="397.8" y1="218.0" x2="191.7" y2="337.0" class="wl"/><line x1="412.5" y1="226.5" x2="206.4" y2="345.5" class="wl"/><line x1="427.2" y1="235.0" x2="221.1" y2="354.0" class="wl"/><line x1="441.9" y1="243.5" x2="235.8" y2="362.5" class="wl"/><line x1="456.7" y1="252.0" x2="250.6" y2="371.0" class="wl"/><line x1="471.4" y1="260.5" x2="265.3" y2="379.5" class="wl"/><line x1="486.1" y1="269.0" x2="280.0" y2="388.0" class="wl"/><line x1="500.8" y1="277.5" x2="294.7" y2="396.5" class="wl"/></g><g class="zs s5"><polygon class="doorp" points="156.3,221.4 121.0,241.8 121.0,167.0 156.3,146.6"/><polygon class="glass" points="409.6,190.8 480.2,231.6 480.2,180.6 409.6,139.8"/><line x1="444.9" y1="211.2" x2="444.9" y2="160.2" class="mul"/><g class="fu"><polygon class="bt" points="244.7,286.0 333.0,337.0 303.6,354.0 215.2,303.0"/><polygon class="bx" points="333.0,364.2 303.6,381.2 303.6,354.0 333.0,337.0"/><polygon class="by" points="215.2,330.2 303.6,381.2 303.6,354.0 215.2,303.0"/></g><g class="fu2"><polygon class="bt" points="250.6,270.7 327.1,314.9 316.8,320.9 240.2,276.6"/><polygon class="bx" points="327.1,333.6 316.8,339.6 316.8,320.9 327.1,314.9"/><polygon class="by" points="240.2,295.4 316.8,339.6 316.8,320.9 240.2,276.6"/></g><g class="fu"><polygon class="bt" points="321.2,281.9 362.4,305.7 338.9,319.3 297.7,295.5"/><polygon class="bx" points="362.4,320.0 338.9,333.6 338.9,319.3 362.4,305.7"/><polygon class="by" points="297.7,309.8 338.9,333.6 338.9,319.3 297.7,295.5"/></g><g class="fu"><polygon class="bt" points="377.2,175.5 406.6,192.5 386.0,204.4 356.6,187.4"/><polygon class="bx" points="406.6,223.1 386.0,235.0 386.0,204.4 406.6,192.5"/><polygon class="by" points="356.6,218.0 386.0,235.0 386.0,204.4 356.6,187.4"/></g><g class="fu"><polygon class="bt" points="280.0,138.1 330.1,167.0 306.5,180.6 256.4,151.7"/><polygon class="bx" points="330.1,185.7 306.5,199.3 306.5,180.6 330.1,167.0"/><polygon class="by" points="256.4,170.4 306.5,199.3 306.5,180.6 256.4,151.7"/></g><g class="rug"><polygon class="bt" points="303.6,264.9 409.6,326.1 350.7,360.1 244.7,298.9"/><polygon class="bx" points="409.6,326.8 350.7,360.8 350.7,360.1 409.6,326.1"/><polygon class="by" points="244.7,299.6 350.7,360.8 350.7,360.1 244.7,298.9"/></g><circle class="lamp" cx="397.8" cy="177.2" r="5"/></g><circle cx="280.0" cy="41.2" r="3.2" class="nd"/><circle cx="515.6" cy="177.2" r="3.2" class="nd"/><circle cx="73.9" cy="160.2" r="3.2" class="nd"/><circle cx="280.0" cy="150.0" r="3.2" class="nd"/><circle cx="515.6" cy="286.0" r="3.2" class="nd"/><circle cx="73.9" cy="269.0" r="3.2" class="nd"/><circle cx="309.4" cy="405.0" r="3.2" class="nd"/><circle cx="368.3" cy="92.2" r="3.2" class="nd"/></svg>`;
+const ZST=[["Tesisat altyapısı", "Elektrik, su, klima"], ["Sıva ve şap", "Duvar ve zemin"], ["Alçıpan tavan ve fayans", "Tavan ve ıslak zemin"], ["Boya ve parke", "Duvar ve zemin"], ["Kapı, mobilya ve son montaj", "Eşya ve son montaj"], ["Teslim ve garanti", "Garanti belgesi"]];
+const ZTAB=[["Tümü",0],["Tesisat",1],["Sıva",2],["Tavan",3],["Boya",4],["Montaj",5],["Teslim",6]];
+function zSet(st){const r=document.querySelector(".z-right");if(!r)return;let c="z-right";for(let i=1;i<=st;i++)c+=" on"+i;r.className=c+" cur"+st}
+function zLive(){if(window.__zt)return;window.__zs={st:0,h:0,lock:false};
+ window.__zt=setInterval(()=>{const z=window.__zs;if(z.lock||!document.querySelector(".z-right"))return;if(z.st===6&&z.h<2){z.h++;return}z.h=0;z.st=z.st>=6?0:z.st+1;zSet(z.st)},1700);
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-zt]");if(!b)return;e.preventDefault();e.stopPropagation();const n=+b.dataset.zt,z=window.__zs;
+  b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  if(n===0){z.lock=false;z.st=0;z.h=0;zSet(0)}else{z.lock=true;z.st=n;zSet(n)}},true)}
+function viewSite(){zLive();
+  const steps=[["r:yetki","Yetki","Tapu ya da noter onaylı yetki belgesi"],["r:mimari-plan","Mimari plan","Keşif yok, planınızı yüklersiniz"],["r:mimar","Mimar ve konsept","Onaylı mimar, 15-20 adımlık iş akışı"],["r:isler-partnerler","Partner seçimi","Her adımda onaylı partneri seçin"],["r:mobilya","Eşya","Mobilya, halı, beyaz eşya, fiyatıyla"],["r:bankada-para","Finans","Para bankada görünmeden iş başlamaz"],["r:didox-sozlesme","Didox sözleşme","Süre, iş, para ve taraflar yazılı"],["r:proje-takibi","Takip ve teslim","Her yenilikte bildirim, garanti belgeleri"]];
+  const grp=[["r:giris-musteri","Mülk sahipleri","CUSTOMER"],["r:giris-partner","Mimar, partner, banka","PARTNER"],["r:giris-uygulayici","Ustalar ve ekipler","CONTRACTOR"]];
+  const gar=[["r:teminatli","Onaylı ve teminatlı partner","Platform onaylı partnerler teminat yatırır."],["r:bankada-para","Para bankada","Her iş, siz onaylayınca bankadan partnere ödenir."],["r:sigortali","Tadilat sigortası","Uygulama boyunca hasar ve kazaya karşı."],["r:didox-sozlesme","Didox sözleşme","Süre, iş, para ve taraflar yazılı, e-imzalı."]];
+  const pk=[["r:remont15","Remont15","En hızlı, mükemmel tadilat sihirbazı",["15 günde teslim","Paranın tamamı bankada görünür","Tüm işler tek planla"]],["r:esnek","Esnek tadilat","Elinizdeki paraya göre adım adım",["Bu parayla yapılabilecek işler ve tahmini süre","Kalan işler para görününce açılır","Aynı garanti, aynı kalite kontrolü"]]];
   const mrow=[["Söküm ve hazırlık","Serhat Karabatak İnşaat",100,"Ödendi","ok"],["Su tesisatı","Aziz Tesisat",100,"Ödendi","ok"],["Elektrik tesisatı","Bekzod İnşaat",100,"Onayınızda","warn"],["Asma tavan","Serhat Karabatak İnşaat",60,"Bankada","acc"],["Boya","Usta Pro",0,"Planlı","mute"]];
-  const mock=`<div class="lp-mock"><div class="lp-mbar"><span></span><span></span><span></span><b>remont360 · Chilonzor 2+1</b></div><div class="lp-mbody"><div class="lp-mkpi"><div><small>Gün</small><b>6 / 15</b></div><div><small>Bankada güvende</small><b class="g">21.910 $</b></div><div><small>Biten iş</small><b>5 / 16</b></div></div><div class="lp-mtbl">${mrow.map(([j,p,pc,st,k])=>`<div><span><b>${j}</b><small>${p}</small></span><span class="lp-pb"><i style="width:${pc}%"></i></span><span class="lp-st ${k}">${st}</span></div>`).join("")}</div><div class="lp-mfoot">${ic("shield")}<span><b>Elektrik tesisatı bitti</b><small>Onaylayınca banka partnere öder</small></span><span class="lp-ok">Onayla</span></div></div></div>`;
-  return `<div class="site lp"><header class="lp-nav"><span class="brand">${logo()}${WORD}</span><nav class="lp-links"><a href="#adimlar">Nasıl çalışır</a><a href="#paketler">Paketler</a><a href="#garanti">Garanti</a></nav><div class="tright">${langBtn()}<button class="lp-btn" data-act="enter">Platforma gir ${ic("arrow")}</button></div></header>
-  <section class="lp-hero"><div class="lp-htxt"><span class="lp-seal">${ic("shield")} Garantili remont</span><h1>İnşaattan oturuma tadilat.</h1><div class="lp-tri"><span>${ic("shield")}Garantili</span><span>${ic("check")}Hızlı</span><span>${ic("star")}Kaliteli</span></div><p>Mimari planınızı yükleyin, tadilatınızı baştan sona tek uygulamadan yönetin: mimar, usta, malzeme, eşya ve finans. Paranız bankada, tadilatınız garantili.</p>
-   <div class="lp-cta"><button class="lp-btn big" data-act="enter">Platforma gir ${ic("arrow")}</button><a class="lp-btn ghost big" href="#adimlar">Nasıl çalışır</a></div>
-   <div class="lp-facts"><span><b>15</b> günde teslim</span><span><b>%100</b> para bankada</span><span><b>Didox</b> e-imza</span></div></div>${mock}</section>
-  <section class="lp-trust" id="garanti">${gar.map(([i,t,s])=>`<div>${ic(i)}<span><b>${t}</b><small>${s}</small></span></div>`).join("")}</section>
-  <section class="lp-sec" id="adimlar"><div class="lp-sh"><small>NASIL ÇALIŞIR</small><h2>8 adımda garantili remont</h2></div><ol class="lp-steps">${steps.map(([i,t,s],k)=>`<li><span class="lp-num">${k+1}</span><span class="lp-si">${ic(i)}</span><b>${t}</b><small>${s}</small></li>`).join("")}</ol></section>
-  <section class="lp-sec" id="paketler"><div class="lp-sh"><small>PAKETLER</small><h2>İki yol var, ikisi de garantili</h2></div><div class="lp-pk">${pk.map(([t,s,L],k)=>`<div class="${k?"alt":""}"><span class="lp-seal sm">${ic("shield")} Garantili</span><b>${t}</b><small>${s}</small><ul>${L.map(x=>`<li>${ic("check")}${x}</li>`).join("")}</ul><button class="lp-btn ${k?"ghost":""}" data-act="enter" data-g="CUSTOMER">Başla ${ic("arrow")}</button></div>`).join("")}</div></section>
-  <section class="lp-band">${ic("bank")}<div><b>Paranız bankada bekler</b><span>Bankada para görünmeden hiçbir iş adımı başlamaz. Her iş, siz onaylayınca bankadan partnere ödenir. Partnerin sözleşme dışı işinden platform sorumlu değildir.</span></div></section>
-  <section class="lp-sec"><div class="lp-sh"><small>KİMLER İÇİN</small><h2>Kimler için?</h2></div><div class="lp-roles">${grp.map(([i,t,s,g])=>`<button data-act="enter" data-g="${g}"><span class="lp-si">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span>${ic("arrow")}</button>`).join("")}</div></section>
-  <section class="lp-final"><h2>Akışı kendiniz deneyin</h2><p>Türünüzü seçin, parola yok. Tüm butonlar örnek veriyle çalışır.</p><button class="lp-btn big light" data-act="enter">Platforma gir ${ic("arrow")}</button></section>
-  <footer class="sfoot"><span class="brand">${logo()}${WORD}</span><small>${SLOGAN} · Bu sürüm örnek veriyle çalışan bir demodur.</small></footer></div>`;
+  const mock=`<div class="lp-mock"><div class="lp-mbar"><span></span><span></span><span></span><b>remont360 · Chilonzor 2+1</b></div><div class="lp-mbody"><div class="lp-mkpi"><div><small>Gün</small><b>6 / 15</b></div><div><small>Bankada güvende</small><b class="g">21.910 $</b></div><div><small>Biten iş</small><b>5 / 16</b></div></div><div class="lp-mtbl">${mrow.map(([j,p,pc,st,k])=>`<div><span><b>${j}</b><small>${p}</small></span><span class="lp-pb"><i style="width:${pc}%"></i></span><span class="lp-st ${k}">${st}</span></div>`).join("")}</div><div class="lp-mfoot">${ic("r:onayla")}<span><b>Elektrik tesisatı bitti</b><small>Onaylayınca banka partnere öder</small></span><span class="lp-ok">Onayla</span></div></div></div>`;
+  const plan=`<svg class="y-plan" viewBox="0 0 560 420" fill="none" stroke="currentColor" aria-hidden="true"><defs><pattern id="ygrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width=".5"/></pattern></defs><rect x="0" y="0" width="560" height="420" fill="url(#ygrid)" stroke="none" opacity=".35"/><g stroke-width="3.5"><path d="M20 20H540V400H20Z"/><path d="M20 210H230M290 210H330M330 20V150M330 200V400M230 210V290M230 340V400M400 210H540"/></g><g stroke-width="1.2"><path d="M230 290A50 50 0 0 1 280 340"/><path d="M330 150A50 50 0 0 1 380 200"/><path d="M20 412V404M540 412V404M20 408H540"/></g></svg>`;
+  const tile=(k,c="")=>`<span class="y-ti ${c}">${ic(k)}</span>`;
+  return `<div class="site lp x y">
+  <header class="x-nav"><div class="x-w"><span class="brand">${logo()}${WORD}</span><nav class="lp-links"><a href="#adimlar">Nasıl çalışır</a><a href="#paketler">Paketler</a><a href="#garanti">Garanti</a></nav><div class="tright">${langBtn()}<button class="lp-btn" data-act="enter">Platforma gir ${ic("arrow")}</button></div></div></header>
+  <section class="y-hero z-hero"><div class="x-w y-hgrid"><div class="x-htxt"><span class="y-over z-ai"><b>AI</b> Yapay zeka destekli Remont15</span><h1>İnşaattan oturuma <em>tadilat.</em></h1><p class="x-tri">Garantili · Hızlı · Kaliteli</p><p class="z-slogan">Ustalık yapay zekadan, garanti bizden.</p><p class="x-lead">Paranız bankada, tadilatınız garantili.</p><div class="x-cta"><button class="lp-btn big" data-act="enter">Platforma gir ${ic("arrow")}</button><a class="lp-btn ghost big" href="#adimlar">Nasıl çalışır</a></div></div>
+   <div class="z-right cur0">
+    <div class="zt-panel">
+     <div class="zt-head"><span class="zt-title"><i></i>Canlı Remont15 ikizi</span><div class="zt-tabs">${ZTAB.map(([t,n],k)=>`<button data-zt="${n}" aria-pressed="${k===0}">${t}</button>`).join("")}</div></div>
+     <div class="zt-stage"><div class="y-vis z-vis">${ZISO}<i class="z-scan"></i></div>
+      <span class="z-aitag"><b>AI</b><span><small>Yeni duvar ustası</small>Yapay zeka</span></span><span class="zt-demo">Örnek veri</span>
+      <div class="z-stamp">${ic("r:garantili-muhur")}<span><b>Teslim edildi</b><small>Garanti belgesi</small></span></div></div>
+     <div class="zt-prog"><span class="zt-dots">${ZST.map(()=>"<i></i>").join("")}</span><span class="zl zl0">Mimari plan<small>Keşif yok, planınızı yüklersiniz</small></span>${ZST.map(([t,d],k)=>`<span class="zl zl${k+1}">${t}<small>${d}</small></span>`).join("")}</div>
+     <div class="zt-kpi"><div><small>Aşama</small><b>${[0,1,2,3,4,5,6].map(k=>`<span class="zk zk${k}">${k} / 6</span>`).join("")}</b></div><div><small>Bankada güvende</small><b class="g">21.910 $</b></div><div><small>Didox sözleşme</small><b>İmzalı</b></div></div>
+    </div>
+   </div>
+   </div></div></section>
+  <section class="y-trust" id="garanti"><div class="x-w"><div class="y-tbox">${gar.map(([i,t,s],k)=>`<div>${tile(i,k%2?"g":"")}<span><b>${t}</b><small>${s}</small></span></div>`).join("")}</div></div></section>
+  <section class="x-sec" id="adimlar"><div class="x-w"><div class="x-sh"><small>NASIL ÇALIŞIR</small><h2>8 adımda garantili remont</h2></div><ol class="y-steps">${steps.map(([i,t,s],k)=>`<li>${tile(i,k>4?"g":"")}<span class="x-n">${String(k+1).padStart(2,"0")}</span><b>${t}</b><small>${s}</small></li>`).join("")}</ol></div></section>
+  <section class="x-sec x-alt"><div class="x-w x-split"><div><div class="x-sh"><small>TAKİP</small><h2>Tadilatınızı tek ekrandan izleyin</h2></div><ul class="x-list"><li>${tile("r:bankada-para","g")}<span><b>Paranız bankada bekler</b><small>Bankada para görünmeden hiçbir iş adımı başlamaz.</small></span></li><li>${tile("r:onayla","g")}<span><b>Siz onaylarsınız, banka öder</b><small>Her iş, siz onaylayınca bankadan partnere ödenir.</small></span></li><li>${tile("r:canli-kamera")}<span><b>Takip ve teslim</b><small>Her yenilikte bildirim, garanti belgeleri</small></span></li></ul></div>${mock}</div></section>
+  <section class="x-sec" id="paketler"><div class="x-w"><div class="x-sh"><small>PAKETLER</small><h2>İki yol var, ikisi de garantili</h2></div><div class="x-pk y-pk">${pk.map(([i,t,s,L],k)=>`<div class="${k?"alt":""}"><span class="y-pi">${ic(i)}</span><b>${t}</b><small>${s}</small><ul>${L.map(x=>`<li>${ic("check")}${x}</li>`).join("")}</ul><button class="lp-btn ${k?"ghost":""}" data-act="enter" data-g="CUSTOMER">Başla ${ic("arrow")}</button></div>`).join("")}</div></div></section>
+  <section class="x-final y-final"><div class="x-w"><div><h2>Akışı kendiniz deneyin</h2><p>Türünüzü seçin, parola yok. Tüm butonlar örnek veriyle çalışır.</p></div><div class="x-roles">${grp.map(([i,t,g])=>`<button data-act="enter" data-g="${g}">${ic(i)}<span>${t}</span>${ic("arrow")}</button>`).join("")}</div></div></section>
+  <footer class="x-foot"><div class="x-w"><span class="brand">${logo()}${WORD}</span><small>${SLOGAN} · Bu sürüm örnek veriyle çalışan bir demodur. Partnerin sözleşme dışı işinden platform sorumlu değildir.</small></div></footer></div>`;
 }
 /* ============ Müşteri ============ */
 function projCard(p){const pr=perms(p,me());return `<button class="opt pcard" data-act="open" data-id="${p.id}"><span style="min-width:0;flex:1;display:flex;flex-direction:column;gap:8px"><span class="kv"><b>${esc(p.title)}</b><span class="pill ${stepOf(p)>5?"ok":"acc"}">${stepTxt(p)}</span></span>${jbar(p)}<small>${p.kind||"Daire"} · ${p.area} m² · Hedef: ${esc(p.target)} · ${p.targetDate}${pr.has("owner")?"":" · "+[...pr].map(x=>PERM_TR[x]).join(", ")}</small></span></button>`}
@@ -3268,6 +3784,7 @@ function vNotifs(){const u=me();const td=todo(u);const fd=feed(u);const seen=(S.
 
 /* ============ Örnekle doldur ============ */
 function fillSample(){
+  if(V.route==="portfolyo"){PFM.fill();return}
   if(k6fill(V.route))return;
   const u=me();const f=V.flow;const r=V.route;let msg="Örnek veriyle dolduruldu. Kontrol edip onaylayın.";
   const pick=a=>a[0];
@@ -3300,6 +3817,7 @@ document.addEventListener("click",e=>{
   if(V.lm&&!e.target.closest(".langw")){V.lm=false;render(true)}
   const t=e.target.closest("[data-act]");if(!t||t.disabled)return;const d=t.dataset;const f=V.flow;
   switch(d.act){
+  case "plogin":V.uid=phoneLogin(d.g);V.route="home";V.flow=null;V.pick=null;V.scr="app";save();render();break;
   case "login":V.uid=d.id;V.route="home";V.flow=null;V.pick=null;V.scr="app";save();render();break;
   case "logout":V.uid=null;V.scr="enter";V.etype=null;save();render();break;
   case "site":V.uid=null;V.scr="site";save();render();break;
@@ -3450,22 +3968,22 @@ const I6={
  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'
 };
-const ic6=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I6[k]||I6.list}</svg>`;
+const ic6=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${R360X(k)||I6[k]||I6.list}</svg>`;
 const COL={blue:["#2F6FE4","#EAF1FD"],pink:["#D6409F","#FCEAF4"],green:["#1E9E6A","#E5F6EE"],violet:["#7B5CE0","#F0ECFC"],teal:["#18A0B8","#E3F6F9"],orange:["#E08A1E","#FDF1E2"],red:["#E0483E","#FCE9E8"],olive:["#3C8C3A","#E9F5E8"],gray:["#6B7A8F","#EEF1F5"]};
 const CYC=["blue","red","pink","green","orange","violet","teal","olive"];
 const K6=()=>V.k6||(V.k6={pkg:"Konfor",m2:90,kd:"9",kt:"10:00",ch:{},chk:{},stars:{},tg:false,ap:{},day:{}});
 
 /* ---------- menü grupları ---------- */
-const OLDICON={home:"home",projects:"folder",choices:"list",credit:"card",payments:"wallet",concepts:"doc",messages:"chat",loans:"card",policies:"doc",orders:"list",deliveries:"box",report:"camera",bids:"calc",pending:"check",users:"badge",catalog:"box",settings:"tool"};
+const OLDICON={portfolyo:"r:fotograf-rapor",home:"home",projects:"folder",choices:"list",credit:"r:bankada-para",payments:"wallet",concepts:"doc",messages:"chat",loans:"r:banka",policies:"r:sigorta",orders:"r:sepet",deliveries:"box",report:"camera",bids:"calc",pending:"r:kontrol-listesi",users:"badge",catalog:"r:urun-hizmet-partneri",settings:"tool"};
 function navGroups(u=me()){
   if(u.group==="CUSTOMER")return [["Ana",[["home","Ana sayfa","blue"],["notifs","Bildirimler","orange"],["profile","Profil","gray"]]]];
   const old=navOld().map(([k,i,l],n)=>[k,l,CYC[n%CYC.length]]);
   if(u.group==="MANAGEMENT")return [["Ana",old],["Yönetim",[["satis","Satış takibi","violet",1],["onay","Partner onayları","green",1],["rapor","Komisyon raporu","orange",1],["paz","Pazarlama","pink",1],["sikayet","Destek talepleri","teal",1]]]];
-  const extra=u.group==="CONTRACTOR"?[["basvuru","Başvuru ve belgeler","green",1],["kapasite","Takvimim","blue",1],["ppuan","Puanım","orange",1]]:[["basvuru","Başvuru ve belgeler","green",1],["ppuan","Puanım","orange",1]];
+  const extra=(u.group==="CONTRACTOR"?[["basvuru","Başvuru ve belgeler","green",1],["kapasite","Takvimim","blue",1],["ppuan","Puanım","orange",1]]:[["basvuru","Başvuru ve belgeler","green",1],["ppuan","Puanım","orange",1]]).concat(PFM.allowed(u)?[["portfolyo","Portfolyom","violet",1]]:[]);
   return [["Ana",old],["Partner",extra],["Diğer",[["destek","Destek","teal",1]]]]
 }
 function nav(){return navGroups().flatMap(g=>g[1]).map(([k,l])=>[k,OLDICON[k]||"list",l])}
-const ICON6={home:"home",projects:"folder",kesif:"ruler",fiyat:"calc",takvim:"cal",malzeme:"box",degisiklik:"swap",teslim:"check",garanti:"tool",belge:"doc",puan:"star",credit:"card",payments:"wallet",destek:"chat",basvuru:"badge",kapasite:"cal",ppuan:"star",satis:"funnel",onay:"badge",rapor:"wallet",paz:"mega",sikayet:"chat",report:"camera",messages:"chat",pending:"check",orders:"list",deliveries:"box",concepts:"doc",loans:"card",policies:"doc",users:"badge",catalog:"box",settings:"tool",bids:"calc"};
+const ICON6={portfolyo:"r:fotograf-rapor",home:"home",projects:"folder",kesif:"r:mimari-plan",fiyat:"calc",takvim:"cal",malzeme:"box",degisiklik:"swap",teslim:"r:teslim-garanti",garanti:"r:garanti-merkezi",belge:"doc",puan:"star",credit:"r:bankada-para",payments:"wallet",destek:"r:destek",basvuru:"r:onayli",kapasite:"cal",ppuan:"star",satis:"funnel",onay:"r:onayli",rapor:"wallet",paz:"mega",sikayet:"r:sorun-bildir",report:"camera",messages:"chat",pending:"r:kontrol-listesi",orders:"r:sepet",deliveries:"box",concepts:"doc",loans:"r:banka",policies:"r:sigorta",users:"badge",catalog:"r:urun-hizmet-partneri",settings:"tool",bids:"calc"};
 function tabs6(u=me()){const flat=navGroups(u).flatMap(g=>g[1]).map(x=>x[0]);
   const pref=flat.slice(0,4);
   return pref.map(k=>[k,(navGroups(u).flatMap(g=>g[1]).find(x=>x[0]===k)||[k,k])[1]])}
@@ -3615,6 +4133,166 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.k6range){K6().m2=+e.target.value;render(true)}});
 
+/* ============ v11: partner portfolyosu ============ */
+const PFM=(()=>{
+const KEY="remont360-portfolyo-v1";
+const IP={img:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',
+ pin:'<path d="M12 17v4M8 3h8l-1 6 3 3H6l3-3z"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',left:'<path d="m15 6-6 6 6 6"/>',ok:'<path d="m5 12 5 5 9-10"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',cart:'<path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>'};
+const pi=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(k==="shield"?R360X("r:onayli"):k==="send"?R360X("r:yukle"):"")||IP[k]||""}</svg>`;
+const ph=(c,l)=>`<div class="pf-ph pf-${c}">${pi("img")}${l?`<span>${l}</span>`:""}</div>`;
+const MON=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const mk=(t,w,m,r,d,a,src,k,sc,x={})=>({t,w,m,r,d,a,src,k,sc,st:"yayin",pin:false,...x});
+const SEED={
+ "Serhat Karabatak İnşaat":[
+  mk("3+1 daire · banyo ve mutfak yenileme","Islak zemin","Daire","Yunusobod","Ekim 2026","92","platform",0,"Söküm, su tesisatı yenileme, su yalıtımı, fayans, vitrifiye montajı.",{pin:true,rate:5,who:"Dilnoza Y.",rv:"Zamanında bitirdi, temiz çalıştı."}),
+  mk("2+1 daire · zemin ve duvar","Zemin","Daire","Chilonzor","Eylül 2026","58","platform",1,"Şap tesviyesi, laminat parke, süpürgelik, duvar sıva tamiri.",{rate:4,who:"Aziz K. (örnek)",rv:"İyi iş çıkardı, bir gün gecikti."}),
+  mk("Ofis katı · alçıpan ve boya","Duvar ve boya","Ofis","Mirobod","Haziran 2026","140","partner",2,"Bölme duvarlar, asma tavan, iç cephe boyası.",{ev:"Teslim tutanağı"}),
+  mk("Müstakil ev · ıslak hacimler","Islak zemin","Müstakil ev","Mirzo Ulug'bek","Mart 2026","210","partner",0,"İki banyo ve çamaşır odası, tesisat ve fayans.",{ev:"Sözleşme"}),
+  mk("Dükkân · zemin yenileme","Zemin","Dükkân","Yakkasaroy","Kasım 2026","64","partner",1,"Eski karo söküm, yeni seramik zemin.",{ev:"Fatura",st:"bekliyor"})],
+ "Bekzod İnşaat (örnek)":[
+  mk("4+1 ev · komple tadilat","Komple tadilat","Müstakil ev","Mirzo Ulug'bek","Ağustos 2026","120","platform",2,"Tesisat, sıva, şap, fayans, boya ve parke.",{rate:5,who:"Dilnoza Y.",rv:"Her gün fotoğraf geldi, iş temiz."}),
+  mk("2+1 daire · elektrik yenileme","Elektrik","Daire","Sergeli","Mayıs 2026","55","partner",1,"Yeni pano, kablolama, priz ve anahtarlar.",{ev:"Teslim tutanağı"})],
+ "Işık Hanım · İç mimarlık":[
+  mk("4+1 ev · meymonxona konsepti","Konsept proje","Müstakil ev","Mirzo Ulug'bek","Temmuz 2026","120","platform",2,"Ganch süslemeli tavan, meymonxona, salon ve yatak odaları için konsept ve iş akışı.",{pin:true,rate:5,who:"Dilnoza Y.",rv:"Fikirlerini planıma çok iyi uyguladı."}),
+  mk("2+1 daire · modern konsept","Konsept proje","Daire","Chilonzor","Eylül 2026","64","platform",0,"Açık mutfak, salon ve banyo konsepti, malzeme listesi.",{rate:5,who:"Dilnoza Y.",rv:"Revizyonları hızlı yaptı."}),
+  mk("Ofis · çalışma alanı konsepti","Konsept proje","Ofis","Yashnobod","Nisan 2026","180","partner",1,"Açık ofis, toplantı odası ve çay ocağı yerleşimi.",{ev:"Sözleşme"})],
+ "Nur Mimarlık (örnek)":[
+  mk("3+1 daire · klasik konsept","Konsept proje","Daire","Mirobod","Şubat 2026","95","partner",2,"Kartonpiyer, sıcak tonlar, salon ve yatak odası.",{ev:"Sözleşme"}),
+  mk("Dükkân · mağaza konsepti","Konsept proje","Dükkân","Chilonzor","Ocak 2026","70","partner",1,"Raf yerleşimi, aydınlatma ve vitrin.",{ev:"Fatura"})],
+ "Kumrul Mobilya":[
+  mk("4+1 ev · salon ve yatak odası mobilyası","Ölçüye özel mobilya","Müstakil ev","Mirzo Ulug'bek","Kasım 2026","120","platform",2,"Köşe koltuk, gardırop, yemek masası, montaj.",{pin:true,rate:5,who:"Dilnoza Y.",rv:"Ölçüler tam oturdu, montaj temiz."}),
+  mk("3+1 daire · ölçüye özel gardırop ve mutfak","Ölçüye özel mobilya","Daire","Yunusobod","Haziran 2026","85","partner",0,"Sürgülü gardırop, mutfak dolabı, tezgâh.",{ev:"Fatura"}),
+  mk("Ofis · toplantı ve çalışma mobilyası","Ölçüye özel mobilya","Ofis","Mirobod","Nisan 2026","150","partner",1,"Toplantı masası, çalışma masaları, dolaplar.",{ev:"Sözleşme"})],
+ "Aysel İnşaat":[
+  mk("4+1 ev · iç kapılar","Kapı ve pencere","Müstakil ev","Mirzo Ulug'bek","Ekim 2026","120","platform",0,"İç kapılar, kasa ve pervaz montajı.",{rate:4,who:"Dilnoza Y.",rv:"Kapılar düzgün, bir kapının ayarı sonradan yapıldı."}),
+  mk("3+1 daire · PVC pencere","Kapı ve pencere","Daire","Yunusobod","Mayıs 2026","90","partner",1,"Isıcamlı PVC pencere, söküm ve montaj.",{ev:"Teslim tutanağı"})],
+ "Abdullah Yılmaz Akıllı Ev":[
+  mk("4+1 ev · akıllı aydınlatma","Akıllı ev ve güvenlik","Müstakil ev","Mirzo Ulug'bek","Kasım 2026","120","platform",1,"Akıllı avize ve aplikler, uygulamayla kontrol.",{rate:5,who:"Dilnoza Y.",rv:"Kurulumu anlattı, her şey çalışıyor."}),
+  mk("Ofis · kamera ve alarm","Akıllı ev ve güvenlik","Ofis","Yashnobod","Mart 2026","140","partner",2,"Kameralar, alarm seti, akıllı kilit.",{ev:"Fatura"})],
+ "İlkay Bey Ev Tekstili":[
+  mk("3+1 daire · perde ve halı","Perde ve tekstil","Daire","Yunusobod","Ağustos 2026","86","partner",0,"Ölçüye özel fon perde, tül, salon halısı.",{ev:"Fatura"})]
+};
+let n0=0;Object.values(SEED).forEach(L=>L.forEach(p=>p.id=++n0));
+let D;try{D=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){D=null}
+if(!D||D.v!==1)D={v:1,seq:n0,pf:JSON.parse(JSON.stringify(SEED))};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const list=n=>D.pf[n]||(D.pf[n]=[]);
+const pub=n=>(D.pf[n]||[]).filter(p=>p.st==="yayin");
+const F0=()=>({w:null,m:"Daire",ok:false,up:[0,0,0,0]});
+const st={tab:"all",form:false,edit:null,f:F0(),open:null,meta:null,key:null,proj:null,flt:"Tümü"};
+const WORK={team:["Islak zemin","Duvar ve boya","Zemin","Elektrik","Alçıpan ve tavan","Komple tadilat"],design:["Konsept proje","İç mimari uygulama"],furnish:["Ölçüye özel mobilya","Perde ve tekstil","Kapı ve pencere","Akıllı ev ve güvenlik","Beyaz eşya montajı"]};
+const REG=["Chilonzor","Yunusobod","Mirobod","Mirzo Ulug'bek","Yakkasaroy","Yashnobod","Sergeli","Olmazor"];
+/* kimin portfolyosu: partner (mimar, ürün ve hizmet) ve ekip lideri; banka, sigorta ve usta yok */
+const allowed=(u=me())=>(u.group==="PARTNER"&&["design","furnish"].includes(O(u.org)?.kind))||(u.group==="CONTRACTOR"&&isLead(u));
+const myName=()=>O(me().org).name;
+const kindOf=()=>{const k=O(me().org)?.kind;return k==="design"||k==="furnish"?k:"team"};
+const inTab=(p,k)=>k==="all"||(k==="platform"&&p.src==="platform")||(k==="partner"&&p.src==="partner"&&p.st!=="bekliyor")||(k==="wait"&&p.st==="bekliyor");
+const srcPill=p=>p.st==="gizli"?`<span class="pf-p">Gizli</span>`:p.st==="bekliyor"?`<span class="pf-p warn">Platform kontrolünde</span>`
+ :p.src==="platform"?`<span class="pf-p ok">${pi("shield")}Platformda tamamlandı</span>`:`<span class="pf-p acc">${pi("ok")}Referans · belgesi kontrol edildi</span>`;
+const rateP=p=>p.rate?`<span class="pf-p"><span class="pf-star">★</span> ${p.rate},0 · mülk sahibi</span>`:"";
+const meta=p=>`${p.w} · ${p.m} · ${p.r} · ${p.a||"—"} m² · ${p.d}`;
+const order=(a,b)=>(b.pin?1:0)-(a.pin?1:0)||(a.src==="platform"?0:1)-(b.src==="platform"?0:1);
+
+/* ---------- partner ekranı: Portfolyom ---------- */
+function form(){const f=st.f;const W6=WORK[kindOf()];if(!f.w)f.w=W6[0];
+ return `<section class="k-card"><div class="k-ch"><div><b>${st.edit?"Referansı düzenle":"Yeni referans proje"}</b><small>Platform dışında yaptığınız bir iş. Platform kontrolünden sonra yayına çıkar.</small></div><button class="k-btn ghost" data-pf="cancel">Vazgeç</button></div>
+ <div class="pf-form">
+  <div class="pf-fld full"><label class="k-label" for="pfT">Proje başlığı</label><input id="pfT" placeholder="Örnek: 2+1 daire · banyo yenileme"></div>
+  <div class="pf-fld full"><span class="k-label">İş türü</span><div class="k-chips">${W6.map(v=>`<button class="k-chip" data-pf="fw" data-pv="${v}" aria-pressed="${f.w===v}">${v}</button>`).join("")}</div></div>
+  <div class="pf-fld full"><span class="k-label">Mülk türü</span><div class="k-chips">${["Daire","Müstakil ev","Ofis","Dükkân","Diğer"].map(v=>`<button class="k-chip" data-pf="fm" data-pv="${v}" aria-pressed="${f.m===v}">${v}</button>`).join("")}</div></div>
+  <div class="pf-fld"><label class="k-label" for="pfR">Semt</label><select id="pfR">${REG.map(v=>`<option value="${v}">${v}</option>`).join("")}</select></div>
+  <div class="pf-fld"><label class="k-label" for="pfD">Bitiş tarihi</label><input id="pfD" type="month" value="2026-11"></div>
+  <div class="pf-fld"><label class="k-label" for="pfA">Alan (m²)</label><input id="pfA" inputmode="numeric" placeholder="Örnek: 58"></div>
+  <div class="pf-fld"><label class="k-label" for="pfC">Kanıt belgesi</label><select id="pfC">${["Teslim tutanağı","Sözleşme","Fatura"].map(v=>`<option value="${v}">${v}</option>`).join("")}</select></div>
+  <div class="pf-fld full"><label class="k-label" for="pfS">Yapılan işler</label><textarea id="pfS" placeholder="Örnek: söküm, tesisat, su yalıtımı, fayans"></textarea></div>
+  <div class="pf-fld full"><span class="k-label">Fotoğraflar · en az bir önce ve bir sonra</span><div class="pf-up">${["Önce","Önce","Sonra","Sonra"].map((l,i)=>`<button class="pf-upb ${f.up[i]?"on":""}" data-pf="up" data-pv="${i}">${pi(f.up[i]?"ok":"img")}<span>${f.up[i]?(l==="Önce"?"Önce fotoğrafı yüklendi":"Sonra fotoğrafı yüklendi"):(l==="Önce"?"Önce fotoğrafı ekle":"Sonra fotoğrafı ekle")}</span></button>`).join("")}</div></div>
+  <label class="pf-chk" for="pfOk"><input type="checkbox" id="pfOk" data-pf="ok" ${f.ok?"checked":""}><span>Mülk sahibi bu fotoğrafların yayınlanmasına izin verdi. Açık adres gösterilmez, sadece bölge görünür.</span></label>
+ </div>
+ <div class="pf-fa"><button class="k-btn" data-pf="send" ${ready()?"":"disabled"}>${pi("send")}Kontrole gönder</button></div></section>`}
+const ready=()=>st.f.ok&&st.f.up[0+0]+st.f.up[1]>0&&st.f.up[2]+st.f.up[3]>0;
+function view(){
+ if(!allowed())return W(kHead("Portfolyom","")+kAlert("info","Portfolyo bu hesap türü için kullanılmıyor."));
+ const L=list(myName());const cnt=k=>L.filter(p=>inTab(p,k)).length;const yay=L.filter(p=>p.st==="yayin").length;
+ const V2=L.filter(p=>inTab(p,st.tab)).sort(order);
+ return W(kHead("Portfolyom","Mülk sahipleri sizi seçerken bu projeleri görür")+
+  kStat([["Yayında",yay,"var(--k-ok)"],["Platformda tamamlanan",cnt("platform")],["Kendi referanslarım",cnt("partner")],["Kontrol bekleyen",cnt("wait"),cnt("wait")?"var(--k-warn)":""]])+
+  kAlert("info","Platformda biten işleriniz teslim tutanağı imzalanınca kendiliğinden portfolyoya eklenir. Mülk sahibinin puanı ve yorumu da görünür. Kendi eklediğiniz referanslar platform kontrolünden sonra yayına çıkar. Fiyat gösterilmez. Portfolyo sıralamayı etkilemez.")+
+  (st.form?form():"")+
+  `<section class="k-card"><div class="k-ch"><div><b>Projeler</b><small>Öne çıkardıklarınız listede ilk sırada görünür</small></div>${st.form?"":`<button class="k-btn" data-pf="add">${pi("plus")}Proje ekle</button>`}</div>
+  <div class="pf-tabs" role="tablist">${[["all","Tümü"],["platform","Platformda tamamlanan"],["partner","Kendi referanslarım"],["wait","Kontrol bekleyen"]].map(([k,t])=>`<button role="tab" data-pf="tab" data-pv="${k}" aria-selected="${st.tab===k}">${t}<span class="c">${cnt(k)}</span></button>`).join("")}</div>
+  <div class="pf-g">${V2.map(p=>`<div class="pf-j"><div class="pf-ba">${ph("b"+p.k,"Önce")}${ph("a"+p.k,"Sonra")}</div>
+   <div class="pf-jb">${p.pin?`<span class="pf-p ok" style="align-self:flex-start">${pi("pin")}Öne çıkan</span>`:""}<b>${esc(p.t)}</b><small>${esc(meta(p))}</small><div class="pf-jf">${srcPill(p)}${rateP(p)}</div></div>
+   <div class="pf-ja"><button data-pf="pin" data-pv="${p.id}">${pi("pin")}${p.pin?"Öne çıkarmayı kaldır":"Öne çıkar"}</button>${p.src==="partner"?`<button data-pf="edit" data-pv="${p.id}">${pi("edit")}Düzenle</button>`:""}${p.st==="bekliyor"?"":`<button data-pf="hide" data-pv="${p.id}">${pi("eye")}${p.st==="gizli"?"Göster":"Gizle"}</button>`}</div></div>`).join("")||`<p class="pf-empty">${st.tab==="all"?"Henüz proje yok. Platformda biten ilk işiniz buraya kendiliğinden eklenir.":"Bu sekmede proje yok."}</p>`}</div>
+  </section>`)}
+const FIDS=["pfT","pfR","pfD","pfA","pfC","pfS"];
+const keep=()=>FIDS.forEach(id=>{const e=document.getElementById(id);if(e)st.f[id]=e.value});
+const restore=()=>FIDS.forEach(id=>{const e=document.getElementById(id);if(e&&st.f[id]!=null)e.value=st.f[id]});
+const rr=()=>{render(true);restore()};
+function fill(){const W6=WORK[kindOf()];st.form=true;st.edit=null;st.f={w:W6[0],m:"Daire",ok:true,up:[1,0,1,0],pfT:kindOf()==="team"?"2+1 daire · banyo yenileme":kindOf()==="design"?"2+1 daire · konsept proje":"2+1 daire · ölçüye özel mutfak",pfR:"Chilonzor",pfD:"2026-11",pfA:"58",pfC:"Teslim tutanağı",pfS:"Söküm, tesisat, su yalıtımı, fayans"};toast("Örnek veriyle dolduruldu. Kontrol edip gönderin.");rr()}
+
+/* ---------- mülk sahibi: partner kartı şeridi ve çekmece ---------- */
+const hasPF=(p,key)=>key==="mimar"||p.tp==="Firma";
+function strip(p,key){if(!hasPF(p,key))return "";const n=pub(p.n).length;
+ if(!n)return `<span class="pf-none">Portfolyo henüz yok</span>`;
+ return `<button class="pf-strip" data-pf="open" data-pv="${esc(p.n)}" data-pk="${key}" data-pm="${esc([p.tp,p.reg,p.ok?1:0,p.r,p.b,p.c].join("|"))}">${ph("a0")}${ph("a1")}${ph("a2")}<span>Portfolyo · ${n} proje</span></button>`}
+function drawer(inCart){if(!st.open)return "";
+ const L=pub(st.open);const [tp,reg,ok,r,b]=st.meta;const ini=st.open.replace(/\(.*\)|·.*/,"").trim().split(" ").map(x=>x[0]).slice(0,2).join("");
+ let body;const x=st.proj!=null&&L.find(y=>y.id===st.proj);
+ if(x){body=`<button class="pfd-back" data-pf="back">${pi("left")}Tüm projeler</button>
+  <section class="pfd-c"><div class="pfd-ch"><div><b>${esc(x.t)}</b><small>${esc(x.w+" · "+x.m+" · "+x.r)}</small></div>${srcPill(x)}</div>
+   <div class="pfd-cb"><div class="pf-cmp" style="--p:${st.p||50}%"><div class="pf-bot">${ph("a"+x.k,"Sonra")}</div><div class="pf-top">${ph("b"+x.k,"Önce")}</div><div class="pf-ln"></div><input type="range" data-pfsl="1" min="0" max="100" value="${st.p||50}" aria-label="Önce ve sonra karşılaştır"></div>
+   <div class="pf-th">${[0,1,2,0,1,2].map((k,i)=>ph((i<3?"b":"a")+((x.k+k)%3))).join("")}</div></div>
+   <div class="pf-kv"><div><small>Alan</small><b>${esc(x.a||"—")} m²</b></div><div><small>Bitiş</small><b>${esc(x.d)}</b></div><div><small>Semt</small><b>${esc(x.r)}</b></div></div>
+   <div class="pfd-cb"><span class="k-label" style="font-size:11px;font-weight:700;color:#5F7088;letter-spacing:.05em">YAPILAN İŞLER</span><p style="margin:0">${esc(x.sc||"—")}</p></div>
+   ${x.src==="platform"?`<div class="pf-rv"><span class="pa">${esc(x.who[0])}</span><div><b><span class="pf-star">${"★".repeat(x.rate)}</span>${"☆".repeat(5-x.rate)}</b><p style="margin:2px 0">${esc(x.rv)}</p><small>${esc(x.who)} · mülk sahibi · teslim tutanağı imzalı</small></div></div>`
+   :`<div class="pf-rv"><div><small>Bu proje platform dışında yapıldı. Partner kanıt belgesini yükledi, platform kontrol etti. Mülk sahibi puanı yok.</small><small>Kanıt belgesi · ${esc(x.ev||"Teslim tutanağı")}</small></div></div>`}
+  </section>`}
+ else{const W2=["Tümü",...new Set(L.map(y=>y.w))];const F=L.filter(y=>st.flt==="Tümü"||y.w===st.flt).sort(order);
+  body=`<div class="pfd-k"><div class="ok"><small>Platformda tamamlanan</small><b>${L.filter(y=>y.src==="platform").length}</b></div><div><small>Referans proje</small><b>${L.filter(y=>y.src==="partner").length}</b></div><div><small>Ortalama puan</small><b>${String(r).replace(".",",")} ★</b></div><div><small>İş bitirme belgesi</small><b>${b}</b></div></div>
+  <section class="pfd-c"><div class="pfd-ch"><div><b>Portfolyo</b><small>Bir projeye dokunun, önce ve sonra fotoğraflarını görün</small></div></div>
+   ${W2.length>2?`<div class="pfd-cb" style="padding-bottom:0"><div class="pfd-chips">${W2.map(v=>`<button data-pf="flt" data-pv="${esc(v)}" aria-pressed="${st.flt===v}">${esc(v)}</button>`).join("")}</div></div>`:""}
+   <div class="pf-g">${F.map(y=>`<button class="pf-j" data-pf="proj" data-pv="${y.id}"><div class="pf-ba">${ph("b"+y.k,"Önce")}${ph("a"+y.k,"Sonra")}</div><div class="pf-jb"><b>${esc(y.t)}</b><small>${esc(y.m+" · "+y.r+" · "+(y.a||"—")+" m² · "+y.d)}</small><div class="pf-jf">${srcPill(y)}${y.rate?`<span class="pf-p"><span class="pf-star">★</span> ${y.rate},0</span>`:""}</div></div></button>`).join("")}</div>
+  </section>
+  <div class="pf-note">${pi("shield")}<div>Platformda tamamlandı: bu platformda yapıldı, teslim tutanağı imzalı, puan gerçek mülk sahibinden. Referans: partner ekledi, platform belgesini kontrol etti. Portfolyo sıralamayı etkilemez.</div></div>`}
+ const on=inCart(st.key,st.open);
+ return `<div class="pfd-scrim" data-pf="scrim"><div class="pfd" role="dialog" aria-modal="true" aria-label="Portfolyo">
+  <div class="pfd-h"><span class="pa">${esc(ini)}</span><div><b>${esc(st.open)}</b><small>${esc(tp+" · "+reg+(+ok?" · ✓ Onaylı · Teminatlı":"")+(tp==="Firma"?" · Sigortalı":""))}</small></div><button class="pfd-x" data-pf="close" aria-label="Kapat">${pi("x")}</button></div>
+  ${body}
+  ${on?`<div class="pfd-in">${pi("ok")}Sepette</div>`:`<button class="pfd-add" data-pf="close" data-add="${st.key}" data-v="${esc(st.open)}">${pi("cart")}Bu partneri sepete ekle</button>`}
+ </div></div>`}
+
+/* ---------- tıklamalar ---------- */
+const byId=id=>list(myName()).find(p=>p.id===+id);
+document.addEventListener("click",e=>{const el=e.target.closest("[data-pf]");if(!el||el.disabled)return;const d=el.dataset;const a=d.pf;
+ if(a==="scrim"){if(e.target!==el)return;st.open=null;render(true);return}
+ if(a==="ok"){keep();st.f.ok=el.checked;rr();return}
+ switch(a){
+  case "add":st.form=true;st.edit=null;st.f=F0();rr();break;
+  case "cancel":st.form=false;st.edit=null;render(true);break;
+  case "tab":st.tab=d.pv;render(true);break;
+  case "fw":keep();st.f.w=d.pv;rr();break;
+  case "fm":keep();st.f.m=d.pv;rr();break;
+  case "up":keep();st.f.up[+d.pv]=st.f.up[+d.pv]?0:1;rr();break;
+  case "send":{keep();const f=st.f;const mm=(f.pfD||"2026-11").split("-");const it={t:(f.pfT||"").trim()||"Yeni referans proje",w:f.w,m:f.m,r:f.pfR||"Chilonzor",d:MON[(+mm[1]||11)-1]+" "+mm[0],a:(f.pfA||"").replace(/\D/g,""),src:"partner",st:"bekliyor",k:(D.seq%3),sc:(f.pfS||"").trim(),ev:f.pfC||"Teslim tutanağı",pin:false};
+   if(st.edit){const p=byId(st.edit);Object.assign(p,it,{id:p.id,k:p.k,pin:p.pin})}else list(myName()).push({...it,id:++D.seq});
+   persist();st.form=false;st.edit=null;st.f=F0();st.tab="wait";toast("Proje platform kontrolüne gönderildi");render(true);break}
+  case "edit":{const p=byId(d.pv);const [mn,yy]=(p.d||"").split(" ");st.form=true;st.edit=p.id;st.f={w:p.w,m:p.m,ok:true,up:[1,0,1,0],pfT:p.t,pfR:p.r,pfD:`${yy||2026}-${String(Math.max(1,MON.indexOf(mn)+1)).padStart(2,"0")}`,pfA:p.a,pfC:p.ev||"Teslim tutanağı",pfS:p.sc};window.scrollTo({top:0,behavior:"instant"});rr();break}
+  case "pin":{const p=byId(d.pv);p.pin=!p.pin;persist();toast(p.pin?"Öne çıkarıldı":"Öne çıkarma kaldırıldı");render(true);break}
+  case "hide":{const p=byId(d.pv);p.st=p.st==="gizli"?"yayin":"gizli";persist();toast(p.st==="gizli"?"Proje gizlendi, mülk sahipleri görmez":"Proje yeniden yayında");render(true);break}
+  case "open":st.open=d.pv;st.key=d.pk;st.meta=(d.pm||"").split("|");st.proj=null;st.flt="Tümü";st.p=50;render(true);break;
+  case "close":st.open=null;st.proj=null;if(!d.add)render(true);break;
+  case "flt":st.flt=d.pv;render(true);break;
+  case "proj":st.proj=+d.pv;st.p=50;render(true);document.querySelector(".pfd")?.scrollTo(0,0);break;
+  case "back":st.proj=null;render(true);break;
+ }});
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.pfsl){st.p=+e.target.value;e.target.closest(".pf-cmp")?.style.setProperty("--p",st.p+"%")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open){st.open=null;st.proj=null;render(true)}});
+return {view,strip,drawer,allowed,fill};
+})();
+
+ROUTES.PARTNER.portfolyo=PFM.view;ROUTES.CONTRACTOR.portfolyo=PFM.view;
 const __R=render,__LANG=()=>langBtn(),__LNG=()=>S.lang||"tr",__NAME=()=>esc(me().name),__FIRST=()=>esc(first(me().name)),__INI=()=>initials(me().name);
 const OWNER=(function(){
 
@@ -3636,7 +4314,7 @@ const I={
  cam:'<path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',phone:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',
  tg:'<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/>',send:'<path d="M4 12 20 4l-6 16-3-7z"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'
 };
-const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]||""}</svg>`;
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${R360X(k)||I[k]||""}</svg>`;
 const LOGO=id=>`<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BF6"/><stop offset="1" stop-color="#18B9D4"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#${id})"/><path d="M21.75 6.04A11.5 11.5 0 1 0 26.81 12.07" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" opacity=".85"/><path d="M25.9 9.4 26.9 12.6 23.7 13" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="M10.2 16.4 16 11.2l5.8 5.2v6.1c0 .6-.4 1-1 1h-2.9v-3.9h-3.8v3.9h-2.9c-.6 0-1-.4-1-1z" fill="#fff"/></svg>`;
 const C={blue:["#2F6FE4","#EAF1FD"],pink:["#D6409F","#FCEAF4"],green:["#1E9E6A","#E5F6EE"],violet:["#7B5CE0","#F0ECFC"],teal:["#18A0B8","#E3F6F9"],orange:["#E08A1E","#FDF1E2"],red:["#E0483E","#FCE9E8"],gray:["#6B7A8F","#EEF1F5"]};
 const fmt=n=>Math.round(n).toLocaleString("tr-TR").replace(/,/g,".");
@@ -3652,7 +4330,7 @@ const PROPS={
  p2:{t:"Chilonzor 2+1",k:"Daire · 64 m²",reg:"Chilonzor",pm:["Otabek Q.","Yetki verilen kişi · uzman"],step:"takip",mode:"Remont15",day:6},
  p3:{t:"Mirzo Ulug'bek 4+1",k:"Müstakil ev · 120 m²",reg:"Mirobod",pm:["Aziz Y.","Yetki verilen kişi · kardeşi"],step:"teslim",mode:"Esnek tadilat",day:null},
  p4:{t:"Yashnobod ofis",k:"Ofis · 140 m²",reg:"Yashnobod",pm:["Dilnoza Y.","Kendisi"],step:"yetki",mode:"Remont15",day:null}};
-const STEPS=[["yetki","Yetki","key"],["plan","Mimari plan","file"],["mimar","Mimar","ruler"],["konsept","Konsept ve iş akışı","brush"],["isler","İşler ve partnerler","flow"],["esya","Eşya","sofa"],["sepet","Sepet","cart"],["finans","Finans","bank"],["sozlesme","Didox sözleşme","pen"],["takip","Uygulama ve takip","track"],["teslim","Teslim ve garanti","check"]];
+const STEPS=[["yetki","Yetki","r:yetki"],["plan","Mimari plan","r:mimari-plan"],["mimar","Mimar","r:mimar"],["konsept","Konsept ve iş akışı","r:konsept-is-akisi"],["isler","İşler ve partnerler","flow"],["esya","Eşya","sofa"],["sepet","Sepet","cart"],["finans","Finans","r:bankada-para"],["sozlesme","Didox sözleşme","pen"],["takip","Uygulama ve takip","track"],["teslim","Teslim ve garanti","r:teslim-garanti"]];
 const SK=STEPS.map(s=>s[0]);
 const TABS=[["takip","Proje takibi","track"],...STEPS.filter(s=>s[0]!=="takip"),["belge","Belgeler","doc"]];
 const pct=p=>{const i=SK.indexOf(p.step);return Math.round(((i+(p.day?p.day/15:0))/SK.length)*100)};
@@ -3693,8 +4371,8 @@ const gop=(pid,tab)=>go("prop",`data-pid="${pid}" data-tab="${tab}"`);
 const room=(wall,floor,sofa)=>`<svg viewBox="0 0 160 110" width="100%"><rect width="160" height="110" fill="${wall}"/><rect y="78" width="160" height="32" fill="${floor}"/><rect x="108" y="18" width="36" height="44" fill="#CFE3F1" stroke="#fff" stroke-width="3"/><rect x="14" y="56" width="70" height="22" rx="4" fill="${sofa}"/><rect x="20" y="46" width="58" height="14" rx="4" fill="${sofa}" opacity=".85"/><rect x="92" y="70" width="10" height="8" fill="#8C5E35"/><path d="M97 70c-6-8-2-16 0-20 2 4 6 12 0 20" fill="#6E8B5E"/><circle cx="60" cy="18" r="5" fill="#F6E7C8"/></svg>`;
 const site=n=>{const c=["#C9C4BC","#D8D2C8","#E6E1D8","#EFEAE2"][n%4];return `<svg viewBox="0 0 120 80" width="100%" style="display:block"><rect width="120" height="80" fill="${c}"/><rect y="60" width="120" height="20" fill="#A8A29A"/><rect x="70" y="14" width="30" height="30" fill="#DDE7EE"/>${n%2?'<path d="M10 60V30l12-6v36" fill="#8F8A82"/>':'<rect x="14" y="40" width="40" height="20" fill="#B9B3AA"/>'}</svg>`};
 const planSvg=`<svg viewBox="0 0 300 190" width="100%" style="display:block"><g fill="none" stroke="#2F4A6E" stroke-width="3"><rect x="6" y="6" width="288" height="178"/><path d="M120 6v100M120 130v54M200 6v70M200 100v84M6 106h90M200 100h94M120 130h80"/></g><g font-size="11" fill="#5F7088" font-family="sans-serif"><text x="30" y="56">Salon 24 m²</text><text x="140" y="44">Mutfak 11 m²</text><text x="222" y="44">Yatak 1</text><text x="28" y="150">Yatak 2</text><text x="138" y="165">Banyo</text><text x="222" y="150">Yatak 3</text></g></svg>`;
-const pcard=(p,key,chosen)=>`<div class="pc ${chosen?"on":""}"><div class="pa">${p.n.replace(/\(.*\)|·.*/,"").trim().split(" ").map(x=>x[0]).slice(0,2).join("")}</div><div class="t"><b>${p.n}</b><span class="bdg">${p.ok?'<span class="bg ok">✓ Onaylı</span><span class="bg sh">Teminatlı</span>':""}${p.tp==="Firma"?'<span class="bg in">Sigortalı</span>':""}</span><small>${p.tp} · ${p.reg} · ${p.b} iş bitirme belgesi</small><small><span style="color:#E0A21B">★</span> ${String(p.r).replace(".",",")} · ${p.c} mülk sahibi puanladı</small></div><div class="pp"><span><b>${cur(p.price)}</b><small style="display:block">tahmini · ${p.days} gün</small></span>${chosen?pill("Sepette","ok"):`<button class="btn sm" data-add="${key}" data-v="${p.n}">${ic("cart")}Sepete ekle</button>`}</div></div>`;
-const sortBar=()=>`<div class="cb" style="gap:8px"><div class="label">SIRALA</div>${chips("sort",["Önerilen","Fiyat","Süre","Bölge"],S.sort)}<div><button class="chip" data-set="onlyOk" data-v="x" aria-pressed="${S.onlyOk}">Sadece platform onaylı</button></div><small style="color:var(--muted)">Önerilen sıra: önce platform onaylılar, sonra diğer mülk sahiplerinin puanı. Fiyat ve süre tahminidir.</small></div>`;
+const pcard=(p,key,chosen)=>`<div class="pc ${chosen?"on":""}"><div class="pa">${p.n.replace(/\(.*\)|·.*/,"").trim().split(" ").map(x=>x[0]).slice(0,2).join("")}</div><div class="t"><b>${p.n}</b><span class="bdg">${p.ok?'<span class="bg ok">✓ Onaylı</span><span class="bg sh">Teminatlı</span>':""}${p.tp==="Firma"?'<span class="bg in">Sigortalı</span>':""}</span><small>${p.tp} · ${p.reg} · ${p.b} iş bitirme belgesi</small><small><span style="color:#E0A21B">★</span> ${String(p.r).replace(".",",")} · ${p.c} mülk sahibi puanladı</small>${PFM.strip(p,key)}</div><div class="pp"><span><b>${cur(p.price)}</b><small style="display:block">tahmini · ${p.days} gün</small></span>${chosen?pill("Sepette","ok"):`<button class="btn sm" data-add="${key}" data-v="${p.n}">${ic("cart")}Sepete ekle</button>`}</div></div>`;
+const sortBar=()=>`<div class="cb" style="gap:8px"><div class="label">SIRALA</div>${chips("sort",["Önerilen","Fiyat","Süre","Bölge"],S.sort)}<div><button class="chip" data-set="onlyOk" data-v="x" aria-pressed="${S.onlyOk}">Sadece platform onaylı</button></div><small style="color:var(--muted)">Önerilen sıra: önce platform onaylılar, sonra diğer mülk sahiplerinin puanı. Fiyat ve süre tahminidir.</small><small style="color:var(--muted)">Portfolyo sıralamayı etkilemez.</small></div>`;
 
 /* ===== canlı durum ===== */
 const KEY="remont360-sahip-v2";
@@ -3732,7 +4410,7 @@ const unread=()=>NOTES.filter(n=>!n.read).length;
 const waitPay=pid=>{const p=PROPS[pid];return SK.indexOf(p.step)<SK.indexOf("takip")?[]:WG.map((w,gi)=>gi).filter(gi=>jobSt(p,gi).done&&!p.paid[gi])};
 const fileIn=(k,label="Yükle",cls="btn ghost sm")=>`<label class="${cls}" style="cursor:pointer">${ic("upload")}${label}<input type="file" data-up="${k}" hidden accept=".pdf,.jpg,.jpeg,.png,.dwg"></label>`;
 
-const MENU=[["home","Ana sayfa","home"],["props","Mülklerim","folder"],["paket","Paketler","calc"],["garanti","Garanti merkezi","shield"],["docs","Belgeler","doc"],["finans","Finans","bank"],["destek","Destek","help"]];
+const MENU=[["home","Ana sayfa","home"],["props","Mülklerim","folder"],["paket","Paketler","r:paketler"],["garanti","Garanti merkezi","shield"],["docs","Belgeler","doc"],["finans","Finans","r:finans"],["destek","Destek","help"]];
 const pending=()=>{const L=[];Object.entries(PROPS).forEach(([id,p])=>{const c=cart(id);const st=p.step;
  if(st==="yetki")L.push([1,p.authSent?"Yetki belgesi inceleniyor":"Yetki belgesini onaya gönderin",id,"yetki"]);
  else if(st==="plan")L.push([1,"Mimari planı yükleyin",id,"plan"]);
@@ -3752,16 +4430,16 @@ const GROUPS=[["Hazırlık","#2F6FE4",["yetki","plan","mimar","konsept"]],["Seç
 const navBtn=([k,t,i])=>`<button class="nav" ${go(k)} aria-current="${navKey()===k}">${ic(i)}${t}${k==="home"&&pending().length?`<span class="cnt">${pending().length}</span>`:""}</button>`;
 function menuHTML(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null;
  const it=k=>{if(skipStep(P(),k))return "";const [kk,t,i]=TABS.find(x=>x[0]===k);const oi=SK.indexOf(k);return `<button class="nav sub" data-go="prop" data-pid="${S.pid}" data-tab="${k}" aria-current="${cu===k}">${ic(i)}<span class="nt">${t}</span>${oi===si&&!P().done?'<span class="cnt">Şimdi</span>':oi<si||P().done?'<span class="okm">✓</span>':""}</button>`};
- return navBtn(["home","Ana sayfa","home"])+navBtn(["props","Mülklerim","folder"])+navBtn(["paket","Paketler","calc"])+
+ return navBtn(["home","Ana sayfa","home"])+navBtn(["props","Mülklerim","folder"])+navBtn(["paket","Paketler","r:paketler"])+
  `<div class="msel"><div class="label">PROJELER</div><select data-psel aria-label="Proje seç">${Object.entries(PROPS).map(([id,q])=>`<option value="${id}" ${id===S.pid?"selected":""}>${q.t} projesi</option>`).join("")}</select></div>`+
  GROUPS.map(([g,c,L])=>{const open=!S.closed[g];return `<button class="grp" data-grp="${g}"><span class="k-dot" style="background:${c}"></span>${g}<span class="chv" style="transform:rotate(${open?90:0}deg)">${ic("chev")}</span></button>${open?L.map(it).join(""):""}`}).join("")+
- `<div class="sep"></div>`+navBtn(["docs","Belgeler","doc"])+navBtn(["finans","Finans","bank"])+navBtn(["garanti","Garanti merkezi","shield"])+navBtn(["destek","Destek","help"])}
+ `<div class="sep"></div>`+navBtn(["docs","Belgeler","doc"])+navBtn(["finans","Finans","r:finans"])+navBtn(["garanti","Garanti merkezi","shield"])+navBtn(["destek","Destek","help"])}
 function side(){return `<aside class="side"><div class="brand">${LOGO("lg1")}<div><b>remont<i>360</i></b><small>Mülk sahibi · ${__NAME()}</small></div></div>${menuHTML()}<div class="slogan">${ic("shield")}<span><b>Garantili remont</b>15 günde teslim remont</span></div></aside>`}
 const stepName=p=>p.done?"Teslim edildi":STEPS.find(s=>s[0]===p.step)[1];
 const V={};
 V.home=()=>{const late=Object.entries(PROPS).find(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");
  return head("Merhaba, "+__FIRST(),`${Object.keys(PROPS).length} mülk · tutarlar örnek, $`)+
- `<div class="q">Ne yapmak istiyorsunuz?</div><div class="tiles">${[[go("new"),"Yeni mülk","plus","blue"],[gop(S.pid,"takip"),"Proje takibi","track","teal"],[gop(S.pid,"isler"),"Partner seç","flow","orange"],[gop(S.pid,"sepet"),"Sepetim","cart","violet"],[go("finans"),"Finans","bank","green"],[gop(S.pid,"sozlesme"),"Didox sözleşmeler","pen","red"],[go("docs"),"Belgeler","doc","gray"],[go("destek"),"Destek","help","pink"]].map(a=>tile(...a)).join("")}</div>`+
+ `<div class="q">Ne yapmak istiyorsunuz?</div><div class="tiles">${[[go("new"),"Yeni mülk","plus","blue"],[gop(S.pid,"takip"),"Proje takibi","track","teal"],[gop(S.pid,"isler"),"Partner seç","flow","orange"],[gop(S.pid,"sepet"),"Sepetim","cart","violet"],[go("finans"),"Finans","r:finans","green"],[gop(S.pid,"sozlesme"),"Didox sözleşmeler","pen","red"],[go("docs"),"Belgeler","doc","gray"],[go("destek"),"Destek","help","pink"]].map(a=>tile(...a)).join("")}</div>`+
  (late?alert("bad",`<b>${late[1].t} · ${late[1].day}. gün:</b> ${WG[late[1].late][0].toLowerCase()} 1 gün geride. Yetkili kişi ek ekip istedi.`):"")+
  card("Bekleyen işler","Dokunun, ilgili adım açılsın",pending().length?`<div class="two">${pending().map(([n,t,p,tb])=>row(n,t,p?PROPS[p].t:"Tüm projeler","",p?gop(p,tb):'data-sheet="notifs"')).join("")}</div>`:`<div class="cb" style="color:var(--muted)">Bekleyen iş yok.</div>`)+
  card("Mülklerim","Hangi adımda",Object.entries(PROPS).map(([id,p])=>row(null,p.t,`${p.k} · ${stepName(p)} · ${p.mode}`,`<span class="bar" style="max-width:110px"><i style="width:${p.done?100:pct(p)}%"></i></span>`,gop(id,"takip"))).join(""))};
@@ -3987,6 +4665,7 @@ function html(){return `<div class="app">${side()}<div><header class="top"><span
  ${S.drawer?`<div class="drawer" data-drawer="0"><div class="in"><div class="brand">${LOGO("lg3")}<div><b>remont<i>360</i></b><small>Modüller</small></div></div>${menuHTML()}</div></div>`:""}
  <button class="help" data-help="1">${ic("help")}<span>Yardım</span></button>
  ${S.help?`<div class="sheet" data-help="0"><div class="in">${card("Yardım","Sık sorulanlar",`<div class="faq">${FAQ.slice(0,3).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div><div class="cb"><div class="acts"><button class="btn" data-sheet="chat">${ic("send")}Canlı destek</button><button class="btn ghost" ${go("destek")}>Tüm sorular</button></div></div>`)}</div></div>`:""}
+ ${PFM.drawer((key,n)=>{const c=cart(S.pid);return key==="mimar"?c.mimar===n:c.jobs[+String(key).split(":")[1]]===n})}
  ${sheetHTML()}`;}
 
 /* ===== tıklamalar ===== */
@@ -4047,7 +4726,7 @@ const pkgCard=([n,s,d,L,c],full)=>`<section class="pk ${c}"><div class="pkh"><sp
 V.home=()=>{const late=Object.entries(PROPS).find(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");const pd=pending();const act=Object.values(PROPS).filter(p=>!p.done).length;
  return head("Merhaba, "+__FIRST(),`${Object.keys(PROPS).length} mülk · tutarlar örnek, $`)+
  `<div class="kpis">${kpi("Aktif proje",act,`${Object.keys(PROPS).length} mülk`)}${kpi("Bankada güvende",cur(inBank()),"İşi onaylayınca ödenir","ok")}${kpi("Bekleyen iş",pd.reduce((a,x)=>a+(+x[0]||1),0),"Dokunun, ilgili adım açılsın",pd.length?"warn":"")}${kpi("Garanti belgesi",garCount(),"Geçerli","ok")}</div>`+
- `<div class="qas">${[[go("new"),"Yeni mülk","plus","blue"],[gop(S.pid,"takip"),"Proje takibi","track","teal"],[gop(S.pid,"isler"),"Partner seç","flow","orange"],[gop(S.pid,"sepet"),"Sepetim","cart","violet"],[go("paket"),"Paketler","calc","blue"],[go("finans"),"Finans","bank","green"],[gop(S.pid,"sozlesme"),"Didox","pen","red"],[go("garanti"),"Garanti","shield","green"]].map(a=>qa(...a)).join("")}</div>`+
+ `<div class="qas">${[[go("new"),"Yeni mülk","plus","blue"],[gop(S.pid,"takip"),"Proje takibi","track","teal"],[gop(S.pid,"isler"),"Partner seç","flow","orange"],[gop(S.pid,"sepet"),"Sepetim","cart","violet"],[go("paket"),"Paketler","r:paketler","blue"],[go("finans"),"Finans","r:finans","green"],[gop(S.pid,"sozlesme"),"Didox","pen","red"],[go("garanti"),"Garanti","shield","green"]].map(a=>qa(...a)).join("")}</div>`+
  (late?alert("bad",`<b>${late[1].t} · ${late[1].day}. gün:</b> ${WG[late[1].late][0].toLowerCase()} 1 gün geride. Yetkili kişi ek ekip istedi.`):"")+
  `<div class="g2">`+card("Bekleyen işler","Dokunun, ilgili adım açılsın",pd.length?pd.map(([n,t,p,tb])=>row(n,t,p?PROPS[p].t:"Tüm projeler","",p?gop(p,tb):'data-sheet="notifs"')).join(""):`<div class="cb" style="color:var(--muted)">Bekleyen iş yok.</div>`)+
  card("Paketler","Remont15 ya da esnek tadilat",`<div class="pks">${PKG.map(x=>pkgCard(x,false)).join("")}</div>`)+`</div>`+
