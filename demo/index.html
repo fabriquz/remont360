@@ -2030,7 +2030,7 @@ window.R360_OWN_D={
 "Mimari plan":["Arxitektura rejasi","Архитектурный план","Floor plan"],
 "Mimar":["Arxitektor","Архитектор","Architect"],
 "Konsept ve iş akışı":["Konsept va ish tartibi","Концепция и порядок работ","Concept and workflow"],
-"Seçim":["Tanlov","Выбор","Selection"],
+"Seçim":["Tanlov","Выбор","Selection"],"Partner ve ürün":["Hamkor va mahsulot","Партнёр и товар","Partner and product"],"Partner ve ürün ·":["Hamkor va mahsulot ·","Партнёр и товар ·","Partner and product ·"],
 "İşler ve partnerler":["Ishlar va hamkorlar","Работы и партнёры","Jobs and partners"],
 "Şimdi":["Hozir","Сейчас","Now"],
 "Sepet":["Savat","Корзина","Basket"],
@@ -4825,7 +4825,7 @@ const pending=()=>{const L=[];Object.entries(PROPS).forEach(([id,p])=>{const c=c
  if(DOCS.some(d=>d[2]===id&&d[0]==="Garanti"&&d[4]==="warn"))L.push([1,"Garanti belgesi eksik",id,"teslim"])});
  const u=unread();if(u)L.push([u,"Okunmamış bildirim",null,"notifs"]);return L};
 const navKey=()=>S.r==="new"?"props":S.r;
-const GROUPS=[["Planlama","#2F6FE4",["yetki","plan","mimar","konsept"]],["Seçim","#E08A1E",["isler","esya","sepet"]],["Finans ve sözleşme","#1E9E6A",["finans","sozlesme"]],["Uygulama","#7B5CE0",["takip","teslim"]]];
+const GROUPS=[["Planlama","#2F6FE4",["yetki","plan","mimar","konsept"]],["Partner ve ürün","#E08A1E",["isler","esya","sepet"]],["Finans ve sözleşme","#1E9E6A",["finans","sozlesme"]],["Uygulama","#7B5CE0",["takip","teslim"]]];
 const navBtn=([k,t,i])=>`<button class="nav" ${go(k)} aria-current="${navKey()===k}">${ic(i)}${t}${k==="home"&&pending().length?`<span class="cnt">${pending().length}</span>`:""}</button>`;
 function menuHTML(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null;
  const gBtn=([g,c,L])=>{const ks=L.filter(k=>!skipStep(P(),k));if(!ks.length)return "";const ix=ks.map(k=>SK.indexOf(k));const now=!P().done&&ix.includes(si);const done=P().done||ix.every(i=>i<si);const to=now?SK[si]:ks[0];
@@ -5066,7 +5066,7 @@ function topNav(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null
  const it=k=>{if(skipStep(P(),k))return "";const [kk,t,i]=TABS.find(x=>x[0]===k);const oi=SK.indexOf(k);return `<button class="ddi" data-go="prop" data-pid="${S.pid}" data-tab="${k}" aria-current="${cu===k}">${ic(i)}<span>${t}</span>${oi===si&&!P().done?'<em class="now">Şimdi</em>':oi<si||P().done?'<em class="okm">✓</em>':""}</button>`};
  const one=(k,t,i)=>`<button class="tnb" ${go(k)} aria-current="${navKey()===k}">${ic(i)}<span>${t}</span>${k==="home"&&pending().length?`<em class="cnt">${pending().length}</em>`:""}</button>`;
  const dd=(t,i,cur,badge,body)=>`<details class="tnd"><summary class="tnb" aria-current="${cur}">${ic(i)}<span>${t}</span>${badge}<span class="cv">${ic("chev")}</span></summary><div class="ddm">${body}</div></details>`;
- const GI={"Planlama":"r:mimari-plan","Seçim":"r:isler-partnerler","Finans ve sözleşme":"r:bankada-para","Uygulama":"r:proje-takibi"};
+ const GI={"Planlama":"r:mimari-plan","Partner ve ürün":"r:isler-partnerler","Finans ve sözleşme":"r:bankada-para","Uygulama":"r:proje-takibi"};
  return `<nav class="tnav">${one("home","Ana sayfa","home")}`+
   dd("Projeler","folder",["props","new","paket"].includes(S.r),"",`<button class="ddi" ${go("props")}>${ic("folder")}<span>Mülklerim</span></button><button class="ddi" ${go("new")}>${ic("plus")}<span>Yeni mülk</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><div class="ddl">PROJELER</div>${Object.entries(PROPS).map(([id,q])=>`<button class="ddi" data-go="prop" data-pid="${id}" data-tab="${q.step==="takip"||q.done?"takip":q.step}" aria-current="${S.r==="prop"&&id===S.pid}"><span class="pdot"></span><span>${q.t}</span></button>`).join("")}`)+
   GROUPS.map(([g,c,L])=>{const ks=L.filter(k=>!skipStep(P(),k));if(!ks.length)return "";const ix=ks.map(k=>SK.indexOf(k));const now=!P().done&&ix.includes(si);const done=P().done||ix.every(i=>i<si);
