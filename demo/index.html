@@ -5427,7 +5427,7 @@ const sNo=(t,st,c)=>`<span class="sno${st?" "+st:""}"${c?` style="--gc:${c}"`:""
 const navBtn=([k,t,i])=>`<button class="nav" ${go(k)} aria-current="${navKey()===k}">${ic(i)}${t}${k==="home"&&pending().length?`<span class="cnt">${pending().length}</span>`:""}</button>`;
 function menuHTML(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null;
  const gBtn=([g,c,L])=>{const ks=L.filter(k=>!skipStep(P(),k));if(!ks.length)return "";const ix=ks.map(k=>SK.indexOf(stOf(k)));const now=!P().done&&ix.includes(si);const done=P().done||ix.every(i=>i<si);const to=now?SK[si]:ks[0];
-  return `<button class="nav sub" data-go="prop" data-pid="${S.pid}" data-tab="${to}" aria-current="${!!cu&&ks.includes(cu)}">${sNo(GROUPS.findIndex(x=>x[0]===g)+1,done?"ok":now?"now":"",c)}<span class="nt">${g}</span>${now?'<span class="cnt">Şimdi</span>':""}</button>`};
+  return `<button class="nav sub" data-go="prop" data-pid="${S.pid}" data-tab="${to}" aria-current="${!!cu&&ks.includes(cu)}">${sNo(GROUPS.findIndex(x=>x[0]===g)+1,done?"ok":now?"now":"todo",c)}<span class="nt">${g}</span>${now?'<span class="cnt">Şimdi</span>':""}</button>`};
  if(true)return treeHTML()+(ctx()==="proje"?`<div class="lpl">${P().t.toUpperCase()}</div>`+GROUPS.map(gBtn).join(""):"")+`<div class="sep"></div><button class="nav" data-act="go" data-r="profile">${ic("user")}Profil</button>`;
  const it=k=>{if(skipStep(P(),k))return "";const [kk,t,i]=TABS.find(x=>x[0]===k);const oi=SK.indexOf(k);return `<button class="nav sub" data-go="prop" data-pid="${S.pid}" data-tab="${k}" aria-current="${cu===k}">${ic(i)}<span class="nt">${t}</span>${oi===si&&!P().done?'<span class="cnt">Şimdi</span>':oi<si||P().done?'<span class="okm">✓</span>':""}</button>`};
  return navBtn(["home","Ana sayfa","home"])+navBtn(["props","Mülklerim","folder"])+navBtn(["paket","Paketler","r:paketler"])+
@@ -5470,7 +5470,7 @@ V.prop=()=>{const p=P();if(tabLocked(p,S.tab))S.tab=p.step;const si=SK.indexOf(p
  if(nb){nx=nb[nb.length-1].replace(/^<div>|<\/div>$/g,"");body=body.replace(re,"")}
  else if(fi>=0&&fi<FL.length-1){const k=FL[fi+1];const ok=p.done||SK.indexOf(stOf(k))<=si;if(ok)nx=`<button class="btn" data-tab="${k}">${TABS.find(x=>x[0]===k)[1]}${ic("chev")}</button>`}
  const bk=fi>0?`<button class="btn ghost" data-tab="${FL[fi-1]}">${ic("back")}Geri</button>`:"<span></span>";
- return `<div class="phead pcol" style="--pc:${pcol(S.pid)}"><div class="top2"><div><h1 class="sth">${(()=>{const t=TABS.find(x=>x[0]===S.tab)||TABS[0];const n=SNUM(t[0]);return `<span class="sti">${ic(t[2])}</span>${n?`<span class="sno big">${n}</span>`:""}${t[1]}`})()}</h1></div><div class="acts">${pg}<button class="btn ghost sm" data-tab="sepet">${ic("cart")}Sepet · ${cartCount(S.pid)}</button></div></div></div>`+
+ return `<div class="phead pcol" style="--pc:${pcol(S.pid)}"><div class="top2"><div><h1 class="sth">${(()=>{const t=TABS.find(x=>x[0]===S.tab)||TABS[0];const n=SNUM(t[0]);const q=P(),si=SK.indexOf(q.step),oi=SK.indexOf(stOf(t[0])),st=skipStep(q,t[0])?"":q.done||oi<si?"ok":oi===si?"now":"todo";return `<span class="sti">${ic(t[2])}</span>${n?sNo(n,st).replace('class="sno','class="sno big'):""}${t[1]}`})()}</h1></div><div class="acts">${pg}<button class="btn ghost sm" data-tab="sepet">${ic("cart")}Sepet · ${cartCount(S.pid)}</button></div></div></div>`+
  body+(fi>=0?`<div class="stepfoot">${bk}${nx}</div>`:"")};
 const T={};
 const nextBtn=(k,t,dis)=>`<div><button class="btn" data-adv="${k}" ${dis?"disabled":""}>${t}${ic("chev")}</button></div>`;
@@ -5860,13 +5860,13 @@ const startCall=()=>{clearInterval(callTimer);const t0=Date.now()+1500;setTimeou
 const title=()=>S.r==="prop"||S.r==="mulk"?P().t:S.r==="new"?"Yeni mülk":(MENU.find(m=>m[0]===S.r)||["","Ana sayfa"])[1];
 let OVR=false;
 function topNav(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null;let gc="";
- const it=k=>{const sk=skipStep(P(),k);const lk=!sk&&tabLocked(P(),k);const [kk,t,i]=TABS.find(x=>x[0]===k);const oi=SK.indexOf(stOf(k));const dn=!sk&&!lk&&(oi<si||P().done),nw=!sk&&!lk&&oi===si&&!P().done;return `<button class="ddi${sk||lk?" dim":""}" data-go="prop" data-pid="${S.pid}" data-tab="${k}" aria-current="${cu===k}"${lk?` title="${esc(lockMsg(P()))}"`:""}>${sNo(SNUM(k),dn?"ok":nw?"now":"",gc)}${ic(i)}<span>${t}</span>${sk?'<em class="off">Kapsam dışı</em>':lk?`<em class="off lk">${ic("lock")}</em>`:nw?'<em class="now">Şimdi</em>':""}</button>`};
+ const it=k=>{const sk=skipStep(P(),k);const lk=!sk&&tabLocked(P(),k);const [kk,t,i]=TABS.find(x=>x[0]===k);const oi=SK.indexOf(stOf(k));const dn=!sk&&!lk&&(oi<si||P().done),nw=!sk&&!lk&&oi===si&&!P().done;return `<button class="ddi${sk||lk?" dim":""}" data-go="prop" data-pid="${S.pid}" data-tab="${k}" aria-current="${cu===k}"${lk?` title="${esc(lockMsg(P()))}"`:""}>${sNo(SNUM(k),sk?"":dn?"ok":nw?"now":"todo",gc)}${ic(i)}<span>${t}</span>${sk?'<em class="off">Kapsam dışı</em>':lk?`<em class="off lk">${ic("lock")}</em>`:nw?'<em class="now">Şimdi</em>':""}</button>`};
  const one=(k,t,i)=>`<button class="tnb" ${go(k)} aria-current="${!OVR&&navKey()===k}">${ic(i)}<span>${t}</span>${k==="home"&&pending().length?`<em class="cnt">${pending().length}</em>`:""}</button>`;
  const dd=(t,i,cur,badge,body)=>`<details class="tnd"><summary class="tnb" aria-current="${cur}">${i&&i[0]==="<"?i:ic(i)}<span>${t}</span>${badge}<span class="cv">${ic("chev")}</span></summary><div class="ddm">${body}</div></details>`;
  const GI={"Planlama":"r:kontrol-listesi","Partner ve ürün":"r:urun-hizmet-partneri","Finans ve sözleşme":"r:bankada-para","Uygulama":"r:uygulama"};
   return `<nav class="tnav"><button class="tproj" data-go="mulk" data-pid="${S.pid}" title="Mülk bilgileri" aria-current="${S.r==="mulk"}"><span class="pdot"></span><b>${P().t}</b><span class="tinf">${ic("r:bilgi")}</span></button>`+(""&&dd(`Proje: <b class="psel">${P().t}</b>`,"folder",["props","new"].includes(S.r),"",`<button class="ddi" ${go("props")}>${ic("folder")}<span>Mülklerim</span></button><button class="ddi" ${go("new")}>${ic("plus")}<span>Yeni mülk</span></button><div class="ddl">PROJELER</div>${Object.entries(PROPS).map(([id,q])=>`<button class="ddi" data-go="prop" data-pid="${id}" data-tab="${q.step==="takip"||q.done?"takip":q.step}" aria-current="${S.r==="prop"&&id===S.pid}"><span class="pdot"></span><span>${q.t}</span></button>`).join("")}`))+
   GROUPS.map(([g,c,L])=>{const ks=L.filter(k=>!skipStep(P(),k));const ix=(ks.length?ks:L).map(k=>SK.indexOf(stOf(k)));const now=!P().done&&ix.includes(si);const done=P().done||ix.every(i=>i<si);
-   gc=c;const gn=GROUPS.findIndex(x=>x[0]===g)+1;return dd(g,sNo(gn,done?"ok":now?"now":"",c),!!cu&&L.includes(cu),now?'<em class="now">Şimdi</em>':"",`<div class="ddl">${P().t}</div>`+L.map(it).join(""))}).join("")+
+   gc=c;const gn=GROUPS.findIndex(x=>x[0]===g)+1;return dd(g,sNo(gn,done?"ok":now?"now":"todo",c),!!cu&&L.includes(cu),now?'<em class="now">Şimdi</em>':"",`<div class="ddl">${P().t}</div>`+L.map(it).join(""))}).join("")+
   `</nav>`}
 const bankChip=()=>`<button class="bchip" ${go("finans")}><span><small>Bankada güvende</small><b>${cur(inBank())}</b></span><span class="bi">${ic("r:bankada-para")}</span></button>`;
 function html(ov){try{uxSweep()}catch(e){}OVR=ov!=null;if(S.r==="prop"&&tabLocked(P(),S.tab))S.tab=P().step;if(S.r==="prop"){S.lt=S.lt||{};S.lt[S.pid]=S.tab}syncHash();return `<div class="app${S.lpc?" lpc":""}" style="--pc:${pcol(S.pid)}">${side()}<div><header class="top"><span class="mbrand">${LOGO("lg2")}<span>remont<i>15</i></span></span><h2>${S.r==="home"||S.r==="prop"||S.r==="mulk"||ov?"":title()}</h2><nav class="qbar">${[["docs","Belgelerim","doc","teal"],["garanti","Garanti","shield","violet"]].map(([r,t,i,c])=>`<button class="qb g-${c}" ${go(r)} title="${t}" aria-current="${!OVR&&S.r===r}"><span class="qi">${ic(i)}</span><span>${t}</span></button>`).join("")}</nav>${bankChip()}
@@ -6727,12 +6727,14 @@ html.r15d .own .pbtn{cursor:pointer;border:1px solid #F2B44E;font:inherit;font-s
 
 /* süreç numaraları */
 .sno{--gc:#2F6FE4;display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#EDF3FA;color:#4A5D78;font:700 10.5px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;box-sizing:border-box}
-.sno.now{background:var(--gc);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 18%,transparent)}
+.sno.now{background:#F5B400;color:#3D2A00;box-shadow:0 0 0 3px rgba(245,180,0,.22)}
+.sno.todo{background:#FDE8E8;color:#C62E2E}
 .sno.ok{background:#1E9E6A;color:#fff;padding:0 6px 0 4px;gap:2px}
+.sth .sno.big svg{width:13px!important;height:13px!important}
 .sno.ok svg{width:11px!important;height:11px!important;color:#fff!important;stroke:#fff}
 .ddi .sno{min-width:26px}.ddi .sno.ok{min-width:38px}
-.ddi.dim .sno{background:#F1F3F6;color:#8C99AB}
-.sth .sno.big{height:24px;min-width:34px;padding:0 8px;border-radius:12px;font-size:13px;margin-right:10px;background:#E3F3FF;color:#0F4C81;vertical-align:middle;position:relative;top:-2px}
+.ddi.dim .sno:not(.todo){background:#F1F3F6;color:#8C99AB}
+.sth .sno.big{height:24px;min-width:34px;padding:0 8px;border-radius:12px;font-size:13px;margin-right:10px;vertical-align:middle;position:relative;top:-2px}
 .own .nav.sub .sno{margin-left:-2px}
 html.r15d .tnav .ddm{min-width:290px}html.r15d .tnav .ddi>span:not(.sno){white-space:nowrap}
 </style>
