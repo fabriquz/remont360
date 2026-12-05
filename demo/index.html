@@ -5271,10 +5271,13 @@ const SHOP_PAGE=12;
 const PLAN=window.R15_PLAN=window.R15_PLAN||{ceil:270,entry:{w:90,h:210},rooms:{"Salon":{w:460,d:400,door:90},"Mutfak":{w:340,d:300,door:80},"Banyo":{w:180,d:200,door:70},"WC":{w:160,d:200,door:70},"Yatak odası":{w:460,d:300,door:80},"Çocuk odası":{w:340,d:200,door:80}}};
 const hasPlan=p=>!!(p&&p.files&&p.files.plan);
 /* fit(i) → {ok, room, door, roomOk, doorOk, why} — i[7]=[en,derinlik,yükseklik] cm, i[8]=oda, i[9]: "m"=parça parça gelir, "s"=kontrol gerekmez */
-const itemFit=i=>{const [W,D,H]=i[7]||[0,0,0],r=PLAN.rooms[i[8]],fl=i[9]||"";if(fl==="s"||!r)return {ok:true,skip:true,r};
- const L=Math.max(r.w,r.d),Sh=Math.min(r.w,r.d);const roomOk=Math.max(W,D)<=L&&Math.min(W,D)<=Sh&&H<=PLAN.ceil;
- const dw=Math.min(PLAN.entry.w,r.door),dh=PLAN.entry.h;const [a,b]=[W,D,H].sort((x,y)=>x-y);const doorOk=fl==="m"||(a<=dw&&b<=dh);
- return {ok:roomOk&&doorOk,roomOk,doorOk,r,dw,mod:fl==="m"}};
+const planOf=pid=>{try{const x=typeof window.R15_PLANOF==="function"&&window.R15_PLANOF(pid);if(x&&x.rooms)return x}catch(e){}return PLAN};
+const RALT={"Çocuk odası":["Misafir odası","Çalışma odası","Yatak odası"],"WC":["Banyo"],"Yatak odası":["Misafir odası"],"Salon":["Açık ofis"]};
+const roomOf=(pl,k)=>{if(pl.rooms[k])return [k,pl.rooms[k]];for(const a of RALT[k]||[])if(pl.rooms[a])return [a,pl.rooms[a]];return [k,null]};
+const itemFit=i=>{const pl=planOf(S.pid);const [W,D,H]=i[7]||[0,0,0],[rk,r]=roomOf(pl,i[8]),fl=i[9]||"";if(fl==="s"||!r)return {ok:true,skip:true,r,rk};
+ const L=Math.max(r.w,r.d),Sh=Math.min(r.w,r.d);const roomOk=Math.max(W,D)<=L&&Math.min(W,D)<=Sh&&H<=(pl.ceil||270);
+ const ent=pl.entry||{w:90,h:210};const dw=Math.min(ent.w,r.door||ent.w),dh=ent.h||210;const [a,b]=[W,D,H].sort((x,y)=>x-y);const doorOk=fl==="m"||(a<=dw&&b<=dh);
+ return {ok:roomOk&&doorOk,roomOk,doorOk,r,rk,dw,mod:fl==="m"}};
 const fitsP=(p,i)=>!hasPlan(p)||itemFit(i).ok;
 const dimTxt=i=>i[7]&&i[7][0]?(i[7][2]>1?`${i[7][0]}×${i[7][1]}×${i[7][2]} cm`:`${i[7][0]}×${i[7][1]} cm`):"";
 const DOORI=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14 12h.01"/></svg>`;
@@ -5309,7 +5312,7 @@ const shopT=(p,k)=>{const cf=SHOP[k],st=shopSt(k),c=cart(S.pid);if(!cf.cats.incl
   <div class="shcredit">Görseller: Pexels (örnek)</div>
  </section>`+
  (qn?`<div class="shsum"><span class="shsi">${ic("cart")}</span><span class="sht"><b>${qn} ${L_("ürün")}</b><small>${cur(sum)}</small></span><button type="button" class="btn ghost sm" data-tab="sepet">Sepete git</button></div>`:"")+
- (view?`<div class="shov" data-shop="close"><div class="shdlg" role="dialog" aria-modal="true"><button type="button" class="shx" data-shop="close" aria-label="Kapat">×</button><div class="shdi"><img src="${itemImg(view,900,675)}" alt="" onerror="this.remove()"></div><div class="shdb"><h2>${view[1]}</h2><p>${view[3]}</p>${(()=>{const f=itemFit(view);if(!dimTxt(view))return "";const r=f.r;return `<div class="shkv"><div><span>${ic("ruler")}<span>Ölçü</span></span><b>${dimTxt(view)}</b></div>${f.skip||!hasPlan(p)?"":`<div><span>${ic("home")}<span>Oda</span></span><b><span>${view[8]}</span> · ${m2(r.w)} × ${m2(r.d)} m <em class="okc">${ic("check")}</em></b></div><div><span>${DOORI}<span>Kapı</span></span><b>${f.mod?`<span>Parça parça gelir, odada kurulur</span>`:`${f.dw} cm <em class="okc">${ic("check")}</em>`}</b></div>`}</div>`})()}<div class="shf"><span class="shp big">${cur(view[4])}</span>${c.items[view[1]]?qtyBox(view[1],c.items[view[1]]):`<button type="button" class="btn" data-shop="add" data-v="${esc(view[1])}">${ic("cart")}Sepete ekle</button>`}</div></div></div></div>`:"")+
+ (view?`<div class="shov" data-shop="close"><div class="shdlg" role="dialog" aria-modal="true"><button type="button" class="shx" data-shop="close" aria-label="Kapat">×</button><div class="shdi"><img src="${itemImg(view,900,675)}" alt="" onerror="this.remove()"></div><div class="shdb"><h2>${view[1]}</h2><p>${view[3]}</p>${(()=>{const f=itemFit(view);if(!dimTxt(view))return "";const r=f.r;return `<div class="shkv"><div><span>${ic("ruler")}<span>Ölçü</span></span><b>${dimTxt(view)}</b></div>${f.skip||!hasPlan(p)?"":`<div><span>${ic("home")}<span>Oda</span></span><b><span>${f.rk}</span> · ${m2(r.w)} × ${m2(r.d)} m <em class="okc">${ic("check")}</em></b></div><div><span>${DOORI}<span>Kapı</span></span><b>${f.mod?`<span>Parça parça gelir, odada kurulur</span>`:`${f.dw} cm <em class="okc">${ic("check")}</em>`}</b></div>`}</div>`})()}<div class="shf"><span class="shp big">${cur(view[4])}</span>${c.items[view[1]]?qtyBox(view[1],c.items[view[1]]):`<button type="button" class="btn" data-shop="add" data-v="${esc(view[1])}">${ic("cart")}Sepete ekle</button>`}</div></div></div></div>`:"")+
  nextBtn(cf.nx,cf.nxt)};
 T.mobilya=p=>shopT(p,"mobilya");
 T.beyaz=p=>shopT(p,"beyaz");
