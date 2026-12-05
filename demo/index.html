@@ -5511,7 +5511,7 @@ T.yetki=p=>{const ok=p.authOk;const kind=S.auth[S.pid]||"Tapu (mülk benim)";con
  card("Yüklenecek belgeler","Platform inceler ve onaylar",[["id","Kimlik (pasaport)","Ön ve arka yüz"],["auth",kind,kind.startsWith("Tapu")?"Güncel tapu kaydı":"Noter onaylı, mülk sahibinin imzasıyla"]].map(([k,t,s])=>`<div class="row"><span class="t">${t}<small>${p.files[k]?ic("doc").replace("<svg",'<svg style="width:12px;height:12px;vertical-align:-1px"')+" "+p.files[k]:s}</small></span>${ok?pill("Onaylandı","ok"):p.authSent?pill("İnceleniyor","warn"):p.files[k]?fileIn(k,"Değiştir"):fileIn(k)}</div>`).join(""))+
  (ok?alert("ok","Yetkiniz onaylandı. Proje yöneticisi adımı açık.")+nextBtn("pm","Proje yöneticisi seçimine geç"):p.authSent?waitBox("Sırada ne var?",[["done","Belgeler gönderildi","Kimlik ve "+kind.toLowerCase()],["now","Platform belgeleri inceliyor","Onaylanınca bildirim gelir"],["next","Proje yöneticisini seçin","Kendiniz, yakınınız ya da profesyonel"],["next","Mimari plan adımı açılır",""]],`<button class="btn ghost sm" data-sheet="chat">${ic("help")}Destekle yazış</button>`,["yetki","platform onayı"])+nextBtn("pm","Yetki onaylanınca açılır",true):`<div class="acts"><button class="btn" data-authsend="1" ${both?"":"disabled"}>${ic("upload")}Platform onayına gönder</button>${both?"":`<button class="btn ghost sm wdemo" data-demo="docs">${ic("upload")}Örnek belgeleri yükle (demo)</button>`}</div>`)};
 /* mevcut durum fotoğrafları: plandaki her oda için 1 fotoğraf (örnek görseller: Pexels) */
-const MDP={salon:15798784,mutfak:36035073,banyo:26146987,wc:26146987,yatak:5691545,misafir:15798781,cocuk:7667624,calisma:5691530,ofis:15798782,toplanti:7937304,koridor:7937303};
+const MDP={salon:15798784,mutfak:36035073,banyo:26146987,wc:29181495,yatak:5691545,misafir:15798781,cocuk:7667624,calisma:5691530,ofis:15798782,toplanti:7937304,koridor:7937303};
 const mdR=p=>window.R15VIS?R15VIS.planOf(p).rooms.map((r,i)=>({i,k:r.k,ty:r.ty})):[];
 const phS=(v,w)=>String(v).startsWith("px:")?`https://images.pexels.com/photos/${v.slice(3)}/pexels-photo-${v.slice(3)}.jpeg?auto=compress&cs=tinysrgb&w=${w}`:v;
 const phN=p=>{const R=mdR(p);const ph=p.photos||{};return [R.filter(r=>ph[r.i]).length,R.length]};
@@ -6214,7 +6214,7 @@ return {html};})();
 
 /* ===== Mimar: talep → plan ve mevcut durum fotoğrafları → konsept → iş sırası (mimarın sorumluluğu) → mülk sahibi onayı ===== */
 {const MK="r15-mim-v1";
- const MDP={salon:15798784,mutfak:36035073,banyo:26146987,wc:26146987,yatak:5691545,misafir:15798781,cocuk:7667624,calisma:5691530,ofis:15798782,toplanti:7937304,koridor:7937303};
+ const MDP={salon:15798784,mutfak:36035073,banyo:26146987,wc:29181495,yatak:5691545,misafir:15798781,cocuk:7667624,calisma:5691530,ofis:15798782,toplanti:7937304,koridor:7937303};
  const KON={ev:[["Salon",19846360],["Mutfak",7166645],["Banyo",7005268],["Yatak odası",6782479],["Zemin",15066939]],ofis:[["Açık ofis",9300768],["Toplantı odası",260689],["Çay ocağı",6899399],["WC",6980656],["Zemin",15066939]]};
  const px=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
  const WGm=()=>window.__r15WG||[];
