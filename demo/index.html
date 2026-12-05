@@ -5423,7 +5423,7 @@ const navKey=()=>S.r==="new"?"props":S.r;
 const GROUPS=[["Planlama","#2F6FE4",["yetki","pm","plan","mimar","konsept"]],["Partner ve ürün","#E08A1E",["isler","mobilya","beyaz","sepet"]],["Finans ve sözleşme","#1E9E6A",["finans","sozlesme"]],["Uygulama","#7B5CE0",["takip","pakis","saha","malzeme","sorun","onay","teslim"]]];
 /* Süreç numaraları: 1 Planlama … 4 Uygulama; adımlar 1.1, 1.2 … biten adımda numara yerine tik */
 const SNUM=k=>{for(let i=0;i<GROUPS.length;i++){const j=GROUPS[i][2].indexOf(k);if(j>=0)return (i+1)+"."+(j+1)}return ""};
-const sNo=(t,st,c)=>`<span class="sno${st?" "+st:""}"${c?` style="--gc:${c}"`:""}>${st==="ok"?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':t}</span>`;
+const sNo=(t,st,c)=>`<span class="sno${st?" "+st:""}"${c?` style="--gc:${c}"`:""}>${st==="ok"?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+t:t}</span>`;
 const navBtn=([k,t,i])=>`<button class="nav" ${go(k)} aria-current="${navKey()===k}">${ic(i)}${t}${k==="home"&&pending().length?`<span class="cnt">${pending().length}</span>`:""}</button>`;
 function menuHTML(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null;
  const gBtn=([g,c,L])=>{const ks=L.filter(k=>!skipStep(P(),k));if(!ks.length)return "";const ix=ks.map(k=>SK.indexOf(stOf(k)));const now=!P().done&&ix.includes(si);const done=P().done||ix.every(i=>i<si);const to=now?SK[si]:ks[0];
@@ -6728,9 +6728,9 @@ html.r15d .own .pbtn{cursor:pointer;border:1px solid #F2B44E;font:inherit;font-s
 /* süreç numaraları */
 .sno{--gc:#2F6FE4;display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#EDF3FA;color:#4A5D78;font:700 10.5px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;box-sizing:border-box}
 .sno.now{background:var(--gc);color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 18%,transparent)}
-.sno.ok{background:#1E9E6A;color:#fff;padding:0;width:19px}
+.sno.ok{background:#1E9E6A;color:#fff;padding:0 6px 0 4px;gap:2px}
 .sno.ok svg{width:11px!important;height:11px!important;color:#fff!important;stroke:#fff}
-.ddi .sno{min-width:26px}.ddi .sno.ok{min-width:19px;margin:0 3.5px}
+.ddi .sno{min-width:26px}.ddi .sno.ok{min-width:38px}
 .ddi.dim .sno{background:#F1F3F6;color:#8C99AB}
 .sth .sno.big{height:24px;min-width:34px;padding:0 8px;border-radius:12px;font-size:13px;margin-right:10px;background:#E3F3FF;color:#0F4C81;vertical-align:middle;position:relative;top:-2px}
 .own .nav.sub .sno{margin-left:-2px}
