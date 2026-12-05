@@ -1363,6 +1363,15 @@ button.k-row:hover{background:var(--k-soft)}
 .own .cal button:disabled{background:#F3F5F8;color:#A3AEBD}
 .own .room{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}
 .own .room svg{border-radius:10px;display:block}
+.own .kgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.own .kimg{position:relative;display:block;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#E8EEF3;aspect-ratio:4/3;text-align:left}
+.own .kimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.own .kimg:hover img{transform:scale(1.04)}
+.own .kimg .kl{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(10,20,35,.72));color:#fff;display:flex;flex-direction:column;gap:1px}
+.own .kimg .kl b{font-size:13.5px}.own .kimg .kl small{font-size:11.5px;opacity:.9}
+.own .sheet.kon{align-items:center;justify-content:center}
+.own .sheet.kon .in{width:min(920px,calc(100vw - 32px));max-height:92vh}
+.own .kbig{width:100%;max-height:68vh;object-fit:cover;border-radius:10px;display:block;background:#E8EEF3}
 .own .items{display:flex;flex-direction:column}
 .own .it{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
 .own .it:last-child{border-bottom:0}
@@ -2604,6 +2613,25 @@ window.R360_OWN_D={
 "Modern":["Zamonaviy","Современный","Modern"],
 "Salon":["Mehmonxona","Гостиная","Living room"],
 "Açık mutfakla birleşik":["Ochiq oshxona bilan birlashgan","Совмещена с открытой кухней","Joined with open kitchen"],
+"Modern stil":["Zamonaviy uslub","Современный стиль","Modern style"],
+"Büyütmek için tıklayın":["Kattalashtirish uchun bosing","Нажмите, чтобы увеличить","Click to enlarge"],
+"Açık renk dolaplar":["Och rangli shkaflar","Светлые шкафы","Light-coloured cabinets"],
+"Sade, açık tonlar":["Sodda, och ranglar","Просто, светлые тона","Simple, light tones"],
+"Açık çalışma düzeni":["Ochiq ish joyi","Открытая рабочая зона","Open workspace layout"],
+"Cam bölmeli":["Shisha to'siqli","Со стеклянными перегородками","Glass partitions"],
+"Tezgâh ve bar sandalyeleri":["Peshtaxta va bar stullari","Стойка и барные стулья","Counter and bar stools"],
+"Asma klozet":["Osma unitaz","Подвесной унитаз","Wall-hung WC"],
+"Açık ofis":["Ochiq ofis","Открытый офис","Open office"],
+"Toplantı odası":["Majlislar xonasi","Переговорная","Meeting room"],
+"Çay ocağı":["Choyxona burchagi","Кухня-чайная","Tea kitchen"],
+"WC":["Hojatxona","Туалет","WC"],
+"Mutfak":["Oshxona","Кухня","Kitchen"],
+"Banyo":["Vannaxona","Ванная","Bathroom"],
+"Yatak odası":["Yotoqxona","Спальня","Bedroom"],
+"Zemin":["Pol","Пол","Floor"],
+"Sonraki":["Keyingi","Далее","Next"],
+"Değişiklik iste":["O'zgartirish so'rash","Запросить изменение","Request a change"],
+"Kapat":["Yopish","Закрыть","Close"],
 "Duşakabinli, asma klozet":["Dush kabinasi, osma unitaz","Душевая кабина, подвесной унитаз","Shower cabin, wall-hung WC"],
 "Zemin":["Pol","Пол","Floor"],
 "Parke ve seramik":["Parket va keramika","Паркет и керамика","Parquet and tiles"],
@@ -5381,10 +5409,16 @@ const wsched=(pid,key)=>{S.wst=S.wst||{};const k=pid+":"+key;if(!S.wst[k])S.wst[
 setTimeout(()=>{Object.keys(S.wst||{}).forEach(k=>{const [pid,key]=k.split(":");wsched(pid,key)})},300);
 setInterval(()=>{document.querySelectorAll(".wcd[data-end]").forEach(el=>{const l=Math.max(0,Math.ceil((+el.dataset.end-Date.now())/1000));const b=el.querySelector("b");if(b)b.textContent=l;const i=el.querySelector("i");if(i)i.style.width=(100-l/WSEC*100)+"%"})},500);
 const waitBox=(title,steps,acts,demo)=>card(title,"",`<div class="wsteps">${steps.map(([st,t,sub],i)=>`<div class="ws ${st}"><span class="wn">${st==="done"?ic("check"):i+1}</span><span class="wt"><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span>${st==="now"?pill("Şimdi","warn"):""}</div>`).join("")}</div>${demo?(()=>{wsched(S.pid,demo[0]);const end=S.wst[S.pid+":"+demo[0]]+WSEC*1000;const l=Math.max(0,Math.ceil((end-Date.now())/1000));return `<div class="cb wcd" data-end="${end}"><span class="spin"></span><span class="wct">Demo: ${demo[1]} <b>${l}</b> sn içinde gelecek</span><span class="wbar"><i style="width:${100-l/WSEC*100}%"></i></span></div>`})():""}${acts?`<div class="cb wacts">${acts}</div>`:""}`);
+// mimarın konsept tasarımları (örnek görseller: Pexels)
+const pxi=(id,w)=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const KONSEPT={ev:[["Salon","Açık mutfakla birleşik",19846360],["Mutfak","Açık renk dolaplar",7166645],["Banyo","Duşakabinli, asma klozet",7005268],["Yatak odası","Sade, açık tonlar",6782479],["Zemin","Parke ve seramik",15066939]],
+ ofis:[["Açık ofis","Açık çalışma düzeni",9300768],["Toplantı odası","Cam bölmeli",260689],["Çay ocağı","Tezgâh ve bar sandalyeleri",6899399],["WC","Asma klozet",6980656],["Zemin","Parke ve seramik",15066939]]};
+const konL=p=>KONSEPT[/^Ofis/.test(p.k||"")?"ofis":"ev"];
 T.konsept=p=>{const groups=[...new Set(WG.map(w=>w[1]))];
  if(!cart(S.pid).mimar)return alert("info","Önce mimar seçin.")+`<div><button class="btn" data-tab="mimar">Mimar seç</button></div>`;
  if(!p.konOk){const m=cart(S.pid).mimar;const a=ARCHS.find(x=>x.n===m);return waitBox("Sırada ne var?",[["done","Mimar seçildi",m],["now","Mimar konsepti çiziyor",a?`Tahmini teslim: ${a.days} gün · hazır olunca bildirim gelir`:"Hazır olunca bildirim gelir"],["next","Konsepti inceleyin","Onaylayın ya da değişiklik isteyin"],["next","İş akışı oluşur","Onaylayınca Partner ve ürün adımı açılır"]],`<button class="btn ghost sm" data-sheet="call" data-v="${esc(m.split(" ·")[0])}">${ic("r:mesaj")}Mimara yaz</button><button class="btn ghost sm" data-sheet="call" data-v="${esc(m.split(" ·")[0])}" data-video="1">${ic("video")}Görüntülü görüşme</button>`,["konsept","konsept"])+nextBtn("isler","Konsept onaylanınca açılır",true)}
- return card("Konsept proje",`${cart(S.pid).mimar} · mimari plana göre`,`<div class="cb"><div class="room"><div>${room("#F1EEE8","#D8C6A6","#7F96AE")}</div><div class="items">${[["Stil","Modern"],["Salon","Açık mutfakla birleşik"],["Banyo","Duşakabinli, asma klozet"],["Zemin","Parke ve seramik"]].map(([a,b])=>`<div class="it"><span class="t">${a}<small>${b}</small></span></div>`).join("")}</div></div></div>`)+
+ const KL=konL(p);
+ return card("Konsept proje",`${cart(S.pid).mimar.split(" ·")[0]} · Modern stil · Büyütmek için tıklayın`,`<div class="cb"><div class="kgal">${KL.map(([a,b,id],i)=>`<button class="kimg" data-sheet="kon" data-v="${i}"><img src="${pxi(id,640)}" alt="" loading="lazy"><span class="kl"><b>${a}</b><small>${b}</small></span></button>`).join("")}</div></div>`)+
  card("Konseptten çıkan iş akışı",`${WG.length} adım · ${groups.length} iş grubu · önce ıslak zemin işleri`,WG.map(([j,g,d],gi)=>`<div class="jr"><span class="n">${gi+1}</span><span class="t">${j}</span><span class="gp">${g}</span></div>`).join(""))+
  `<div class="acts"><button class="btn" data-adv="isler">${ic("check")}Konsepti onayla, partner seçimine geç</button><button class="btn ghost" data-sheet="chg" data-v="konsept">Değişiklik iste</button></div>`};
 T.isler=p=>{const c=cart(S.pid);const J=JI(p);S.gis=S.gis||{};const fu=J.find(i=>!c.jobs[i]);const g0=S.gis[S.pid];const okG=i=>J.includes(i)&&(c.jobs[i]||i===fu);const gi=okG(g0)?g0:(fu!=null?fu:J[0]);const k=J.indexOf(gi);const [j,g]=WG[gi];const n=J.filter(i=>c.jobs[i]).length;const N=J.length;const nx=sc(p).esya?"mobilya":"sepet";
@@ -5639,10 +5673,11 @@ function sheetHTML(){const s=S.sheet;if(!s)return "";const p=P();let h="",b="";
  else if(s.k==="chat"){h="Canlı destek";b=`<div class="cb"><div class="chat" id="chatbox">${CHAT.map(m=>`<div class="m ${m.me?"me":"th"}">${m.t}</div>`).join("")}</div><div class="acts" style="flex-wrap:nowrap"><input class="inp" id="chatin" placeholder="Sorunuzu yazın" style="flex:1"><button class="btn" data-chatsend="1">${ic("send")}</button></div></div>`}
  else if(s.k==="search"){h="Ara";b=`<div class="cb"><input class="inp" id="qin" placeholder="Ekran, belge ya da soru ara" autocomplete="off"><div id="qres">${searchRes("")}</div></div>`}
  else if(s.k==="notifs"){h="Bildirimler";b=NOTES.length?NOTES.slice(0,20).map((n,i)=>row(null,n.t,n.s,n.read?"":pill("Yeni","warn"),`data-notego="${i}"`)).join(""):`<div class="cb" style="color:var(--muted)">Bildirim yok.</div>`}
+ else if(s.k==="kon"){const L=konL(p);const i=Math.max(0,Math.min(L.length-1,+s.v||0));const [a,t,id]=L[i];h=a+" · "+p.t;b=`<div class="cb"><img class="kbig" src="${pxi(id,1280)}" alt=""><small style="color:var(--muted)">${t}</small><div class="acts"><button class="btn ghost" data-sheet="kon" data-v="${i-1}" ${i?"":"disabled"}>${ic("back")}Önceki</button><button class="btn ghost" data-sheet="kon" data-v="${i+1}" ${i<L.length-1?"":"disabled"}>Sonraki${ic("chev")}</button><button class="btn ghost" data-sheet="chg" data-v="konsept">Değişiklik iste</button><button class="btn" data-close="1">Kapat</button></div></div>`}
  else if(s.k==="img"){h=["Banyo fayansı","Salon tavanı","Mutfak duvarı","Koridor"][s.v]+" · "+p.t;b=`<div class="cb"><div class="live">${site(+s.v+(p.day||0))}</div><small style="color:var(--muted)">Ekip lideri yükledi · ${p.day?p.day+". gün":""}</small><div><button class="btn ghost" data-close="1">Kapat</button></div></div>`}
  else if(s.k==="profile"){h="Profil";b=`<div class="cb"><b>${__NAME()}</b><small style="color:var(--muted)">Mülk sahibi · ${Object.keys(PROPS).length} mülk</small><div class="label">DİL</div>${chips("lang",["Türkçe","O'zbekcha","Русский","English"],S.ch.lang||"Türkçe")}<div class="acts"><button class="btn ghost" data-reset="1">Örnek verileri başa döndür</button><button class="btn ghost" data-close="1">Kapat</button></div></div>`}
  else if(s.k==="lang"){h="Dil";b=`<div class="cb">${chips("lang",["Türkçe","O'zbekcha","Русский","English"],S.ch.lang||"Türkçe")}<small style="color:var(--muted)">Tam çeviri platformda.</small></div>`}
- return `<div class="sheet" data-sheet="0"><div class="in"><section class="card"><div class="ch"><div><b>${h}</b></div><button class="tb" data-close="1" aria-label="Kapat">✕</button></div>${b}</section></div></div>`}
+ return `<div class="sheet${s.k==="kon"?" kon":""}" data-sheet="0"><div class="in"><section class="card"><div class="ch"><div><b>${h}</b></div><button class="tb" data-close="1" aria-label="Kapat">✕</button></div>${b}</section></div></div>`}
 const SIDX=()=>[...MENU.map(([k,t])=>[t,"Menü",go(k)]),...TABS.map(([k,t])=>[t,"Modül · "+P().t,gop(S.pid,k)]),...DOCS.map(d=>[d[1],"Belge · "+(PROPS[d[2]]?PROPS[d[2]].t:""),`data-doc="${d[1]}" data-pid="${d[2]}"`]),...SAMPLES.map((x,i)=>[x[0],"Örnek belge",`data-sheet="sample" data-v="${i}"`]),...FAQ.map(([q])=>[q,"Sık sorulan",go("destek")])];
 const searchRes=q=>{q=q.toLocaleLowerCase("tr");const L=SIDX().filter(([t,s])=>!q||(t+" "+s).toLocaleLowerCase("tr").includes(q)).slice(0,12);return L.length?L.map(([t,s,a])=>row(null,t,s,"",a)).join(""):`<div class="cb" style="color:var(--muted)">Sonuç yok.</div>`};
 const botReply=q=>{const l=q.toLocaleLowerCase("tr");const f=FAQ.find(([k,a])=>k.toLocaleLowerCase("tr").split(/\W+/).filter(w=>w.length>4).some(w=>l.includes(w)));return f?f[1]:l.includes("ödeme")||l.includes("para")?"Ödemeler bankada durur, iş bitince siz onaylayınca partnere aktarılır. Finans menüsünden bekleyen onayları görebilirsiniz.":l.includes("didox")||l.includes("imza")?"Sözleşmeler Didox sözleşme modülünde. Bankada para görününce imzaya açılır.":"Teşekkürler, sorunuzu aldık. Bir temsilci birazdan buradan yazacak."};
