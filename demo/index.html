@@ -1256,6 +1256,41 @@ button.k-row:hover{background:var(--k-soft)}
 .own .pill.warn{background:var(--warns);color:var(--warn)}
 .own .pill.bad{background:var(--bads);color:var(--bad)}
 .own .pill.mute{background:#EEF1F5;color:var(--muted)}
+.own .dkbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.own .dkch{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--fg)}
+.own .dkch i{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--acc))}
+.own .dkch[aria-pressed="true"]{border-color:var(--acc);background:var(--soft);color:var(--acc);font-weight:600}
+.own .dkall{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.own .dkgrid{display:flex;gap:10px;align-items:flex-start}
+.own .dkcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.own .dk0{opacity:.55}
+.own .dk0 .dkv{visibility:hidden}
+.own .dkg{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.own .dkg[open]{border-color:#C9DAF0;box-shadow:0 4px 14px rgba(30,80,150,.06)}
+.own .dkg>summary,.own .dkg>.dkh{list-style:none;display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;min-height:50px}
+.own .dkg>summary::-webkit-details-marker{display:none}
+.own .dkg>summary:hover{background:var(--soft)}
+.own .dki{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--cs);color:var(--c);flex:none}
+.own .dki svg{width:19px;height:19px}
+.own .dkg>summary b,.own .dkg>.dkh b{font-size:14.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.own .dkg>summary .pill{font-size:11.5px;padding:2px 8px}
+.own .dkn{min-width:26px;height:22px;padding:0 7px;border-radius:99px;background:#EEF3FA;color:var(--fg);font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.own .dkv{display:grid;place-items:center;flex:none}
+.own .dkv svg{width:16px;height:16px;color:var(--muted);transition:transform .15s}
+.own .dkg[open] .dkv svg{transform:rotate(90deg)}
+.own .dkb{border-top:1px solid var(--line);background:#FBFDFF}
+.own .dkr{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:6px 12px 6px 54px;border-bottom:1px solid var(--line);font-size:13.5px;min-height:38px;color:var(--fg);cursor:pointer}
+.own .dkr:last-child{border-bottom:0}
+.own .dkr:hover{background:#F1F6FD}
+.own .dkt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.own .dkt small{color:var(--muted);font-size:12px}
+.own .dkp{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+.own .dkp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.own .dkr .pill{font-size:11.5px;padding:2px 8px}
+.own .dkr>svg{width:14px;height:14px;color:var(--muted);flex:none}
+.own .dke{padding:10px 12px 10px 54px;color:var(--muted);font-size:13px}
+@media (max-width:900px){.own .dkgrid{flex-direction:column;align-items:stretch}.own .dkcol{display:contents}}
+@media (max-width:640px){.own .dkbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}.own .dkch{flex:none}.own .dkr,.own .dke{padding-left:12px}.own .dkp{display:none}.own .dkall{display:none}}
 .own .chips{display:flex;flex-wrap:wrap;gap:7px}
 .own .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:14px}
 .own .chip[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
@@ -2309,7 +2344,7 @@ window.R360_OWN_D={
 "Dekont":["Kvitansiya","Квитанция","Receipt"],
 "Tutanak":["Dalolatnoma","Акт","Report"],
 "Garanti":["Kafolat","Гарантия","Warranty"],
-"Örnek belgeler":["Namunaviy hujjatlar","Образцы документов","Sample documents"],
+"Örnek belgeler":["Namunaviy hujjatlar","Образцы документов","Sample documents"],"Belge yok":["Hujjat yo'q","Документов нет","No documents"],
 "Tapu":["Kadastr hujjati","Свидетельство о собственности","Title deed"],
 "Noter onaylı yetki":["Notarial ishonchnoma","Нотариальная доверенность","Notarised authority"],
 "Noter onaylı yetki belgesi":["Notarial tasdiqlangan ishonchnoma","Нотариальная доверенность","Notarised authority document"],
@@ -2780,6 +2815,7 @@ window.R360_OWN_FX=[
  [/^(\d+) mülk$/,(m,i)=>m[1]+[" ta mulk"," объекта"," properties"][i]],
  [/^(\d+) iş$/,(m,i)=>m[1]+[" ta ish"," работ"," jobs"][i]],
  [/^(\d+) belge$/,(m,i)=>m[1]+[" ta hujjat"," документов"," documents"][i]],
+ [/^(\d+) bekliyor$/,(m,i)=>m[1]+[" ta kutilmoqda"," ожидает"," pending"][i]],
  [/^(\d+) ürün$/,(m,i)=>m[1]+[" ta mahsulot"," товаров"," items"][i]],
  [/^(\d+) gün$/,(m,i)=>m[1]+[" kun"," дн."," days"][i]],
  [/^(\d+) adım$/,(m,i)=>m[1]+[" qadam"," шагов"," steps"][i]],
@@ -5451,7 +5487,14 @@ Garanti: İşçilik garantisinin süresi ve şartları sözleşmeye göredir. Ga
 Partner: ______________
 Mülk sahibi / yetkili kişi: ______________
 Remont15: ______________`]];
-const docList=(pid,f)=>{if(f==="Örnek belgeler")return SAMPLES.map(([t,s],i)=>row(null,t,s,`<span class="btn ghost sm">Aç</span>`,`data-sheet="sample" data-v="${i}"`)).join("");const L=DOCS.filter(d=>(!pid||d[2]===pid)&&(f==="Tümü"||d[0]===f));return L.length?L.map(([k,t,p,b,c])=>row(null,t,`${k} · ${PROPS[p]?PROPS[p].t:""}`,pill(b,c),`data-doc="${t}" data-pid="${p}"`)).join(""):`<div class="cb" style="color:var(--muted)">Bu sınıfta belge yok.</div>`};
+const DCAT=[["Yetki ve noter","r:yetki","blue"],["Plan ve konsept","r:mimari-plan","teal"],["Sözleşme","r:didox-sozlesme","violet"],["Dekont","r:bankada-para","green"],["Tutanak","r:kontrol-listesi","orange"],["Garanti","r:garantili-muhur","pink"],["Örnek belgeler","r:belgeler","gray"]];
+const docGroups=(pid,showP)=>{S.dko=S.dko||{};const G=DCAT.map(([k,icn,col],gi)=>{const smp=k==="Örnek belgeler";const L=smp?[]:DOCS.filter(d=>d[0]===k&&(!pid||d[2]===pid));const n=smp?SAMPLES.length:L.length;const w=L.filter(d=>d[4]==="warn").length;
+ const body=smp?SAMPLES.map(([t,s],i)=>`<button class="dkr" data-sheet="sample" data-v="${i}" title="${s}"><span class="dkt">${t}</span><span class="pill mute">Aç</span>${ic("chev")}</button>`).join(""):L.length?L.map(([kk,t,p,b,c])=>`<button class="dkr" data-doc="${t}" data-pid="${p}" title="${t}"><span class="dkt">${t}</span>${showP?`<span class="dkp" style="--pc:${pcol(p)}">${sname(p)}</span>`:""}${pill(b,c)}${ic("chev")}</button>`).join(""):`<div class="dke">Belge yok</div>`;
+ const hd=`<span class="dki" style="--c:${C[col][0]};--cs:${C[col][1]}">${ic(icn)}</span><b>${k}</b>${w?pill(w+" bekliyor","warn"):""}<span class="dkn">${n}</span><span class="dkv">${ic("chev")}</span>`;
+ return n?`<details class="dkg" data-dk="${k}" style="order:${gi}"${S.dko[k]?" open":""}><summary>${hd}</summary><div class="dkb">${body}</div></details>`:`<div class="dkg dk0" style="order:${gi}"><div class="dkh">${hd}</div></div>`});
+ return `<div class="dkgrid"><div class="dkcol">${G.filter((x,i)=>i%2===0).join("")}</div><div class="dkcol">${G.filter((x,i)=>i%2===1).join("")}</div></div>`};
+const docList=(pid,f)=>docGroups(pid,!pid);
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.dkg")){S.dko=S.dko||{};S.dko[d.dataset.dk]=d.open}},true);
 T.teslim=p=>{const ck=x=>S.chk[S.pid+x]||p.done;const d=TESLIM.filter(ck).length;const all=d===TESLIM.length;const gar=DOCS.filter(x=>x[0]==="Garanti"&&x[2]===S.pid);const ready=p.step==="teslim";
  return (ready?"":alert("info","Teslim kontrolü, tüm işler bitince açılır."))+
  card("Teslim kontrolü",`${d} / ${TESLIM.length} tamam`,`<div class="two">${TESLIM.map(x=>`<button class="row ${ck(x)?"done":""}" data-chk="${x}" ${ready&&!p.done?"":"disabled"}><span class="sn">${ck(x)?"✓":""}</span><span class="t"><b style="${ck(x)?"":"font-weight:500"}">${x}</b></span></button>`).join("")}</div>`)+
@@ -5459,8 +5502,9 @@ T.teslim=p=>{const ck=x=>S.chk[S.pid+x]||p.done;const d=TESLIM.filter(ck).length
  (all?card("Puan verin","Puanınız diğer mülk sahiplerinin partner seçiminde kullanılır",[cart(S.pid).jobs[0],cart(S.pid).mimar,"Kumrul Mobilya"].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).map(t=>`<div class="row"><span class="t">${t}</span><span>${[1,2,3,4,5].map(n=>`<button data-star="${t}" data-v="${n}" style="border:0;background:none;font-size:21px;color:${(S.stars[S.pid+t]||0)>=n?"#F2A93B":"#D6DDE7"}">★</button>`).join("")}</span></div>`).join("")):"")+
  card("Garanti belgeleri","Her partner teslimde yükler · Belgeler'de de görünür",(gar.length?gar.map(([k,t,pp,b,c])=>`<div class="row"><button class="t" style="border:0;background:none;text-align:left;padding:0" data-doc="${t}" data-pid="${S.pid}">${t}<small>Bitişe yakın hatırlatma gelir</small></button>${c==="warn"?`<button class="btn sm" data-garreq="${t}">Partnerden iste</button>`:pill(b,c)}</div>`).join(""):`<div class="cb" style="color:var(--muted)">Garanti belgeleri teslimde yüklenir.</div>`))+
  card("Arıza bildir","Garanti kapsamındaysa ücretsiz",`<div class="cb">${chips("gz",["Elektrik","Su ve gider","Fayans","Boya","Parke","Kapı","Mobilya","Beyaz eşya"],S.ch.gz)}${S.ch.gz?`<div><button class="btn" data-ticket="${S.ch.gz}">Servis talebi aç</button></div>`:""}</div>`+p.tickets.map(t=>row(null,`${t.cat} arızası`,t.s,pill(t.st,t.st==="Usta atandı"?"ok":"warn"))).join(""))};
-T.belge=p=>card("Bu mülkün belgeleri","Menüdeki Belgeler'de hepsi birlikte de görünür",`<div class="cb">${chips("docf",DTYPES,S.docf)}</div>`+docList(S.pid,S.docf));
-V.docs=()=>head("Belgeler","Sınıflandırılmış: yetki, plan, sözleşme, dekont, tutanak, garanti, örnekler")+card("Süz","",`<div class="cb"><div class="label">MÜLK</div>${chips("docp",["Tüm mülkler",...Object.values(PROPS).map(p=>p.t)],S.ch.docp||"Tüm mülkler")}<div class="label">SINIF</div>${chips("docf",DTYPES,S.docf)}</div>`)+card(S.docf==="Örnek belgeler"?"Örnek belgeler":"Belgeler",S.docf==="Örnek belgeler"?"Açın, doldurun, noterde ya da yönetimde onaylatın":`${DOCS.length} belge`,docList(Object.keys(PROPS).find(k=>PROPS[k].t===S.ch.docp),S.docf));
+T.belge=p=>docGroups(S.pid,false);
+V.docs=()=>{const sel=PROPS[S.ch.docp]?S.ch.docp:"";const n=DOCS.filter(d=>!sel||d[2]===sel).length;
+ return head("Belgeler","")+`<div class="dkbar"><button class="dkch" data-set="docp" data-v="" aria-pressed="${!sel}">Tüm mülkler</button>${Object.keys(PROPS).map(id=>`<button class="dkch" data-set="docp" data-v="${id}" aria-pressed="${sel===id}" style="--pc:${pcol(id)}"><i></i>${sname(id)}</button>`).join("")}<span class="dkall">${n} belge</span></div>`+docGroups(sel,!sel)};
 V.finans=()=>{const W=Object.keys(PROPS).flatMap(id=>waitPay(id).map(gi=>[id,gi]));
  return head("Finans","Bankada görünen para, ödemeler ve kredi")+`<div class="chips">${["Ödemeler","Kredi","Sigorta"].map(t=>`<button class="chip" data-set="fintab" data-v="${t}" aria-pressed="${S.fintab===t}">${t}</button>`).join("")}</div>`+
  (S.fintab==="Ödemeler"?alert("ok","Para bankada görünür. Her iş, siz onaylayınca bankadan partnere ödenir. Para görünmeden iş başlamaz.")+card("Bekleyen ödeme onayları",`${W.length} iş`,W.length?W.map(([id,gi])=>row(null,`${WG[gi][0]} · ${PROPS[id].t}`,`${cart(id).jobs[gi]} · ${cur(jobPrice(gi,cart(id).jobs[gi]))}`,`<button class="btn sm" data-pay="${gi}" data-pid="${id}">Onayla</button>`)).join(""):`<div class="cb" style="color:var(--muted)">Bekleyen onay yok.</div>`)+card("Mülklere göre","",Object.entries(PROPS).map(([id,p])=>row(null,p.t,`${p.mode} · tahmini toplam ${cur(estTotal(id))}`,pill(p.bankOk?"Bankada görünüyor":"Finans bekliyor",p.bankOk?"ok":"mute"),gop(id,"finans"))).join(""))
