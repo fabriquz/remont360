@@ -6541,6 +6541,18 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   const nt=h.match(/<div class="alert info"><svg[\s\S]*?<\/svg><div>([\s\S]*?)<\/div><\/div>/);if(nt)h=h.replace(nt[0],"");
   return h.replace("</h1>",hintHTML(t+(nt?`<p>${nt[1]}</p>`:""))+"</h1>")};
 }
+/* ===== Ana sayfa: kompakt ve sade (2026-12-06) — selamlama + 2 küçük sayı, Bekleyen işler 2 sütun, küçük proje kartları ===== */
+{V.home=()=>{const L=Object.entries(PROPS);const pd=pending();const act=L.filter(([,p])=>!p.done).length;
+ const lt=L.find(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");
+ const kind=p=>/Ofis/i.test(p.k)?"ofis":/Müstakil|Ev\b/i.test(p.k)?"ev":"daire";
+ const rw=(n,t,s,a,cls="")=>`<button class="hm-r ${cls}" ${a}>${n}<span class="hm-rt"><b>${t}</b><small>${s}</small></span>${ic("chev")}</button>`;
+ const rows=(lt?[rw(`<span class="hm-n bad">${ic("r:sorun-bildir")}</span>`,"1 gün geride",`${esc(lt[1].t)} · ${WG[lt[1].late][0]}`,gop(lt[0],"takip"),"bad")]:[])
+  .concat(pd.map(([n,t,p,tb])=>rw(`<span class="hm-n">${n}</span>`,t,p?esc(PROPS[p].t):"Tüm projeler",p?gop(p,tb):'data-sheet="notifs"')));
+ const proj=L.map(([id,p])=>{const pc=p.done?100:pct(p);const st=stepName(p)+(p.step==="takip"&&p.day?` · ${p.day}. gün / 15`:"");
+  return `<button class="hm-p" style="--pc:${pcol(id)}" data-go="prop" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="hm-pi">${ic("r:"+kind(p))}</span><span class="hm-pt"><b>${esc(p.t)}</b><small>${st}</small><span class="hm-bar"><i style="width:${pc}%"></i></span></span><em>%${pc}</em></button>`}).join("");
+ return `<div class="hm"><div class="hm-head"><h1>Merhaba, ${__FIRST()}</h1><div class="hm-k"><span>${ic("r:projeler")}<small>Aktif proje</small><b>${act}</b></span><span class="ok">${ic("r:bankada-para")}<small>Bankada güvende</small><b>${cur(inBank())}</b></span></div></div>`+
+  `<section class="hm-c"><header><b>Bekleyen işler</b></header>${rows.length?`<div class="hm-g">${rows.join("")}</div>`:`<div class="hm-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`+
+  `<section class="hm-c"><header><b>Projelerim</b></header><div class="hm-ps">${proj}</div></section></div>`}}
 
 return {html};})();
 
@@ -7214,5 +7226,45 @@ details.bitems{margin:6px 0}details.bitems>summary{cursor:pointer}
 .own details.ksroom>summary::after,.own details.dxgd>summary::after,details.tdone>summary::after,details.bitems>summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid #8DA0B5;border-bottom:2px solid #8DA0B5;transform:rotate(45deg);margin:0 4px 3px 10px;transition:transform .15s}
 .own details.ksroom[open]>summary::after,.own details.dxgd[open]>summary::after,details.tdone[open]>summary::after,details.bitems[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
 details.tdone>summary::after{margin-left:auto}
+
+/* Ana sayfa kompakt (2026-12-06) */
+.own .hm{display:flex;flex-direction:column;gap:14px;max-width:1180px}
+.own .hm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.own .hm-head h1{margin:0;font:800 22px Manrope,Inter,sans-serif;color:#13202F}
+.own .hm-k{display:flex;gap:8px;flex-wrap:wrap}
+.own .hm-k>span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #DCEBF8;border-radius:12px;padding:7px 12px}
+.own .hm-k svg{width:18px;height:18px;color:#2F7FD0;flex:none}.own .hm-k .ok svg,.own .hm-k .ok b{color:#12805A}
+.own .hm-k small{font:500 12.5px Inter,system-ui,sans-serif;color:#5A6B7E}.own .hm-k b{font:800 15px Manrope,Inter,sans-serif;color:#13202F}
+.own .hm-c{background:#fff;border:1px solid #DCEBF8;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(30,90,160,.05)}
+.own .hm-c>header{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+.own .hm-c>header b{font:800 15px Manrope,Inter,sans-serif;color:#13202F}
+.own .hm-c>header em{font:700 12px Inter,system-ui,sans-serif;font-style:normal;color:#2F7FD0;background:#EAF4FD;border-radius:10px;padding:1px 8px}
+.own .hm-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.own .hm-r{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid #E6EEF6;background:#F8FBFE;border-radius:10px;padding:7px 10px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.own .hm-r:hover{border-color:#9CC6EC;background:#fff}
+.own .hm-r>svg{width:15px;height:15px;color:#8DA0B5;flex:none;margin-left:auto}
+.own .hm-n{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#E3EEFF;color:#2F6FE4;font:800 13px Inter,system-ui,sans-serif}
+.own .hm-n svg{width:16px;height:16px}
+.own .hm-r.bad{background:#FFF4F3;border-color:#F6D3CF}.own .hm-n.bad{background:#FCE3E0;color:#C0392B}
+.own .hm-rt{display:flex;flex-direction:column;min-width:0}
+.own .hm-rt b{font:600 13.5px Inter,system-ui,sans-serif;color:#13202F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.own .hm-rt small{font:500 12px Inter,system-ui,sans-serif;color:#6B7C8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.own .hm-r.bad .hm-rt b{color:#B0291C}
+.own .hm-e{display:flex;align-items:center;gap:8px;color:#12805A;font:600 13.5px Inter,system-ui,sans-serif;padding:4px 2px}.own .hm-e svg{width:16px;height:16px}
+.own .hm-ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.own .hm-p{position:relative;display:flex;align-items:center;gap:10px;min-width:0;border:1px solid #E6EEF6;border-top:3px solid var(--pc);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.own .hm-p:hover{border-color:#9CC6EC;border-top-color:var(--pc);box-shadow:0 4px 14px rgba(30,90,160,.08)}
+.own .hm-pi{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,#fff)}
+.own .hm-pi svg{width:19px;height:19px}
+.own .hm-pt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.own .hm-pt b{font:700 14px Inter,system-ui,sans-serif;color:#13202F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.own .hm-pt small{font:500 12px Inter,system-ui,sans-serif;color:#6B7C8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.own .hm-bar{display:block;height:5px;border-radius:3px;background:#EAF1F7;overflow:hidden;margin-top:4px}.own .hm-bar i{display:block;height:100%;border-radius:3px;background:var(--pc)}
+.own .hm-p>em{position:absolute;top:8px;right:10px;font:800 13px Manrope,Inter,sans-serif;font-style:normal;color:#13202F}
+.own .hm-p .hm-pt b{padding-right:38px}
+@media (max-width:1100px){.own .hm-ps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.own .hm-g{grid-template-columns:minmax(0,1fr)}.own .hm-head h1{font-size:20px}.own .hm-k{width:100%}.own .hm-k>span{flex:1;padding:6px 10px}}
+.own .hm-k b{white-space:nowrap}
+@media (max-width:480px){.own .hm-k>span{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:0}.own .hm-k>span svg{grid-row:span 2}.own .hm-k small{font-size:11.5px}.own .hm-pi{display:none}.own .hm-r{padding:6px 9px}.own .hm-g{gap:5px}.own .hm-p{padding:9px 10px}.own .hm-p .hm-pt b{padding-right:34px;font-size:13.5px}}
 </style>
 </body></html>
