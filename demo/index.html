@@ -6646,11 +6646,16 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   const dayT=p.step==="takip"&&p.day?`<span class="tk-day">${ic("r:takvim")}<span>${p.day}. gün / 15</span></span>`:"";
   const kpi=`<section class="tk-sum"><div class="tk-k">${tc("r:kontrol-listesi","#2F6FE4","Toplam iş",J.length)+tc("r:onayla","#12805A","Biten",dn)+tc("r:uygulama","#7B5CE0","Süren",go_)+tc("r:sorun-bildir",bd?"#C0392B":"#12805A","Geciken",bd,bd?"1 gün geride":"")+tc("r:takvim","#D9822B","Sırada",pl)}</div><div class="tk-pg"><span>Biten</span><b>%${pc}</b><div class="erp-pb"><i style="width:${pc}%"></i></div>${dayT}</div></section>`;
   const f=(window.__erpg||{})[S.pid]||"all";let g=-1;
-  const gs=[];h=h.replace(/<div class="gr (gg|gi2)">/g,(m,k)=>{if(k==="gg"){g++;gs.push(g)}const hid=f!=="all"&&String(g)!==f;return `<div class="gr ${k}" data-g="${g}"${hid?" hidden":""}>`});
+  /* grup satırı açılır/kapanır: varsayılan yalnız şimdiki grup(lar) açık (2026-12-06) */
+  const gIdx0=[...new Set(J.map(grpOf))];const gSt=gIdx0.map(G=>{const S2=J.filter(x=>grpOf(x)===G).map(x=>jobSt(p,x));const n=S2.filter(x=>x.done).length;return {n,m:S2.length,k:n===S2.length?"ok":S2.some(x=>!x.done&&x.k==="bad")?"bad":S2.some(x=>x.done||x.pc)?"go":"pl"}});
+  window.__tkop=window.__tkop||{};let op=window.__tkop[S.pid];if(!op){let a=gSt.map((x,k)=>x.k==="go"||x.k==="bad"?k:-1).filter(k=>k>=0);if(!a.length){const k0=gSt.findIndex(x=>x.k!=="ok");a=[k0>=0?k0:0]}op=window.__tkop[S.pid]=a.map(String)}
+  const isOp=k=>op.includes(String(k))||f===String(k);
+  const gs=[];h=h.replace(/<div class="gr (gg|gi2)">/g,(m,k)=>{if(k==="gg"){g++;gs.push(g)}const hid=f!=="all"&&String(g)!==f;const o=isOp(g);const GC=["#C0703A","#2F6FE4","#0E9AA7","#8A5CE0","#D6457A","#5B6B8C"];return `<div class="gr ${k}${k==="gg"?" tkg "+(gSt[g]?gSt[g].k:"pl")+(o?" op":""):o?"":" tkc"}" style="--gc:${GC[gIdx0[g]]||"#5F7088"}" data-g="${g}"${k==="gg"?` data-tkg="${g}" role="button" tabindex="0" aria-expanded="${o}"`:""}${hid?" hidden":""}>`});
+  h=h.replace(/(<div class="gr gg[^"]*" style="[^"]*" data-g="(\d+)"[^>]*>)<span class="gn"><b>([^<]*)<\/b><small>/g,(m,a,k,nm)=>`${a}<span class="gn"><b><i class="tkv"></i><i class="tkd"></i><span>${nm}</span></b><small>${gSt[k]?`<em class="tkn">${gSt[k].n}/${gSt[k].m}</em>`:""}`);
   const gIdx=[...new Set(J.map(grpOf))];
   const chips=/class="gnt"/.test(h)?`<div class="erp-chips"><button type="button" data-erpg="all" aria-pressed="${f==="all"}">Tümü</button>${gIdx.map((gi,k)=>`<button type="button" data-erpg="${k}" aria-pressed="${f===String(k)}">${ic(IG[gi][2])}<span>${IG[gi][0]}</span></button>`).join("")}</div>`:"";
   h=h.replace(/<div class="seg2" role="group">[\s\S]*?<\/div>/,m=>`<div class="erp-tb">${m}${chips}</div>`);
-  if(p.step==="takip"&&p.day)h=h.replace(/(<div class="gr gg"[^>]*>)/g,`$1<span class="gtd" style="grid-column:${p.day+1}"></span>`);
+  if(p.step==="takip"&&p.day)h=h.replace(/(<div class="gr gg[^"]*"[^>]*>)/g,`$1<span class="gtd" style="grid-column:${p.day+1}"></span>`);
   h=h.replace('<details class="card cc" data-ck="Bugün sizden beklenen"','<details class="card cc tk-today" data-ck="Bugün sizden beklenen"').replace('<details class="card cc" data-ck="İş takvimi"','<details class="card cc tk-gc" data-ck="İş takvimi"');
   return kpi+h};
 }
@@ -7665,7 +7670,7 @@ html.r15d .own details.tk-gc .gd.on{margin:0 1px}
 /* 4.1 gantt okunur v2 (2026-12-06): net çubuk renkleri, belirgin grup başlığı, sabit gün satırı, kompakt satırlar */
 html.r15d .own details.tk-gc{overflow:clip}
 html.r15d .own details.tk-gc .gwrap{padding:0}
-html.r15d .own details.tk-gc .gr{grid-template-columns:minmax(178px,1.7fr) repeat(15,minmax(0,1fr));min-height:30px;border-bottom:1px solid #EDF2F8}
+html.r15d .own details.tk-gc .gr{grid-template-columns:minmax(214px,2fr) repeat(15,minmax(0,1fr));min-height:30px;border-bottom:1px solid #EDF2F8}
 html.r15d .own details.tk-gc .gr .gn{padding:4px 8px 4px 14px}
 html.r15d .own details.tk-gc .gr .gn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:500;color:#1B2B40}
 html.r15d .own details.tk-gc .gr.gh{position:sticky;top:116px;z-index:4;min-height:30px;background:#fff;border-bottom:1px solid #D9E4F0;box-shadow:0 2px 4px rgba(19,32,47,.05)}
@@ -7691,11 +7696,53 @@ html.r15d .own details.tk-gc .glg i.pl{background:#C7D4E4;border:1px solid #9DB0
 html.r15d .own details.tk-gc .glg i.wt{background:#fff;border:1.5px solid #E58A00}
 html.r15d .own details.tk-gc .glg i.td{background:rgba(47,111,228,.10);border:1.5px dashed #2F6FE4}
 @media(max-width:640px){html.r15d .own details.tk-gc .gr.gh{position:static}html.r15d .own details.tk-gc .gr{grid-template-columns:150px repeat(15,minmax(0,1fr))}}
+
+/* 4.1 gantt v3 (2026-12-06): gruplar açılır/kapanır, ince çubuklar, kompakt satırlar */
+html.r15d .own details.tk-gc .gr{min-height:28px}
+html.r15d .own details.tk-gc .gr.gi2.tkc{display:none}
+html.r15d .own details.tk-gc .gr.gi2 .gn{padding-left:32px}
+html.r15d .own details.tk-gc .gr.gi2 .gn b{font-size:12px;color:#3B4C5F}
+html.r15d .own details.tk-gc .gr.gg{min-height:36px;background:#fff;border-top:1px solid #E3EAF2;cursor:pointer}
+html.r15d .own details.tk-gc .gr.gg:hover{background:#F6F9FD}
+html.r15d .own details.tk-gc .gr.gg.op{background:#F3F7FC}
+html.r15d .own details.tk-gc .gr.gg .gn{padding:3px 8px 3px 10px}
+html.r15d .own details.tk-gc .gr.gg .gn b{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px}
+html.r15d .own details.tk-gc .gr.gg .gn b>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+html.r15d .own details.tk-gc .gr.gg .gn small{padding-left:20px;font-size:10.5px;line-height:1.2}
+html.r15d .own .tkv{flex:none;width:14px;height:14px;display:inline-block;background:no-repeat center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F7088' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");transition:transform .15s}
+html.r15d .own .gr.gg.op .tkv{transform:rotate(90deg)}
+html.r15d .own .tkn{flex:none;font:600 10.5px Inter,system-ui,sans-serif;font-style:normal;color:#5F7088;background:#EEF2F7;border-radius:999px;padding:1px 6px}
+html.r15d .own details.tk-gc .gbg{height:10px;border-radius:5px;background:#C9D6E6}
+html.r15d .own details.tk-gc .gg.ok .gbg{background:#1E9E6A}
+html.r15d .own details.tk-gc .gg.go .gbg{background:#F2B705}
+html.r15d .own details.tk-gc .gg.bad .gbg{background:#D93A30}
+html.r15d .own details.tk-gc .gg.ok .tkn{background:#E3F4EC;color:#12805A}
+html.r15d .own details.tk-gc .gg.bad .tkn{background:#FBE7E5;color:#C0392B}
+html.r15d .own details.tk-gc .gb{height:14px;border-radius:7px;font-size:10px}
+html.r15d .own details.tk-gc .gb.pl{background:#DCE5F0;border:1px solid #B9C9DC}
+html.r15d .own details.tk-gc .gb.go,html.r15d .own details.tk-gc .gb.bad,html.r15d .own details.tk-gc .gb.ok,html.r15d .own details.tk-gc .gb.wt{height:16px;border-radius:8px}
+
+/* gantt v3 renkler: her grubun kendi rengi; planlı iş = grup renginin açık tonu */
+html.r15d .own .tkd{flex:none;width:9px;height:9px;border-radius:3px;background:var(--gc)}
+html.r15d .own details.tk-gc .gr.gg .gn small{display:flex;align-items:center;gap:5px;padding-left:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html.r15d .own details.tk-gc .gr.gg .gn small .tkn{padding:0 5px;font-size:10px}
+html.r15d .own details.tk-gc .gg.pl .gbg{background:color-mix(in srgb,var(--gc) 55%,#fff)}
+html.r15d .own details.tk-gc .gb.pl{background:color-mix(in srgb,var(--gc) 22%,#fff);border:1px solid color-mix(in srgb,var(--gc) 60%,#fff);color:var(--gc)}
+html.r15d .own details.tk-gc .gr.gi2 .gn{border-left:3px solid color-mix(in srgb,var(--gc) 55%,#fff);padding-left:29px}
+html.r15d .own details.tk-gc .gr.gg.op{background:color-mix(in srgb,var(--gc) 7%,#fff)}
+html.r15d .own details.tk-gc .glg i.pl{background:#E3E8F5;border:1px solid #A9B8D6}
 </style>
 <script>
 /* ERP görünümü: iş takvimi grup çipleri */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-erpg]");if(!b)return;e.preventDefault();e.stopPropagation();const f=b.dataset.erpg;const m=location.hash.match(/proje\/([^/]+)/);window.__erpg=window.__erpg||{};if(m)window.__erpg[m[1]]=f;
  b.parentElement.querySelectorAll("[data-erpg]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll(".gnt .gr[data-g]").forEach(r=>{r.hidden=f!=="all"&&r.dataset.g!==f})},true);
+</script>
+<script>
+/* 4.1 gantt: grup satırına dokununca işleri aç/kapat (yeniden çizmeden) */
+(function(){const tg=r=>{const k=r.dataset.tkg;const g=r.closest(".gnt");if(!g)return;const o=!r.classList.contains("op");r.classList.toggle("op",o);r.setAttribute("aria-expanded",String(o));g.querySelectorAll('.gr.gi2[data-g="'+k+'"]').forEach(x=>x.classList.toggle("tkc",!o));const m=location.hash.match(/proje\/([^/]+)/);if(m){window.__tkop=window.__tkop||{};const L=(window.__tkop[m[1]]||[]).filter(x=>x!==k);if(o)L.push(k);window.__tkop[m[1]]=L}};
+document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("[data-tkg]");if(r)tg(r)});
+window.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-erpg]");if(c&&c.dataset.erpg!=="all"){const r2=document.querySelector('.gnt [data-tkg="'+c.dataset.erpg+'"]');if(r2&&!r2.classList.contains("op"))tg(r2)}},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.tkg!=null){e.preventDefault();tg(e.target)}})})();
 </script>
 <style id="r15-devr-sol">
 /* Demoyu sıfırla + Rol: sol alta (2026-12-06) */
