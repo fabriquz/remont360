@@ -7528,4 +7528,10 @@ html.r15d .own .side.lp .brand{margin-top:-10px!important;height:61px;box-sizing
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-erpg]");if(!b)return;e.preventDefault();e.stopPropagation();const f=b.dataset.erpg;const m=location.hash.match(/proje\/([^/]+)/);window.__erpg=window.__erpg||{};if(m)window.__erpg[m[1]]=f;
  b.parentElement.querySelectorAll("[data-erpg]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll(".gnt .gr[data-g]").forEach(r=>{r.hidden=f!=="all"&&r.dataset.g!==f})},true);
 </script>
+<style id="r15-devr-sol">
+/* Demoyu sıfırla + Rol: sol alta (2026-12-06) */
+html .devr,html.r15d .devr{right:auto!important;left:max(12px,env(safe-area-inset-left,0px))!important;top:auto!important;bottom:calc(40px + env(safe-area-inset-bottom,0px))!important;align-items:flex-end!important}
+html .devr-pn,html.r15d .devr-pn{top:auto!important;bottom:calc(100% + 8px)!important;right:auto!important;left:0!important}
+@media (max-width:899px){html .devr,html.r15d .devr{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}}
+</style>
 </body></html>
