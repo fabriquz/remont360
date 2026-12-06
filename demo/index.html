@@ -3895,7 +3895,7 @@ const D={
 (window.R360_OWN_FX=window.R360_OWN_FX||[]).unshift([/^(\d+) iş bitti$/,(m,i)=>[`${m[1]} ta ish tugadi`,`Завершено работ: ${m[1]}`,`${m[1]} jobs done`][i]],[/^(\d+) \/ (\d+) imzalı$/,(m,i)=>[`${m[1]} / ${m[2]} imzolangan`,`${m[1]} / ${m[2]} подписано`,`${m[1]} / ${m[2]} signed`][i]],[/^ALINACAKLAR · (\d+) · (.+)$/,(m,i)=>[`XARIDLAR · ${m[1]} · ${m[2]}`,`ПОКУПКИ · ${m[1]} · ${m[2]}`,`TO BUY · ${m[1]} · ${m[2]}`][i]]);
 
 /* Proje özeti çevirileri */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
-"Proje özeti":["Loyiha xulosasi","Сводка проекта","Project summary"],"Şimdiki adım":["Hozirgi qadam","Текущий шаг","Current step"],"Devam et":["Davom etish","Продолжить","Continue"],"Proje tamamlandı":["Loyiha yakunlandi","Проект завершён","Project completed"]
+"Proje özeti":["Loyiha xulosasi","Сводка проекта","Project summary"],"Şimdiki adım":["Hozirgi qadam","Текущий шаг","Current step"],"Devam et":["Davom etish","Продолжить","Continue"],"Proje tamamlandı":["Loyiha yakunlandi","Проект завершён","Project completed"],"Sıradaki iş":["Navbatdagi ish","Следующее дело","Next task"],"Diğer bekleyenler":["Boshqa kutilayotganlar","Другие ожидающие","Other pending"],"Tamamlandı":["Yakunlandi","Завершено","Completed"]
 });
 if(window.R360_OWN_D)Object.assign(D,window.R360_OWN_D);
 const FX=window.R360_OWN_FX||[];
@@ -6625,20 +6625,19 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   const bk=`<section class="erp-c"><header>${ic("r:kontrol-listesi")}<b>Bekleyen işler</b><em>${rows.length}</em></header>${rows.length?`<div class="erp-qg">${rows.slice(0,MX).join("")}</div>${more>0?`<details class="erp-more"><summary>Tümünü gör (${rows.length})</summary><div class="erp-qg">${rows.slice(MX).join("")}</div></details>`:""}`:`<div class="erp-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`;
   const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header><div class="erp-ps">${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-p" style="--pc:${pcol(id)}" data-go="mulk" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small>${stepName(p)}</small><span class="erp-mb"><i style="width:${pc}%"></i></span></span><em>%${pc}</em></button>`}).join("")}</div></section>`;
   return `<div class="erp-pg-wrap">${head("r:ana-sayfa",`Merhaba, ${__FIRST()}`,"")}${kpi}${bk}${pj}</div>`};
- /* Proje özeti (2026-12-06): soldan ya da Ana sayfadan proje seçilince önce kısa özet açılır; adıma "Devam et" ya da üst menüyle geçilir. Mülk bilgileri altta aynen durur. */
+ /* Proje özeti v2 (2026-12-06, sade): en üstte tek mesaj "Sıradaki iş" + büyük Devam et, altında ince ilerleme çubuğu (gruplar zaten üst menüde); Mülk bilgileri ve Tapu ve yetki kartları kapalı tek "Mülk bilgileri" satırında (hiçbiri silinmedi). */
  {const VM=V.mulk;V.mulk=()=>{const h=VM();const p=P(),id=S.pid;const si=SK.indexOf(p.step);const pc=p.done?100:pct(p);
   const k0=p.done?"teslim":p.step;const T0=tabT(k0)||["","",""];const gi=GROUPS.findIndex(g=>g[2].includes(k0));const gc=gi>=0?GROUPS[gi][1]:"#2F6FE4";
   const ct=p.step==="takip"||p.done?"takip":p.step;
-  const now=`<div class="ps-now" style="--gc:${gc}"><span class="ps-ni">${ic(T0[2])}</span><span class="ps-nt"><small>${p.done?"Proje tamamlandı":"Şimdiki adım"}</small><b>${sNo(SNUM(k0),p.done?"ok":"now",gc)}<span>${p.done?"Teslim edildi":T0[1]}</span></b>${p.step==="takip"&&p.day&&!p.done?`<em>${p.day}. gün / 15</em>`:""}</span><button class="ps-go" ${gop(id,ct)}><span>${p.done?"Projeyi aç":"Devam et"}</span>${ic("chev")}</button></div>`;
-  const tiles=GROUPS.map(([g,c,L],k)=>{const ks=L.filter(x=>SK.includes(x)&&!skipStep(p,x));const dn=p.done?ks.length:ks.filter(x=>SK.indexOf(x)<si).length;const nw=!p.done&&ks.some(x=>SK.indexOf(x)===si);const st=ks.length&&dn===ks.length?"ok":nw?"now":"todo";
-   return `<div class="ps-g ${st}" style="--gc:${c}">${sNo(k+1,st,c)}<span class="ps-gi">${ic(GIC[g])}</span><span class="ps-gt"><b>${g}</b><small>${st==="ok"?"Bitti":st==="now"?"Şimdi":"Sırada"}</small></span><em>${dn} / ${ks.length}</em></div>`}).join("");
-  const rw=(a,i,t,n,cls="")=>`<button class="erp-q ${cls}" ${a}><span class="erp-qi">${ic(i)}</span><b>${t}</b>${n}</button>`;
   const lt=p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad";
-  const rows=(lt?[rw(gop(id,"takip"),"r:sorun-bildir",WG[p.late][0],`<span class="erp-pill bad">1 gün geride</span>`,"bad")]:[])
-   .concat(pending().filter(x=>x[2]===id).map(([n,t,q,tb])=>{const T1=tabT(tb);return rw(gop(id,tb),T1?T1[2]:"r:bildirim",t,n>1?`<span class="erp-pill">${n}</span>`:"")}));
-  const sec=`<section class="erp-c ps"><header>${ic("r:kontrol-listesi")}<b>Proje özeti</b></header><div class="ps-b">${now}${pbar(pc,"İlerleme")}<div class="ps-gs">${tiles}</div></div></section>`+
-   (rows.length?`<section class="erp-c ps-bk"><header>${ic("r:bildirim")}<b>Bekleyen işler</b><em>${rows.length}</em></header><div class="erp-qg">${rows.join("")}</div></section>`:"");
-  return h.replace(/^(<div class="mhead"[\s\S]*?<\/div><\/div>)/,(m)=>m+sec)}}
+  const its=(lt?[[1,WG[p.late][0],id,"takip","bad"]]:[]).concat(pending().filter(x=>x[2]===id));
+  const first=its[0];const msg=p.done?"Proje tamamlandı":first?first[1]:T0[1];const n=first&&first[0]>1?`<span class="ps2-n">${first[0]}</span>`:"";
+  const goT=first&&!p.done?first[3]:ct;
+  const hero=`<div class="ps2-top" style="--gc:${gc}"><span class="ps2-ic">${ic(T0[2])}</span><div class="ps2-tx"><small>${p.done?"Tamamlandı":"Sıradaki iş"}</small><h2${first&&first[4]?' class="bad"':""}><span>${msg}</span>${lt&&first[4]?`<span class="erp-pill bad">1 gün geride</span>`:n}</h2><p>${sNo(SNUM(k0),p.done?"ok":"now",gc)}<span>${T0[1]}</span></p></div><button class="ps-go" ${gop(id,goT)}><span>${p.done?"Projeyi aç":"Devam et"}</span>${ic("chev")}</button></div>`;
+  const more=its.slice(1).map(([c,t,q,tb,b])=>{const T1=tabT(tb);return `<button class="ps2-r${b?" bad":""}" ${gop(id,tb)}>${ic(T1?T1[2]:"r:bildirim")}<span>${t}</span>${c>1?`<em>${c}</em>`:""}${ic("chev")}</button>`}).join("");
+  const sec=`<section class="erp-c ps2">${hero}<div class="ps2-pr"><div class="erp-pb"><i style="width:${pc}%"></i></div><span class="ps2-pc">%${pc}</span></div>${more?`<div class="ps2-more"><small>Diğer bekleyenler</small>${more}</div>`:""}</section>`;
+  const m=h.match(/^<div class="mhead"[\s\S]*?<\/div><\/div>/);const sub=m?(m[0].match(/<p>([\s\S]*?)<\/p>/)||["",""])[1]:"";const rest=m?h.slice(m[0].length):h;
+  return sec+`<details class="ps2-info"><summary>${ic("r:bina")}<b>Mülk bilgileri</b><small>${sub}</small>${ic("chev")}</summary><div class="ps2-ib">${rest}</div></details>`}}
  /* İş takvimi: KPI + grup filtresi */
  const TK=T.takip;T.takip=p=>{let h=TK(p);if(!begun(p)||!/class="gnt"/.test(h)&&!/data-tkv/.test(h))return h;
   const J=JI(p);const st=J.map(gi=>jobSt(p,gi));const dn=st.filter(s=>s.done).length,bd=st.filter(s=>!s.done&&s.k==="bad").length,go_=st.filter(s=>!s.done&&s.k!=="bad"&&s.pc).length,pl=J.length-dn-bd-go_;const pc=J.length?Math.round(dn/J.length*100):0;
@@ -7539,6 +7538,47 @@ html.r15d .own .main{background:linear-gradient(180deg,#F4F8FC 0,#F8FBFE 260px)!
 html.r15d .own .phead.pcol{padding:4px 2px 10px!important}
 @media (max-width:900px){html.r15d .own .tnav .tnb{min-width:0;padding:0 11px!important}}
 html.r15d .own .side.lp .brand{margin-top:-10px!important;height:61px;box-sizing:border-box;padding:0 8px!important;display:flex;align-items:center;margin-bottom:8px}
+/* Proje özeti v2 (sade) */
+.ps2{margin:0 0 12px}
+.ps2-top{display:flex;align-items:center;gap:16px;padding:18px 18px 16px;background:color-mix(in srgb,var(--gc) 6%,#fff);border-bottom:1px solid #EEF2F7}
+.ps2-ic{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--gc);color:#fff}.ps2-ic svg{width:26px;height:26px}
+.ps2-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ps2-tx small{font:600 12.5px Inter,system-ui,sans-serif;color:#5F7088;text-transform:uppercase;letter-spacing:.05em}
+.ps2-tx h2{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 22px/1.25 Inter,system-ui,sans-serif;color:#13202F}
+.ps2-tx h2.bad{color:#C0392B}
+.ps2-n{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 8px;border-radius:13px;background:var(--gc);color:#fff;font:700 14px Inter,system-ui,sans-serif}
+.ps2-tx p{margin:0;display:flex;align-items:center;gap:7px;font:500 13.5px Inter,system-ui,sans-serif;color:#5F7088}
+.ps2-tx p .sno{flex:none;min-width:28px;height:20px;border-radius:6px;display:inline-grid;place-items:center;padding:0 5px;font:700 11.5px/1 Inter,system-ui,sans-serif;background:var(--gc);color:#fff;border:0}
+.ps2-tx p .sno.ok{background:#E8F7EF;color:#12805A}.ps2-tx p .sno svg{display:none}
+.ps2 .ps-go{height:46px;padding:0 24px;font-size:16px}
+.ps2-pr{display:flex;align-items:center;gap:14px;padding:12px 18px}
+.ps2-ss{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.ps2-s{display:inline-flex;align-items:center;gap:7px;flex:none;min-width:0}
+.ps2-s b{font:500 13.5px Inter,system-ui,sans-serif;color:#7A8A9C;white-space:nowrap}
+.ps2-s.ok b{color:#12805A}.ps2-s.now b{color:#13202F;font-weight:700}
+.ps2-s .sno{flex:none;min-width:22px;height:22px;border-radius:11px;display:inline-grid;place-items:center;font:600 12px/1 Inter,system-ui,sans-serif;border:1.5px solid #CBD6E2;background:#fff;color:#5F7088;padding:0 5px}
+.ps2-s .sno.ok{border-color:#9ED9BD;background:#E8F7EF;color:#12805A}.ps2-s .sno.ok svg{display:none}
+.ps2-s .sno.now{border-color:var(--gc);background:var(--gc);color:#fff}
+.ps2-ln{flex:1;min-width:12px;height:2px;border-radius:1px;background:#E3EAF2}
+.ps2-pc{flex:none;font:700 14px Inter,system-ui,sans-serif;color:#13202F}
+.ps2-more{display:flex;flex-direction:column;gap:6px;padding:0 18px 14px}
+.ps2-more>small{font:600 12px Inter,system-ui,sans-serif;color:#7A8A9C;text-transform:uppercase;letter-spacing:.05em}
+.ps2-r{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border:1px solid #E6EEF6;border-radius:8px;background:#F8FBFE;font:inherit;text-align:left;cursor:pointer;color:#13202F}
+.ps2-r:hover{border-color:#B9CFE6}.ps2-r>svg{width:16px;height:16px;color:#5F7088;flex:none}.ps2-r>svg:last-child{color:#AEBBC9}
+.ps2-r span{flex:1;font:600 14px Inter,system-ui,sans-serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps2-r em{font:600 12.5px Inter,system-ui,sans-serif;font-style:normal;padding:2px 9px;border-radius:999px;background:#fff;border:1px solid #E1E8F0}
+.ps2-r.bad{background:#FFF5F4;border-color:#F3CFCB}.ps2-r.bad span,.ps2-r.bad>svg:first-child{color:#C0392B}
+.ps2-info{background:#fff;border:1px solid #E3EAF2;border-radius:10px;overflow:hidden}
+.ps2-info>summary{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;list-style:none}
+.ps2-info>summary::-webkit-details-marker{display:none}
+.ps2-info>summary>svg{width:18px;height:18px;color:#5F7088;flex:none}
+.ps2-info>summary b{font:600 15px Inter,system-ui,sans-serif;color:#13202F}
+.ps2-info>summary small{flex:1;font:400 13.5px Inter,system-ui,sans-serif;color:#7A8A9C;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps2-info>summary>svg:last-child{transform:rotate(90deg);transition:transform .15s;color:#9AA8B8}
+.ps2-info[open]>summary>svg:last-child{transform:rotate(-90deg)}
+.ps2-ib{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+.ps2-ib>details.card:first-child>summary{display:none}.ps2-ib>details.card:first-child{border-top:0!important}
+@media (max-width:760px){.ps2-top{flex-wrap:wrap}.ps2 .ps-go{width:100%;justify-content:center}.ps2-ic{display:none}.ps2-tx h2{font-size:19px}}
 /* Proje özeti (2026-12-06) */
 .erp-c.ps{margin:0 0 12px}.erp-c.ps-bk{margin:0 0 12px}
 .ps-b{display:flex;flex-direction:column;gap:12px;padding:14px}
