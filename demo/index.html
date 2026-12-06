@@ -6595,11 +6595,11 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
 {const ED={home:"Sizden beklenen işler ve projelerinizin durumu.",yetki:"Tapu ya da noter onaylı vekâletname yükleyin, platform kontrol eder.",pm:"İşleri sahada kim takip edecek, seçin: siz, bir yakınınız ya da profesyonel.",plan:"Mimari planı ve odaların şimdiki fotoğraflarını yükleyin.",mimar:"Konsepti çizecek mimarı seçin.",konsept:"Mimarın tasarımını ve iş sırasını inceleyin, onaylayın.",isler:"Her iş grubu için bir uygulayıcı seçin, sepete ekleyin.",mobilya:"Odalarınız için mobilya ve dekorasyon ürünlerini seçin.",beyaz:"Buzdolabı, çamaşır makinesi gibi beyaz eşyaları seçin.",sepet:"Seçtiğiniz işler ve ürünler, fiyatlarıyla tek listede.",finans:"Paketi seçin. Para bankada görünmeden iş başlamaz.",sozlesme:"Her firmayla ayrı sözleşme: sonuna kadar okuyun, Didox ile imzalayın.",takip:"Hangi iş hangi gün, kim yapıyor. Geciken iş kırmızı görünür.",saha:"Sahadan günlük fotoğraf, canlı kamera ve görüntülü görüşme.",onay:"Biten işi onaylayın, ödeme bankadan gider. Değişiklik ve sorunlar da burada.",teslim:"Evinizi teslim alın, garanti belgelerini saklayın."};
  const kindI=p=>/Ofis/i.test(p.k)?"ofis":/Müstakil|Ev\b/i.test(p.k)?"ev":"daire";
  const tabT=k=>TABS.find(x=>x[0]===k)||null;
- const crumbs=()=>{const sep=`<i class="erp-bs">${ic("chev")}</i>`;const home=`<button class="erp-bi${S.r==="home"?" cur":""}" data-go="home">${ic("r:ana-sayfa")}<span>Ana sayfa</span></button>`;
-  if(S.r==="home")return home;
+ const crumbs=()=>{const sep=`<i class="erp-bs">${ic("chev")}</i>`;
+  if(S.r==="home")return "";
   if(S.r==="prop"||S.r==="mulk"){const p=P();const t=S.r==="prop"?tabT(S.tab):null;
-   return home+sep+`<button class="erp-bi${t?"":" cur"}" data-go="mulk" data-pid="${S.pid}">${ic("r:"+kindI(p))}<span>${esc(p.t)}</span></button>`+(t?sep+`<span class="erp-bi cur">${ic(t[2])}<span>${t[1]}</span></span>`:"")}
-  return home+sep+`<span class="erp-bi cur"><span>${title()}</span></span>`};
+   return `<button class="erp-bi${t?"":" cur"}" data-go="mulk" data-pid="${S.pid}">${ic("r:"+kindI(p))}<span>${esc(p.t)}</span></button>`+(t?sep+`<span class="erp-bi cur">${ic(t[2])}<span>${t[1]}</span></span>`:"")}
+  return `<span class="erp-bi cur"><span>${title()}</span></span>`};
  const HE=html;html=ov=>{let h=HE(ov);
   h=h.replace(/(<header class="top">[\s\S]*?)<h2>[\s\S]*?<\/h2>/,`$1<h2 class="erp-bc">${crumbs()}</h2><button class="erp-hb" data-go="destek">${ic("help")}<span>Yardım</span></button>`)
    .replace(/<summary class="av" title="Profil">([^<]*)<\/summary>/,(m,i)=>`<summary class="av erp-me" title="Profil"><span class="erp-avi">${i}</span><b>${esc(__FIRST())}</b>${ic("chev")}</summary>`)
@@ -7507,6 +7507,21 @@ details.erp-more[open]>summary{display:none}details.erp-more .erp-qg{padding-top
 @media (max-width:1100px){.erp-ps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.erp-qg{grid-template-columns:minmax(0,1fr)}.erp-q small{display:none}}
 @media (max-width:480px){.erp-ps{grid-template-columns:minmax(0,1fr)}}
+/* v3 (2026-12-06): üst kısım daha ferah, şeritler ayrı renkte, üst menü kutuları geniş */
+html.r15d .own .top{height:60px!important;background:#fff!important}
+html.r15d .own .tnav{height:62px!important;background:linear-gradient(180deg,#E6F1FC,#EDF5FD)!important;border-bottom:1px solid #D5E5F5!important;padding:0 18px!important;gap:8px!important}
+html.r15d .own .tnav .tnb{height:42px!important;padding:0 16px!important;background:#fff!important;border:1px solid #D8E6F3!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(30,90,160,.06)!important;min-width:150px;justify-content:flex-start}
+html.r15d .own .tnav .tnb:hover{border-color:#A9C9EA!important;background:#fff!important}
+html.r15d .own .tnav .tnb[aria-current="true"]{background:#2F64C8!important;border-color:#2F64C8!important;color:#fff!important;box-shadow:0 4px 10px rgba(47,100,200,.25)!important}
+html.r15d .own .tnav .tnb[aria-current="true"]>svg,html.r15d .own .tnav .tnb[aria-current="true"] .cv svg{color:#fff!important}
+html.r15d .own .tnav .tnb[aria-current="true"] .sno{border-color:#fff!important;background:#fff!important;color:#2F64C8!important}
+html.r15d .own .tnav .tnb[aria-current="true"] em.now{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:transparent!important}
+html.r15d .own .tnav .tnb .cv{margin-left:auto}
+html.r15d .own .main>.wrap{padding-top:22px!important}
+html.r15d .own .main{background:linear-gradient(180deg,#F4F8FC 0,#F8FBFE 260px)!important}
+html.r15d .own .phead.pcol{padding:4px 2px 10px!important}
+@media (max-width:900px){html.r15d .own .tnav .tnb{min-width:0;padding:0 11px!important}}
+html.r15d .own .side.lp .brand{margin-top:-10px!important;height:61px;box-sizing:border-box;padding:0 8px!important;display:flex;align-items:center;margin-bottom:8px}
 </style>
 <script>
 /* ERP görünümü: iş takvimi grup çipleri */
