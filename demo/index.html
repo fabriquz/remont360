@@ -6610,16 +6610,18 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
  const kc=(i,c,l,n,s,on)=>`<div class="erp-kc${on?" on":""}" style="--kc:${c}">${ic(i)}<span><small>${l}</small><b>${n}</b>${s?`<em>${s}</em>`:""}</span></div>`;
  const pbar=(pc,lbl)=>`<div class="erp-pg"><span>${lbl}</span><b>%${pc}</b><div class="erp-pb"><i style="width:${pc}%"></i></div></div>`;
  const head=(i,t,d,right="")=>`<div class="erp-h"><span class="erp-hi">${ic(i)}</span><div class="erp-ht"><h1>${t}</h1>${d?`<p class="erp-d">${d}</p>`:""}</div>${right?`<div class="erp-ha">${right}</div>`:""}</div>`;
- /* Ana sayfa */
+ /* Ana sayfa (sade): 4 sayı kartı, Bekleyen işler 2 sütun tek satır (ilk 6, gerisi "Tümünü gör"), geciken iş ilk kırmızı satır, küçük proje kartları */
  V.home=()=>{const L=Object.entries(PROPS);const pd=pending();const act=L.filter(([,p])=>!p.done).length;const inTk=L.filter(([,p])=>!p.done&&p.step==="takip").length;
   const lt=L.filter(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");
   const avg=L.length?Math.round(L.reduce((a,[,p])=>a+(p.done?100:pct(p)),0)/L.length):0;
-  const kpi=`<div class="erp-k">${kc("r:projeler","#2F6FE4","Aktif proje",act,`${L.length} mülk`,1)+kc("r:uygulama","#7B5CE0","Uygulamada",inTk,"işler sürüyor")+kc("r:sorun-bildir",lt.length?"#C0392B":"#12805A","Geciken",lt.length,lt.length?"1 gün geride":"Gecikme yok")+kc("r:kontrol-listesi","#D9822B","Bekleyen iş",pd.length,"sizden bekleniyor")+kc("r:bankada-para","#12805A","Bankada güvende",cur(inBank()),"iş bitince ödenir")}</div>`+pbar(avg,"Genel ilerleme");
-  const al=lt.length?`<section class="erp-c erp-al"><header>${ic("r:sorun-bildir")}<b>Gecikenler</b><em>${lt.length}</em><small>Gün geçti, iş bitmedi. Dokunun, iş takvimi açılır.</small></header>${lt.map(([id,p])=>`<button class="erp-r" ${gop(id,"takip")}><span class="erp-ri">${ic(IG[grpOf(p.late)][2])}</span><span class="erp-rt"><b>${WG[p.late][0]}</b><small><i class="bad">${p.day}. gün / 15</i> · ${esc(p.t)}</small></span><span class="erp-pill bad">1 gün geride</span></button>`).join("")}</section>`:"";
-  const rows=pd.map(([n,t,p,tb])=>{const T0=tabT(tb);return `<button class="erp-r" ${p?gop(p,tb):'data-sheet="notifs"'}><span class="erp-ri">${ic(T0?T0[2]:"r:bildirim")}</span><span class="erp-rt"><b>${t}</b><small>${p?esc(PROPS[p].t):"Tüm projeler"}${T0?` · ${T0[1]}`:""}</small></span><span class="erp-pill">${n}</span>${ic("chev")}</button>`}).join("");
-  const bk=`<section class="erp-c"><header>${ic("r:kontrol-listesi")}<b>Bekleyen işler</b><em>${pd.length}</em></header>${rows||`<div class="erp-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`;
-  const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header>${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-r erp-pr" style="--pc:${pcol(id)}" data-go="prop" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small>${stepName(p)}${p.step==="takip"&&p.day&&!p.done?` · ${p.day}. gün / 15`:""}</small><span class="erp-mb"><i style="width:${pc}%"></i></span></span><span class="erp-pc">%${pc}</span></button>`}).join("")}</section>`;
-  return `<div class="erp-pg-wrap">${head("r:ana-sayfa",`Merhaba, ${__FIRST()}`,ED.home)}${kpi}<div class="erp-2"><div class="erp-col">${al}${bk}</div><div class="erp-col">${pj}</div></div></div>`};
+  const kpi=`<div class="erp-k erp-k4">${kc("r:projeler","#2F6FE4","Aktif proje",act,"",1)+kc("r:uygulama","#7B5CE0","Uygulamada",inTk,"")+kc("r:sorun-bildir",lt.length?"#C0392B":"#12805A","Geciken",lt.length,"")+kc("r:bankada-para","#12805A","Bankada güvende",cur(inBank()),"")}</div>`+pbar(avg,"Genel ilerleme");
+  const rw=(a,i,t,s,n,cls="")=>`<button class="erp-q ${cls}" ${a}><span class="erp-qi">${ic(i)}</span><b>${t}</b><small>${s}</small>${n}</button>`;
+  const rows=lt.map(([id,p])=>rw(gop(id,"takip"),"r:sorun-bildir",WG[p.late][0],esc(p.t),`<span class="erp-pill bad">1 gün geride</span>`,"bad"))
+   .concat(pd.map(([n,t,p,tb])=>{const T0=tabT(tb);return rw(p?gop(p,tb):'data-sheet="notifs"',T0?T0[2]:"r:bildirim",t,p?esc(PROPS[p].t):"Tüm projeler",n>1?`<span class="erp-pill">${n}</span>`:"")}));
+  const MX=6;const more=rows.length-MX;
+  const bk=`<section class="erp-c"><header>${ic("r:kontrol-listesi")}<b>Bekleyen işler</b><em>${rows.length}</em></header>${rows.length?`<div class="erp-qg">${rows.slice(0,MX).join("")}</div>${more>0?`<details class="erp-more"><summary>Tümünü gör (${rows.length})</summary><div class="erp-qg">${rows.slice(MX).join("")}</div></details>`:""}`:`<div class="erp-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`;
+  const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header><div class="erp-ps">${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-p" style="--pc:${pcol(id)}" data-go="prop" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small>${stepName(p)}</small><span class="erp-mb"><i style="width:${pc}%"></i></span></span><em>%${pc}</em></button>`}).join("")}</div></section>`;
+  return `<div class="erp-pg-wrap">${head("r:ana-sayfa",`Merhaba, ${__FIRST()}`,"")}${kpi}${bk}${pj}</div>`};
  /* İş takvimi: KPI + grup filtresi */
  const TK=T.takip;T.takip=p=>{let h=TK(p);if(!begun(p)||!/class="gnt"/.test(h)&&!/data-tkv/.test(h))return h;
   const J=JI(p);const st=J.map(gi=>jobSt(p,gi));const dn=st.filter(s=>s.done).length,bd=st.filter(s=>!s.done&&s.k==="bad").length,go_=st.filter(s=>!s.done&&s.k!=="bad"&&s.pc).length,pl=J.length-dn-bd-go_;const pc=J.length?Math.round(dn/J.length*100):0;
@@ -7487,6 +7489,24 @@ html.r15d .own .uxi{width:32px!important;height:32px!important;border-radius:8px
 .erp-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.erp-chips::-webkit-scrollbar{display:none}
 .erp-c>header small{display:none}}
 html.r15d .own .phead h1.sth .sno.big{align-self:center}
+/* Ana sayfa sade (v2) */
+html.r15d .own .tnav:has(> .tgen:only-child){display:none!important}
+.erp-qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:10px 12px}
+.erp-q{display:flex;align-items:center;gap:9px;min-width:0;height:40px;padding:0 10px;border:1px solid #E6EEF6;border-radius:8px;background:#F8FBFE;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.erp-q:hover{border-color:#9CC6EC;background:#fff}
+.erp-qi{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:#fff;border:1px solid #E3EAF2;color:#3D5A80}.erp-qi svg{width:15px;height:15px}
+.erp-q b{font:600 13.5px Inter,system-ui,sans-serif;color:#13202F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.erp-q small{font:400 12.5px Inter,system-ui,sans-serif;color:#7A8A9C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.erp-q .erp-pill{padding:1px 8px;font-size:12px}
+.erp-q.bad{background:#FFF5F4;border-color:#F3CFCB}.erp-q.bad .erp-qi{color:#C0392B;border-color:#F3CFCB}.erp-q.bad b{color:#B0291C}
+details.erp-more{border-top:1px solid #EEF2F7}details.erp-more>summary{list-style:none;cursor:pointer;padding:8px 14px;font:600 13px Inter,system-ui,sans-serif;color:#2F6FE4}details.erp-more>summary::-webkit-details-marker{display:none}
+details.erp-more[open]>summary{display:none}details.erp-more .erp-qg{padding-top:0}
+.erp-ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px 12px}
+.erp-p{position:relative;display:flex;align-items:center;gap:10px;min-width:0;border:1px solid #E6EEF6;border-radius:9px;background:#fff;padding:9px 11px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.erp-p:hover{border-color:#9CC6EC}.erp-p>em{position:absolute;top:8px;right:10px;font:700 13px Inter,system-ui,sans-serif;font-style:normal;color:#13202F}.erp-p .erp-rt b{padding-right:36px;font-size:14px}.erp-p .erp-mb{max-width:none}
+@media (max-width:1100px){.erp-ps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.erp-qg{grid-template-columns:minmax(0,1fr)}.erp-q small{display:none}}
+@media (max-width:480px){.erp-ps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 /* ERP görünümü: iş takvimi grup çipleri */
