@@ -6641,12 +6641,16 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
  /* İş takvimi: KPI + grup filtresi */
  const TK=T.takip;T.takip=p=>{let h=TK(p);if(!begun(p)||!/class="gnt"/.test(h)&&!/data-tkv/.test(h))return h;
   const J=JI(p);const st=J.map(gi=>jobSt(p,gi));const dn=st.filter(s=>s.done).length,bd=st.filter(s=>!s.done&&s.k==="bad").length,go_=st.filter(s=>!s.done&&s.k!=="bad"&&s.pc).length,pl=J.length-dn-bd-go_;const pc=J.length?Math.round(dn/J.length*100):0;
-  const kpi=`<div class="erp-k">${kc("r:kontrol-listesi","#2F6FE4","Toplam iş",J.length,p.step==="takip"&&p.day?`${p.day}. gün / 15`:"",1)+kc("r:onayla","#12805A","Biten",dn,`%${pc} tamam`)+kc("r:uygulama","#7B5CE0","Süren",go_,"")+kc("r:sorun-bildir",bd?"#C0392B":"#12805A","Geciken",bd,bd?"1 gün geride":"Gecikme yok")+kc("r:takvim","#D9822B","Sırada",pl,"")}</div>`+pbar(pc,"Biten");
+  /* 2026-12-06 okunur görünüm: 5 sayı tek kartta (kesilmeden), altında ilerleme + gün; aynı bilgiler */
+  const tc=(i,c,l,n,sub)=>`<div class="tk-c" style="--kc:${c}"><span class="tk-n">${ic(i)}<b>${n}</b></span><small>${l}</small>${sub?`<em>${sub}</em>`:""}</div>`;
+  const dayT=p.step==="takip"&&p.day?`<span class="tk-day">${ic("r:takvim")}<span>${p.day}. gün / 15</span></span>`:"";
+  const kpi=`<section class="tk-sum"><div class="tk-k">${tc("r:kontrol-listesi","#2F6FE4","Toplam iş",J.length)+tc("r:onayla","#12805A","Biten",dn)+tc("r:uygulama","#7B5CE0","Süren",go_)+tc("r:sorun-bildir",bd?"#C0392B":"#12805A","Geciken",bd,bd?"1 gün geride":"")+tc("r:takvim","#D9822B","Sırada",pl)}</div><div class="tk-pg"><span>Biten</span><b>%${pc}</b><div class="erp-pb"><i style="width:${pc}%"></i></div>${dayT}</div></section>`;
   const f=(window.__erpg||{})[S.pid]||"all";let g=-1;
   const gs=[];h=h.replace(/<div class="gr (gg|gi2)">/g,(m,k)=>{if(k==="gg"){g++;gs.push(g)}const hid=f!=="all"&&String(g)!==f;return `<div class="gr ${k}" data-g="${g}"${hid?" hidden":""}>`});
   const gIdx=[...new Set(J.map(grpOf))];
   const chips=/class="gnt"/.test(h)?`<div class="erp-chips"><button type="button" data-erpg="all" aria-pressed="${f==="all"}">Tümü</button>${gIdx.map((gi,k)=>`<button type="button" data-erpg="${k}" aria-pressed="${f===String(k)}">${ic(IG[gi][2])}<span>${IG[gi][0]}</span></button>`).join("")}</div>`:"";
   h=h.replace(/<div class="seg2" role="group">[\s\S]*?<\/div>/,m=>`<div class="erp-tb">${m}${chips}</div>`);
+  h=h.replace('<details class="card cc" data-ck="Bugün sizden beklenen"','<details class="card cc tk-today" data-ck="Bugün sizden beklenen"').replace('<details class="card cc" data-ck="İş takvimi"','<details class="card cc tk-gc" data-ck="İş takvimi"');
   return kpi+h};
 }
 
@@ -7607,6 +7611,55 @@ html.r15d .own .side.lp .brand{margin-top:-10px!important;height:61px;box-sizing
 @media (max-width:900px){.ps-gs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ps-go,.ps-go span{color:#fff!important}
 @media (max-width:560px){.ps-now{flex-wrap:wrap}.ps-go{width:100%;justify-content:center}.ps-gi{display:none}.ps-g{padding:8px 9px;gap:7px}.ps-gt b{white-space:normal;line-height:1.2}}
+
+/* 4.1 İş takvimi okunur (2026-12-06): yalnız görünüm */
+.tk-sum{background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:10px 12px 10px;margin:0 0 10px}
+.tk-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tk-c{display:flex;flex-direction:column;gap:1px;padding:2px 10px;border-left:1px solid #EEF2F7;min-width:0}
+.tk-c:first-child{border-left:0;padding-left:2px}
+.tk-n{display:flex;align-items:center;gap:6px}
+.tk-n svg{width:16px;height:16px;flex:none;color:var(--kc)}
+.tk-n b{font:700 20px/1.15 Inter,system-ui,sans-serif;color:var(--kc)}
+.tk-c small{font:500 12px/1.25 Inter,system-ui,sans-serif;color:#5F7088}
+.tk-c em{font:600 11px/1.2 Inter,system-ui,sans-serif;font-style:normal;color:#C0392B}
+.tk-pg{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid #EEF2F7;font:500 12.5px Inter,system-ui,sans-serif;color:#5F7088}
+.tk-pg>b{font:700 12.5px Inter,system-ui,sans-serif;color:#13202F}
+.tk-day{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600;color:#2F6FE4;background:#EEF5FE;border-radius:999px;padding:3px 9px}
+.tk-day svg{width:13px;height:13px}
+/* Bugün sizden beklenen: ince, dikkat çeken tek kutu */
+details.tk-today{border:1px solid #F3D9A8!important;border-left:4px solid #E3A21A!important;background:#FFFBF2!important;border-radius:12px!important;margin:0 0 10px!important}
+details.tk-today>summary{padding:7px 12px!important;min-height:0!important}
+details.tk-today>summary .r15si{width:26px!important;height:26px!important}
+details.tk-today>summary b{font-size:13.5px!important}
+details.tk-today .row{padding:7px 12px!important;min-height:0!important;background:transparent!important;border-top:1px solid #F5E6C8!important}
+details.tk-today .row .t{font-size:13.5px;font-weight:600}
+details.tk-today .uxi{width:26px!important;height:26px!important}
+/* Takvim / Firmaya göre + grup çipleri: tek satır, çipler yana kayar */
+.erp-tb{flex-wrap:nowrap!important;gap:8px!important;margin:0 0 10px!important;min-width:0}
+.erp-tb .seg2{flex:none}
+.erp-tb .seg2 button{padding:6px 10px;font-size:12.5px}
+.erp-tb .erp-chips{flex:1 1 auto;min-width:0;width:auto!important;margin-left:0!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+.erp-tb .erp-chips button{height:30px;padding:0 10px;font-size:12.5px;flex:none}
+.erp-tb .erp-chips button svg{width:14px;height:14px}
+/* Gantt: 15 gün tek bakışta, yana kaydırma yok */
+html.r15d .own details.tk-gc .gwrap{overflow-x:visible}
+html.r15d .own details.tk-gc .gnt{min-width:0}
+html.r15d .own details.tk-gc .gr{grid-template-columns:minmax(150px,1.6fr) repeat(15,minmax(0,1fr));min-height:36px}
+html.r15d .own details.tk-gc .gr .gn{padding:5px 8px 5px 12px}
+html.r15d .own details.tk-gc .gr .gn b{white-space:normal;font-size:12.5px;line-height:1.25}
+html.r15d .own details.tk-gc .gr.gg{background:#F6F9FC}
+html.r15d .own details.tk-gc .gr.gg .gn b{font-weight:700}
+html.r15d .own details.tk-gc .gd{font-size:11px}
+html.r15d .own details.tk-gc .gd.on{margin:0 1px}
+/* İkiz: sahne ekrana sığar (lejant görünür), Son değişiklikler üstte küçük kutu */
+.own .r15i:not(.r15r)>.r15i-bg{top:116px;height:calc(100vh - 118px)}
+.own .r15i .r15v-log{top:62px;bottom:auto;left:auto;right:calc(min(560px,46%) + 18px);max-width:280px;padding:7px 10px;gap:3px;font-size:11.5px;background:rgba(255,255,255,.94)}
+.own .r15i .r15v-log b{font-size:10.5px}
+.own .r15i.poff .r15v-log{right:18px}
+/* dar panelde (İkiz) çipler kendi satırında, yana kayar */
+.r15i-pnl .erp-tb{flex-wrap:wrap!important}.r15i-pnl .erp-tb .erp-chips{flex:1 1 100%}
+@media(max-width:1000px){.own .r15i:not(.r15r)>.r15i-bg{top:52px;height:44vh}.own .r15i .r15v-log{display:none}}
+@media(max-width:640px){.erp-tb{flex-wrap:wrap!important}.erp-tb .erp-chips{flex:1 1 100%}html.r15d .own details.tk-gc .gwrap{overflow-x:auto}html.r15d .own details.tk-gc .gnt{min-width:600px}html.r15d .own details.tk-gc .gr{grid-template-columns:130px repeat(15,minmax(0,1fr))}.tk-k{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}.tk-n b{font-size:18px}.tk-c{padding:2px 7px}}
 </style>
 <script>
 /* ERP görünümü: iş takvimi grup çipleri */
