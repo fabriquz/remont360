@@ -2230,6 +2230,191 @@ return {gv,setGv,sw,map,ring,pin,twin,stage,JR,twinSVG,levels,DN,RN,dkey,C,planO
 
 </script>
 <script>
+/* ===== Proje bazlı tadilat (2026-12-06): özel yapı, toplu proje, anlaşmalı proje. Remont15 ekibi yürütür: talep → yerinde keşif → teklif → sözleşme → uygulama. Sıra esnek, her şey görüşerek ilerler. Ortak veri: mülk sahibi, yönetim ve partner ekranları ===== */
+window.R15OZ=(function(){
+const KEY="r15-ozel-v1";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const FAB='<path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M3 21h18"/><path d="M7 17h2M11 17h2M15 17h2"/>';
+const TY={ozel:["Özel yapı","Fabrika, depo, otel, okul gibi yapılar","fab"],toplu:["Toplu proje","Bir binada ya da sitede çok daire veya ofis","r:bina"],anl:["Anlaşmalı proje","Remont15 ile önceden anlaşılmış iş","r:didox-sozlesme"]};
+const YAPI={ozel:["Fabrika","Depo","Otel","Okul","Hastane","Diğer"],toplu:["Konut sitesi","Ofis binası","Diğer"],anl:["Konut sitesi","Ofis binası","Fabrika","Diğer"]};
+const REG=["Yunusobod","Chilonzor","Mirobod","Sergeli","Yashnobod","Diğer"];
+const ZAMAN=["En kısa sürede","Bu ay","Gelecek ay","Görüşerek belirleyelim"];
+const ST=[["Talep","r:gelen-kutusu"],["Keşif","r:mimari-plan"],["Teklif","r:teklif"],["Sözleşme","r:didox-sozlesme"],["Uygulama","r:uygulama"],["Teslim","r:teslim-garanti"]];
+const US={bitti:["Bitti","#12805A"],sur:["Sürüyor","#B7860B"],sec:["Seçildi","#D9822B"],sira:["Sırada","#C0392B"]};
+const mkU=(L)=>L.map(([b,k,no,tp,m2,s])=>({b,k,no,tp,m2,s}));
+function seed(){
+ const u2=[];["A","B"].forEach(b=>{for(let k=1;k<=6;k++)for(let j=1;j<=2;j++)u2.push({b,k,no:(k-1)*2+j,tp:j===1?"2+1":"3+1",m2:j===1?64:86,s:"sira"})});
+ const u3=mkU([["",1,1,"Ofis katı",420,"bitti"],["",2,2,"Ofis katı",420,"bitti"],["",3,3,"Ofis katı",420,"bitti"],["",4,4,"Ofis katı",420,"sur"],["",5,5,"Ofis katı",420,"sur"],["",6,6,"Ofis katı",420,"sec"],["",7,7,"Ofis katı",420,"sira"],["",8,8,"Ofis katı",420,"sira"]]);
+ return {v:1,seq:3,P:[
+  {id:"oz1",ty:"ozel",t:"Sergeli fabrika binası",sn:"Sergeli fabrika",yapi:"Fabrika",reg:"Sergeli",alan:"2.400 m²",is:"Üretim alanında zemin yenileme, idari katta ofis tadilatı, elektrik tesisatının yenilenmesi",zaman:"Görüşerek belirleyelim",files:["vaziyet-plani.pdf","mevcut-durum-fotograflari.zip"],st:1,kesif:{d:"9 Aralık · 10:00",who:"Remont15 keşif ekibi",note:""},teklif:[],sign:false,ox:false,shared:false,units:[],partners:[],
+   msgs:[{f:"m",t:"Fabrikamızın üretim alanı ve idari katı için tadilat düşünüyoruz.",d:"2 Aralık"},{f:"s",t:"Talep alındı",d:"2 Aralık"},{f:"r",t:"Merhaba, talebinizi aldık. Yerinde keşif için 9 Aralık saat 10:00 uygun mu?",d:"3 Aralık"},{f:"m",t:"Uygun. Güvenlik girişinde sizi karşılayacağız.",d:"3 Aralık"},{f:"s",t:"Keşif planlandı",d:"9 Aralık · 10:00"}]},
+  {id:"oz2",ty:"toplu",t:"Chilonzor konut sitesi",sn:"Chilonzor sitesi",yapi:"Konut sitesi",reg:"Chilonzor",alan:"A ve B blok",is:"Yeni yapı. 24 dairenin anahtar teslim iç tadilatı, iki tip plan (2+1 ve 3+1)",zaman:"Gelecek ay",files:["a-blok-plan.pdf","b-blok-plan.pdf"],st:2,kesif:{d:"26 Kasım · 11:00",who:"Remont15 keşif ekibi",note:"Yeni yapı, söküm yok. İki tip plan var, ıslak zeminler tüm dairelerde aynı. Malzeme tek paket olarak alınabilir."},
+   teklif:[{v:1,d:"28 Kasım",s:"Değişiklik istendi",n:"Tüm daireler için tek malzeme paketi",f:"teklif-v1.pdf"},{v:2,d:"4 Aralık",s:"Onayınızı bekliyor",n:"3+1 dairelerde mutfak dolabı ayrı kalem",f:"teklif-v2.pdf"}],sign:false,ox:false,shared:true,units:u2,
+   partners:[{n:"Serhat Karabatak İnşaat",d:"30 Kasım",f:"fiyat-teklifi.pdf"},{n:"Aziz Tesisat (örnek)",d:"1 Aralık",f:"fiyat-teklifi.pdf"},{n:"Aysel İnşaat",d:"1 Aralık",f:"fiyat-teklifi.pdf"}],
+   msgs:[{f:"s",t:"Talep alındı",d:"24 Kasım"},{f:"s",t:"Keşif yapıldı",d:"26 Kasım · 11:00"},{f:"r",t:"Keşif notlarını ve ilk teklifi ekledik.",d:"28 Kasım",k:"teklif",v:1},{f:"m",t:"3+1 dairelerde mutfak dolabını ayrı görmek istiyoruz.",d:"29 Kasım"},{f:"r",t:"Teklifi buna göre yeniledik.",d:"4 Aralık",k:"teklif",v:2}]},
+  {id:"oz3",ty:"anl",t:"Mirobod ofis binası",sn:"Mirobod ofis",yapi:"Ofis binası",reg:"Mirobod",alan:"8 kat",is:"Anlaşmaya göre 8 ofis katının iç tadilatı, kat kat teslim",zaman:"En kısa sürede",files:["anlasma-ozeti.pdf","kat-planlari.pdf"],st:4,kesif:{d:"18 Kasım · 09:30",who:"Remont15 keşif ekibi",note:"Katlar aynı plan. Çalışma mesai dışında, kat kat yapılacak."},teklif:[],sign:true,ox:true,shared:false,units:u3,partners:[],
+   msgs:[{f:"s",t:"Anlaşmalı proje açıldı",d:"15 Kasım"},{f:"s",t:"Keşif yapıldı",d:"18 Kasım · 09:30"},{f:"s",t:"Sözleşmeler Didox ile imzalandı",d:"20 Kasım"},{f:"r",t:"3. kat teslim edildi, fotoğraflar raporda.",d:"5 Aralık"},{f:"m",t:"Teşekkürler, 4. kat için sabah toplantı yapabilir miyiz?",d:"5 Aralık"},{f:"r",t:"Elbette, yarın 09:00 binada olacağız.",d:"5 Aralık"}]}
+ ]}}
+let D;try{D=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){D=null}
+if(!D||D.v!==1)D=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const get=id=>D.P.find(p=>p.id===id)||D.P[0];
+const all=()=>D.P;
+const skip=(p,i)=>p.ty==="anl"&&i===2;
+const stName=p=>ST[Math.min(p.st,5)][0];
+const uCount=p=>{const c={bitti:0,sur:0,sec:0,sira:0};p.units.forEach(u=>c[u.s]++);return c};
+const now=()=>"Bugün";
+/* ---------- işlemler ---------- */
+const A={
+ send(id,f,t){const p=get(id);if(!t)return;p.msgs.push({f,t,d:now()});save()},
+ file(id,f,name){const p=get(id);p.msgs.push({f,t:name,d:now(),k:"dosya"});save()},
+ approve(id){const p=get(id);const v=p.teklif[p.teklif.length-1];if(v)v.s="Onaylandı";p.st=3;p.msgs.push({f:"s",t:"Teklif onaylandı",d:now()});p.msgs.push({f:"r",t:"Teşekkürler. Sözleşmeleri Didox ile imzaya açtık.",d:now()});save()},
+ change(id,t){const p=get(id);const v=p.teklif[p.teklif.length-1];if(v)v.s="Değişiklik istendi";p.msgs.push({f:"m",t:t||"Teklifte değişiklik istiyorum.",d:now()});save()},
+ sign(id){const p=get(id);p.sign=true;p.st=4;p.msgs.push({f:"s",t:"Sözleşmeler Didox ile imzalandı",d:now()});p.msgs.push({f:"s",t:"Para bankada görününce iş başlar",d:now()});save()},
+ kesifSet(id,d){const p=get(id);p.kesif.d=d;p.st=Math.max(p.st,1);p.msgs.push({f:"s",t:"Keşif planlandı",d});save()},
+ kesifDone(id,n){const p=get(id);p.kesif.note=n||p.kesif.note||"Keşif yapıldı.";p.st=p.ty==="anl"?3:2;p.msgs.push({f:"s",t:"Keşif yapıldı",d:now()});save()},
+ offer(id,n){const p=get(id);p.teklif.forEach(v=>{if(v.s==="Onayınızı bekliyor")v.s="Yenilendi"});const v=p.teklif.length+1;p.teklif.push({v,d:now(),s:"Onayınızı bekliyor",n:n||"",f:"teklif-v"+v+".pdf"});p.st=2;p.msgs.push({f:"r",t:n||"Teklif hazır.",d:now(),k:"teklif",v});save()},
+ ox(id){const p=get(id);p.ox=!p.ox;p.msgs.push({f:"s",t:p.ox?"Özel ekran açıldı":"Özel ekran kapatıldı",d:now()});save()},
+ share(id){const p=get(id);p.shared=true;p.msgs.push({f:"s",t:"Partnerlerden fiyat istendi",d:now()});save()},
+ pprice(id,n,note){const p=get(id);p.partners=p.partners.filter(x=>x.n!==n);p.partners.push({n,d:now(),f:"fiyat-teklifi.pdf",note:note||""});save()},
+ unit(id,i){const p=get(id);const o=["sira","sec","sur","bitti"];const u=p.units[i];if(!u)return;u.s=o[(o.indexOf(u.s)+1)%4];save()},
+ create(f){const id="oz"+(++D.seq);const nm=(f.t||"").trim()||(f.yapi||TY[f.ty][0])+" · "+(f.reg||"");
+  const units=[];if(f.ty!=="ozel"){const n=Math.max(0,Math.min(60,parseInt(f.n)||0));for(let i=1;i<=n;i++)units.push({b:"",k:0,no:i,tp:f.yapi==="Ofis binası"?"Ofis":"Daire",m2:0,s:"sira"})}
+  D.P.unshift({id,ty:f.ty,t:nm,sn:nm.slice(0,22),yapi:f.yapi||"Diğer",reg:f.reg||"",alan:f.alan||"",is:f.is||"",zaman:f.zaman||ZAMAN[3],files:f.files||[],st:0,kesif:{d:"",who:"Remont15 keşif ekibi",note:""},teklif:[],sign:false,ox:false,shared:false,units,partners:[],
+   msgs:[{f:"s",t:f.ty==="anl"?"Anlaşmalı proje talebi alındı":"Talep alındı",d:now()},{f:"r",t:"Merhaba, talebinizi aldık. Yerinde keşif için sizi arayıp gün belirleyeceğiz.",d:now()}]});save();return id},
+ reset(){D=seed();save()}
+};
+/* ---------- çizim ---------- */
+function R(ic,me){ /* me: "m" (mülk sahibi) | "r" (Remont15 yönetim) | "p" (partner) */
+ const I=k=>k==="fab"?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FAB}</svg>`:ic(k);
+ const tyI=p=>TY[p.ty][2];
+ const pill=(t,c)=>`<span class="erp-pill oz-pl" style="--oc:${c||"#3B4C5F"}"><span>${t}</span></span>`;
+ const stPill=p=>pill(stName(p),p.st>=4?"#12805A":p.st>=2?"#2F64C8":"#D9822B");
+ const head=(p,ttl,sub,right)=>`<div class="erp-h oz-h"><span class="erp-hi">${I(p?tyI(p):"fab")}</span><div class="erp-ht"><h1>${esc(ttl)}</h1><p class="erp-d">${sub}</p></div>${right||""}<span class="oz-tag">ÖRNEK VERİ</span></div>`;
+ const kc=(i,c,l,n,on)=>`<div class="erp-kc${on?" on":""}" style="--kc:${c}">${I(i)}<span><small>${l}</small><b>${n}</b></span></div>`;
+ const kv=(k,v)=>v?`<div class="oz-kv"><span>${k}</span><b>${v}</b></div>`:"";
+ const fileR=(n,a="")=>`<div class="oz-file"${a}>${I("r:belgeler")}<span>${esc(n)}</span></div>`;
+ const box=(i,t,sub,body,cls="")=>`<section class="erp-c oz-c ${cls}"><header>${I(i)}<b>${t}</b>${sub?`<small>${sub}</small>`:""}</header><div class="oz-b">${body}</div></section>`;
+ /* görüşme */
+ const who=f=>f==="s"?"":f===me?"Siz":f==="r"?"Remont15":"Müşteri";
+ const msg=(p,m)=>{if(m.f==="s")return `<div class="oz-sys">${I("r:onayla")}<span>${esc(m.t)}</span><em>${esc(m.d)}</em></div>`;
+  const mine=m.f===me;const body=m.k==="teklif"?`<span>${esc(m.t)}</span><div class="oz-att">${I("r:teklif")}<span><b>Teklif v${m.v}</b><small>teklif-v${m.v}.pdf</small></span></div>`:m.k==="dosya"?`<div class="oz-att">${I("r:belgeler")}<span><b>${esc(m.t)}</b><small>Dosya</small></span></div>`:`<span>${esc(m.t)}</span>`;
+  return `<div class="oz-m${mine?" me":""}"><div class="oz-mh"><b>${who(m.f)}</b><em>${esc(m.d)}</em></div><div class="oz-bb">${body}</div></div>`};
+ const chat=(p,call)=>`<section class="erp-c oz-chat"><header>${I("r:mesaj")}<b>Görüşme</b><small>${me==="m"?"Remont15 proje ekibi":"Müşteri ile"}</small>${call?`<span class="oz-hr">${call}</span>`:""}</header>
+  <div class="oz-msgs" id="ozbox">${p.msgs.map(m=>msg(p,m)).join("")}</div>
+  <div class="oz-in"><label class="oz-up" title="Dosya ekle" aria-label="Dosya ekle">${I("r:yukle")}<input type="file" data-ozfile="${p.id}" hidden></label><input id="ozin" data-ozid="${p.id}" placeholder="Mesaj yazın…" autocomplete="off"><button class="oz-btn pri" data-ozact="send" data-id="${p.id}">${I("r:gonder")}<span>Gönder</span></button></div></section>`;
+ /* süreç */
+ const flow=p=>box("r:kontrol-listesi","Süreç","",`<div class="oz-fl">${ST.map(([n,i],k)=>{const sk=skip(p,k);const c=sk?"skip":k<p.st?"ok":k===p.st?"now":"todo";return `<div class="oz-fs ${c}"><i>${c==="ok"?I("r:onayla"):k+1}</i><span>${n}</span>${sk?"<em>Atlandı</em>":c==="now"?"<em>Şimdi</em>":""}</div>`}).join("")}</div><p class="oz-note">${I("r:bilgi")}<span>Sıra esnek: her adım Remont15 ekibiyle konuşarak ilerler.</span></p>`);
+ /* birimler */
+ const unitsBox=(p,edit)=>{if(!p.units.length)return "";const c=uCount(p);const f=(window.__ozuf||{})[p.id]||"all";const open=(window.__ozuo||{})[p.id];
+  const L=p.units.map((u,i)=>({u,i})).filter(x=>f==="all"||x.u.s===f);const show=open?L:L.slice(0,8);
+  const lbl=u=>u.b?`<b>${u.b}-${u.no}</b>`:u.k?`<b><span>Kat</span> ${u.k}</b>`:`<b><span>${esc(u.tp)}</span> ${u.no}</b>`;
+  const sub=u=>[u.b&&u.k?`<span>Kat</span> ${u.k}`:"",u.tp&&(u.b||u.k)?esc(u.tp):"",u.m2?u.m2+" m²":""].filter(Boolean).join(" · ");
+  return `<section class="erp-c oz-units"><header>${I(p.ty==="ozel"?"fab":"r:bina")}<b>Birimler</b><em>${p.units.length}</em><span class="oz-hr erp-chips">${[["all","Tümü"],...Object.entries(US).filter(([k])=>c[k]).map(([k,v])=>[k,v[0]])].map(([k,t])=>`<button type="button" data-ozuf="${k}" data-id="${p.id}" aria-pressed="${f===k}">${k!=="all"?`<i class="oz-dot" style="background:${US[k][1]}"></i>`:""}<span>${t}</span>${k!=="all"?` ${c[k]}`:""}</button>`).join("")}</span></header>
+  <div class="oz-ug">${show.map(({u,i})=>`<${edit?"button":"div"} class="oz-u" style="--uc:${US[u.s][1]}"${edit?` data-ozact="unit" data-id="${p.id}" data-i="${i}" title="Durumu değiştir"`:""}><span class="oz-ui">${I(u.tp==="Ofis katı"||u.tp==="Ofis"?"r:ofis":"r:daire")}</span><span class="oz-ut">${lbl(u)}<small>${sub(u)||"&nbsp;"}</small></span><span class="oz-us">${US[u.s][0]}</span></${edit?"button":"div"}>`).join("")||`<div class="oz-empty">Bu durumda birim yok.</div>`}</div>
+  ${L.length>8?`<button class="oz-more" data-ozact="umore" data-id="${p.id}">${open?"Daha az göster":`Tümünü gör (${L.length})`}</button>`:""}</section>`};
+ const unitKpi=p=>{if(!p.units.length)return "";const c=uCount(p);const pc=Math.round(c.bitti/p.units.length*100);
+  return `<div class="erp-k oz-k">${kc(p.ty==="ozel"?"fab":"r:bina","#2F6FE4","Toplam birim",p.units.length,1)+kc("r:onayla",US.bitti[1],"Bitti",c.bitti)+kc("r:uygulama",US.sur[1],"Sürüyor",c.sur)+kc("r:isler-partnerler",US.sec[1],"Seçildi",c.sec)+kc("r:takvim",US.sira[1],"Sırada",c.sira)}</div><div class="erp-pg"><span>Biten</span><b>%${pc}</b><div class="erp-pb"><i style="width:${pc}%"></i></div></div>`};
+ /* kartlar */
+ const talep=p=>box("r:gelen-kutusu","Talep bilgileri","",kv("Proje türü",TY[p.ty][0])+kv("Yapı",esc(p.yapi))+kv("Bölge",esc(p.reg))+kv("Alan",esc(p.alan))+kv("Başlangıç",esc(p.zaman))+(p.is?`<p class="oz-txt">${esc(p.is)}</p>`:"")+p.files.map(f=>fileR(f)).join(""),"oz-fold");
+ const kesif=p=>box("r:mimari-plan","Yerinde keşif",p.kesif.d?esc(p.kesif.d):"",p.kesif.d?kv("Kim",p.kesif.who)+(p.kesif.note?`<p class="oz-txt">${esc(p.kesif.note)}</p>`:`<p class="oz-mut">Keşiften sonra notlar burada görünür.</p>`):`<p class="oz-mut">Remont15 sizi arayıp keşif günü belirleyecek.</p>`);
+ const teklif=p=>p.ty==="anl"?box("r:teklif","Teklif","",`<p class="oz-mut">Anlaşmalı projede teklif adımı yok.</p>`):box("r:teklif","Teklif",p.teklif.length?`v${p.teklif.length}`:"",p.teklif.length?p.teklif.slice().reverse().map(v=>`<div class="oz-v"><span class="oz-vi">v${v.v}</span><span class="oz-vt"><b>teklif-v${v.v}.pdf</b><small>${esc(v.d)}${v.n?` · ${esc(v.n)}`:""}</small></span>${pill(v.s,v.s==="Onaylandı"?"#12805A":v.s==="Onayınızı bekliyor"?"#2F64C8":"#7A8A9C")}</div>`).join(""):`<p class="oz-mut">Keşiften sonra Remont15 teklif hazırlar.</p>`);
+ const soz=p=>box("r:didox-sozlesme","Sözleşme ve banka","",kv("Didox",p.sign?"İmzalandı":"İmza bekliyor")+kv("Banka",p.st>=4?"Bankada güvende":"Sözleşmeden sonra")+`<p class="oz-mut">Para bankada görünmeden iş başlamaz.</p>`);
+ const oxBox=p=>p.ox?box("r:yildiz","Özel ekran","",`<p class="oz-txt">Bu proje için Remont15 size özel bir ekran açtı.</p>`+kv("Proje sorumlusu","Remont15 proje ekibi")+fileR("haftalik-durum-raporu.pdf"),"oz-oxc"):"";
+ return {I,pill,stPill,head,kc,kv,box,chat,flow,unitsBox,unitKpi,talep,kesif,teklif,soz,oxBox,fileR,tyI};
+}
+/* mülk sahibi: proje sayfası */
+function ownerPage(id,ic){const p=get(id);const H=R(ic,"m");
+ const ox=p.ox?`<span class="erp-pill oz-ox">${H.I("r:yildiz")}<span>Özel ekran</span></span>`:"";
+ const call=`<button class="oz-btn" data-sheet="call" data-v="Remont15 proje ekibi" data-video="1">${H.I("r:goruntulu-gorusme")}<span>Görüntülü görüşme</span></button>`;
+ let nx;const last=p.teklif[p.teklif.length-1];
+ if(p.st===0)nx=[`Remont15 sizi arayacak`,`Yerinde keşif günü birlikte belirlenir.`,""];
+ else if(p.st===1)nx=[`Keşif: ${p.kesif.d}`,`Remont15 keşif ekibi yerinde inceleme yapacak.`,""];
+ else if(p.st===2&&last&&last.s==="Onayınızı bekliyor")nx=[`Teklif v${last.v} onayınızı bekliyor`,`İnceleyin, onaylayın ya da değişiklik isteyin.`,`<button class="oz-btn pri" data-ozact="approve" data-id="${p.id}">${H.I("r:onayla")}<span>Teklifi onayla</span></button><button class="oz-btn" data-ozact="change" data-id="${p.id}">${H.I("r:degisiklik")}<span>Değişiklik iste</span></button>`];
+ else if(p.st===2)nx=[`Teklif hazırlanıyor`,`Remont15 isteğinize göre teklifi yeniliyor.`,""];
+ else if(p.st===3)nx=[`Sözleşmeyi imzalayın`,`Her firmayla ayrı sözleşme, Didox ile e-imza.`,`<button class="oz-btn pri" data-ozact="sign" data-id="${p.id}">${H.I("r:didox-sozlesme")}<span>Didox ile imzala</span></button>`];
+ else if(p.st===4)nx=[`Uygulama sürüyor`,p.units.length?`Birimler aşağıda, durumları renkli.`:`Gelişmeleri görüşmede paylaşıyoruz.`,""];
+ else nx=[`Teslim edildi`,`Garanti belgeleri Belgelerim'de.`,""];
+ const next=`<section class="erp-c oz-next"><header>${H.I("r:bugun")}<b>Sıradaki</b></header><div class="oz-b"><b class="oz-nt">${esc(nx[0])}</b><p class="oz-mut">${nx[1]}</p>${nx[2]?`<div class="oz-acts">${nx[2]}</div>`:""}</div></section>`;
+ return `<div class="erp-pg-wrap oz-pg">${H.head(p,p.t,`<span>${TY[p.ty][0]}</span> · <span>${esc(p.yapi)}</span> · <span>${esc(p.reg)}</span>`,ox+H.stPill(p))}${p.st>=4?H.unitKpi(p):""}
+ <div class="erp-2"><div class="erp-col">${H.chat(p,call)}${H.unitsBox(p,false)}</div><div class="erp-col">${next}${H.oxBox(p)}${H.flow(p)}${H.talep(p)}${H.kesif(p)}${H.teklif(p)}${p.st>=3?H.soz(p):""}</div></div></div>`}
+/* mülk sahibi: yeni talep */
+function ownerForm(f,ic){const H=R(ic,"m");f.ty=f.ty||"ozel";
+ const tyC=Object.entries(TY).map(([k,[t,s,i]])=>`<button type="button" class="oz-ty" data-ozf="ty" data-v="${k}" aria-pressed="${f.ty===k}"><span class="oz-tyi">${H.I(i)}</span><b>${t}</b><small>${s}</small></button>`).join("");
+ const ch=(key,L,cur)=>`<div class="oz-chs">${L.map(v=>`<button type="button" class="oz-ch" data-ozf="${key}" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(v)}</button>`).join("")}</div>`;
+ const fld=(lbl,inner)=>`<label class="oz-fld"><span>${lbl}</span>${inner}</label>`;
+ return `<div class="erp-pg-wrap oz-pg oz-form">${H.head(null,"Proje bazlı tadilat","Standart akışa uymayan büyük ve özel işler. Remont15 ekibi doğrudan devreye girer.","")}
+ <section class="erp-c"><header>${H.I("r:soru")}<b>Ne tür bir proje?</b></header><div class="oz-b"><div class="oz-tys">${tyC}</div></div></section>
+ <section class="erp-c"><header>${H.I(TY[f.ty][2])}<b>Yapı</b></header><div class="oz-b">${ch("yapi",YAPI[f.ty],f.yapi)}
+  <div class="oz-row">${fld("Proje adı",`<input data-ozi="t" value="${esc(f.t||"")}" placeholder="Örn. Sergeli fabrika binası">`)}${f.ty!=="ozel"?fld(f.ty==="toplu"?"Kaç birim?":"Kaç birim? (varsa)",`<input data-ozi="n" inputmode="numeric" value="${esc(f.n||"")}" placeholder="Örn. 24">`):""}</div></div></section>
+ <section class="erp-c"><header>${H.I("r:konum")}<b>Nerede, ne büyüklükte?</b></header><div class="oz-b">${ch("reg",REG,f.reg)}<div class="oz-row">${fld("Alan",`<input data-ozi="alan" value="${esc(f.alan||"")}" placeholder="Örn. 2.400 m² ya da 2 blok">`)}</div></div></section>
+ <section class="erp-c"><header>${H.I("r:kontrol-listesi")}<b>Ne yapılacak?</b></header><div class="oz-b"><textarea data-ozi="is" rows="3" placeholder="Kısaca yazın. Ayrıntıyı keşifte ve görüşmede konuşuruz.">${esc(f.is||"")}</textarea>
+  <label class="oz-upl">${H.I("r:yukle")}<span>Plan, fotoğraf ya da belge ekle</span><input type="file" data-ozfup="1" multiple hidden></label>${(f.files||[]).map(x=>H.fileR(x)).join("")}
+  <div class="oz-lbl">Ne zaman başlansın?</div>${ch("zaman",ZAMAN,f.zaman)}</div></section>
+ <div class="oz-acts oz-send"><button class="oz-btn pri big" data-ozact="create">${H.I("r:gonder")}<span>Talebi gönder</span></button><button class="oz-btn" data-ozact="fill">${H.I("r:onayla")}<span>Örnek bilgilerle doldur (demo)</span></button></div>
+ <p class="oz-note">${H.I("r:bilgi")}<span>Talebinizden sonra Remont15 sizi arar, yerinde keşif yapılır.</span></p></div>`}
+/* yönetim: liste + proje */
+function mgmtList(ic){const H=R(ic,"r");const L=all();const n=k=>L.filter(k).length;
+ return `<div class="erp-pg-wrap oz-pg">${H.head(null,"Proje bazlı tadilat","Gelen talepler, keşif, teklif ve görüşmeler. Remont15 ekibi yürütür.","")}
+ <div class="erp-k erp-k4">${H.kc("r:gelen-kutusu","#2F6FE4","Toplam talep",L.length,1)+H.kc("r:mimari-plan","#D9822B","Keşif",n(p=>p.st<=1))+H.kc("r:teklif","#7B5CE0","Teklif ve sözleşme",n(p=>p.st===2||p.st===3))+H.kc("r:uygulama","#12805A","Uygulamada",n(p=>p.st>=4))}</div>
+ <section class="erp-c"><header>${H.I("r:gelen-kutusu")}<b>Talepler</b><em>${L.length}</em></header>${L.map(p=>`<button class="erp-r" data-ozmg="${p.id}"><span class="erp-ri">${H.I(H.tyI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small><span>${TY[p.ty][0]}</span> · <span>${esc(p.yapi)}</span> · <span>${esc(p.reg)}</span>${p.units.length?` · ${p.units.length} <span>birim</span>`:""}</small></span>${p.ox?`<span class="erp-pill oz-ox">${H.I("r:yildiz")}<span>Özel ekran</span></span>`:""}${H.stPill(p)}${H.I("chev")}</button>`).join("")}</section></div>`}
+function mgmtPage(id,ic){const p=get(id);const H=R(ic,"r");
+ const acts=[];const last=p.teklif[p.teklif.length-1];
+ if(p.st<=1)acts.push(`<div class="oz-lbl">Keşif günü</div><div class="oz-row"><input id="ozkd" value="${esc(p.kesif.d||"")}" placeholder="Örn. 12 Aralık · 10:00"><button class="oz-btn" data-ozact="kset" data-id="${p.id}">${H.I("r:takvim")}<span>Kaydet</span></button></div>`);
+ if(p.st===1)acts.push(`<div class="oz-lbl">Keşif notu</div><textarea id="ozkn" rows="2" placeholder="Yerinde ne gördünüz?">${esc(p.kesif.note||"")}</textarea><button class="oz-btn pri" data-ozact="kdone" data-id="${p.id}">${H.I("r:onayla")}<span>Keşfi tamamla</span></button>`);
+ if(p.st===2&&p.ty!=="anl")acts.push(`<div class="oz-lbl">${last?"Yeni teklif sürümü":"Teklif"}</div><textarea id="ozon" rows="2" placeholder="Teklifte ne var, ne değişti?"></textarea><button class="oz-btn pri" data-ozact="offer" data-id="${p.id}">${H.I("r:teklif")}<span>Teklifi gönder</span></button>`);
+ if(p.st===3)acts.push(`<p class="oz-mut">Müşterinin Didox ile imzası bekleniyor.</p>`);
+ if(p.st>=4&&p.units.length)acts.push(`<p class="oz-mut">Birime dokunarak durumunu değiştirin.</p>`);
+ const next=`<section class="erp-c oz-next"><header>${H.I("r:bugun")}<b>Remont15 ekibi</b><small>${stName(p)}</small></header><div class="oz-b">${acts.join("")||`<p class="oz-mut">Bekleyen iş yok.</p>`}
+  <div class="oz-oxr"><span><b>Özel ekran</b><small>Katma değeri yüksek projeler için</small></span><button class="oz-sw" data-ozact="ox" data-id="${p.id}" aria-pressed="${p.ox}"><i></i></button></div></div></section>`;
+ const prt=p.ty==="anl"?"":box2(H,"r:isler-partnerler","Partner fiyatları",p.partners.length?String(p.partners.length):"",(p.partners.length?p.partners.map(x=>`<div class="oz-v"><span class="oz-vi">${H.I("r:urun-hizmet-partneri")}</span><span class="oz-vt"><b>${esc(x.n)}</b><small>${esc(x.d)} · ${esc(x.f)}${x.note?` · ${esc(x.note)}`:""}</small></span></div>`).join(""):`<p class="oz-mut">Henüz fiyat gelmedi.</p>`)+(p.shared?`<p class="oz-mut">${H.I("r:onayla")} Partnerlere açık.</p>`:`<button class="oz-btn" data-ozact="share" data-id="${p.id}">${H.I("r:gonder")}<span>Partnerlerden fiyat iste</span></button>`));
+ return `<div class="erp-pg-wrap oz-pg"><button class="oz-back" data-ozmg="">${H.I("back")}<span>Proje bazlı tadilat</span></button>${H.head(p,p.t,`<span>${TY[p.ty][0]}</span> · <span>${esc(p.yapi)}</span> · <span>${esc(p.reg)}</span>`,(p.ox?`<span class="erp-pill oz-ox">${H.I("r:yildiz")}<span>Özel ekran</span></span>`:"")+H.stPill(p))}${p.st>=4?H.unitKpi(p):""}
+ <div class="erp-2"><div class="erp-col">${H.chat(p,"")}${H.unitsBox(p,p.st>=4)}</div><div class="erp-col">${next}${prt}${H.flow(p)}${H.talep(p)}${H.kesif(p)}${H.teklif(p)}${p.st>=3?H.soz(p):""}</div></div></div>`}
+const box2=(H,i,t,sub,body)=>H.box(i,t,sub,body);
+/* partner: Remont15'in fiyat istediği projeler */
+function partnerList(ic,org){const H=R(ic,"p");const L=all().filter(p=>p.shared);
+ return `<div class="erp-pg-wrap oz-pg">${H.head(null,"Proje talepleri","Remont15'in fiyat istediği büyük ve özel projeler.","")}
+ <section class="erp-c"><header>${H.I("r:gelen-kutusu")}<b>Fiyat istenen projeler</b><em>${L.length}</em></header>${L.length?L.map(p=>{const mine=p.partners.find(x=>x.n===org);return `<button class="erp-r" data-ozpt="${p.id}"><span class="erp-ri">${H.I(H.tyI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small><span>${TY[p.ty][0]}</span> · <span>${esc(p.yapi)}</span> · <span>${esc(p.reg)}</span></small></span>${mine?H.pill("Fiyat gönderildi","#12805A"):H.pill("Fiyat bekleniyor","#D9822B")}${H.I("chev")}</button>`}).join(""):`<div class="oz-empty">Şu an fiyat istenen proje yok.</div>`}</section></div>`}
+function partnerPage(id,ic,org){const p=get(id);const H=R(ic,"p");const mine=p.partners.find(x=>x.n===org);
+ const form=mine?H.box("r:onayla","Fiyatınız gönderildi",esc(mine.d),H.fileR(mine.f)+(mine.note?`<p class="oz-txt">${esc(mine.note)}</p>`:"")+`<p class="oz-mut">Remont15 inceliyor. Soru olursa sizi arar.</p>`):
+  H.box("r:teklif","Fiyatınızı Remont15'e gönderin","",`<div class="oz-row"><label class="oz-fld"><span>Tutar ($)</span><input id="ozpp" inputmode="numeric" placeholder="Toplam tutar"></label><label class="oz-fld"><span>Süre (gün)</span><input id="ozpd" inputmode="numeric" placeholder="Gün"></label></div><label class="oz-fld"><span>Not</span><textarea id="ozpn" rows="2" placeholder="Fiyata neler dahil?"></textarea></label><label class="oz-upl">${H.I("r:yukle")}<span>Fiyat teklifi dosyası ekle</span><input type="file" hidden></label><button class="oz-btn pri" data-ozact="pprice" data-id="${p.id}">${H.I("r:gonder")}<span>Fiyatı gönder</span></button>`);
+ return `<div class="erp-pg-wrap oz-pg"><button class="oz-back" data-ozpt="">${H.I("back")}<span>Proje talepleri</span></button>${H.head(p,p.t,`<span>${TY[p.ty][0]}</span> · <span>${esc(p.yapi)}</span> · <span>${esc(p.reg)}</span>`,"")}
+ <div class="erp-2"><div class="erp-col">${H.talep(p)}${H.kesif(p)}${H.unitsBox(p,false)}</div><div class="erp-col">${form}</div></div></div>`}
+/* tıklamalar (her iki uygulama) */
+let F={};const form=()=>F;
+const rr=()=>{try{window.__r15rerender&&window.__r15rerender()}catch(e){}};
+const scrollChat=()=>setTimeout(()=>{const b=document.getElementById("ozbox");if(b)b.scrollTop=1e6},0);
+function ctxMe(){return document.querySelector(".own")?"m":window.__ozMe?window.__ozMe():"r"}
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-ozact],[data-ozf],[data-ozuf],[data-ozgo],[data-ozmg],[data-ozpt]");if(!el)return;const d=el.dataset;
+ if(d.ozgo!=null){e.preventDefault();window.__ozGo&&window.__ozGo(d.ozgo,d.id);return}
+ if(d.ozmg!=null){window.__ozMg&&window.__ozMg(d.ozmg||null);return}
+ if(d.ozpt!=null){window.__ozPt&&window.__ozPt(d.ozpt||null);return}
+ if(d.ozf){F[d.ozf]=d.v;if(d.ozf==="ty"){F.yapi=null}rr();return}
+ if(d.ozuf){window.__ozuf=window.__ozuf||{};window.__ozuf[d.id]=d.ozuf;rr();return}
+ const a=d.ozact,id=d.id,T=t=>window.__ozToast&&window.__ozToast(t);
+ if(a==="send"){const i=document.getElementById("ozin");const t=(i&&i.value||"").trim();if(!t){i&&i.focus();return}const me=ctxMe();A.send(id,me,t);rr();scrollChat();
+  if(me==="m")setTimeout(()=>{A.send(id,"r","Mesajınız proje ekibine ulaştı. Kısa sürede yanıtlayacağız.");rr();scrollChat()},1200);return}
+ if(a==="approve"){A.approve(id);T("Teklif onaylandı");rr();scrollChat();return}
+ if(a==="change"){const i=document.getElementById("ozin");if(i){i.value="Teklifte şunu değiştirmek istiyorum: ";i.focus();i.setSelectionRange(i.value.length,i.value.length)}const v=get(id).teklif.slice(-1)[0];if(v)v.s="Değişiklik istendi";save();T("Ne değişsin, görüşmeye yazın");return}
+ if(a==="sign"){A.sign(id);T("Sözleşmeler imzalandı");rr();scrollChat();return}
+ if(a==="kset"){const v=(document.getElementById("ozkd")||{}).value||"";if(!v.trim()){T("Keşif gününü yazın");return}A.kesifSet(id,v.trim());T("Keşif günü kaydedildi");rr();return}
+ if(a==="kdone"){A.kesifDone(id,((document.getElementById("ozkn")||{}).value||"").trim());T("Keşif tamamlandı");rr();return}
+ if(a==="offer"){A.offer(id,((document.getElementById("ozon")||{}).value||"").trim());T("Teklif müşteriye gönderildi");rr();scrollChat();return}
+ if(a==="ox"){A.ox(id);T(get(id).ox?"Özel ekran açıldı":"Özel ekran kapatıldı");rr();return}
+ if(a==="share"){A.share(id);T("Partnerlerden fiyat istendi");rr();return}
+ if(a==="pprice"){const org=window.__ozOrg?window.__ozOrg():"Partner";const pr=((document.getElementById("ozpp")||{}).value||"").trim(),dy=((document.getElementById("ozpd")||{}).value||"").trim(),nt=((document.getElementById("ozpn")||{}).value||"").trim();if(!pr){T("Tutarı yazın");return}A.pprice(id,org,[pr?pr+" $":"",dy?dy+" gün":"",nt].filter(Boolean).join(" · "));T("Fiyatınız Remont15'e gönderildi");rr();return}
+ if(a==="unit"){A.unit(id,+d.i);rr();return}
+ if(a==="umore"){window.__ozuo=window.__ozuo||{};window.__ozuo[id]=!window.__ozuo[id];rr();return}
+ if(a==="fill"){Object.assign(F,{ty:F.ty||"ozel",yapi:YAPI[F.ty||"ozel"][0],t:F.ty==="toplu"?"Yashnobod konut sitesi":F.ty==="anl"?"Yunusobod ofis binası":"Yashnobod depo binası",n:F.ty==="ozel"?"":"12",reg:"Yashnobod",alan:F.ty==="ozel"?"1.800 m²":"2 blok",is:"Mevcut durumu birlikte görelim, ihtiyaçları keşifte konuşalım.",zaman:ZAMAN[3],files:["vaziyet-plani-ornek.pdf"]});T("Örnek bilgiler dolduruldu");rr();return}
+ if(a==="create"){if(!F.ty){T("Proje türünü seçin");return}const id2=A.create({...F});F={};T("Talebiniz alındı. Remont15 sizi arayacak");window.__ozGo&&window.__ozGo("page",id2);scrollChat();return}
+},false);
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.ozi;if(k)F[k]=e.target.value});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.ozfile){const f=t.files&&t.files[0];if(!f)return;A.file(t.dataset.ozfile,ctxMe(),f.name);rr();scrollChat()}else if(t.dataset&&t.dataset.ozfup){F.files=[...(F.files||[]),...[...(t.files||[])].map(x=>x.name)];rr()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ozin"){e.preventDefault();const b=document.querySelector('[data-ozact="send"]');b&&b.click()}});
+return {all,get,stName,ownerPage,ownerForm,mgmtList,mgmtPage,partnerList,partnerPage,form,TY,FAB,reset:()=>A.reset(),scrollChat};
+})();
+</script>
+<script>
 /* Remont15 çizim kütüphanesi: oda render'ları, saha fotoğrafları, ürünler, kat planı (hepsi satır içi SVG) */
 window.R360ART=(function(){
 let uid=0;
@@ -3894,6 +4079,76 @@ const D={
 });
 (window.R360_OWN_FX=window.R360_OWN_FX||[]).unshift([/^(\d+) iş bitti$/,(m,i)=>[`${m[1]} ta ish tugadi`,`Завершено работ: ${m[1]}`,`${m[1]} jobs done`][i]],[/^(\d+) \/ (\d+) imzalı$/,(m,i)=>[`${m[1]} / ${m[2]} imzolangan`,`${m[1]} / ${m[2]} подписано`,`${m[1]} / ${m[2]} signed`][i]],[/^ALINACAKLAR · (\d+) · (.+)$/,(m,i)=>[`XARIDLAR · ${m[1]} · ${m[2]}`,`ПОКУПКИ · ${m[1]} · ${m[2]}`,`TO BUY · ${m[1]} · ${m[2]}`][i]]);
 
+/* Proje bazlı tadilat çevirileri (2026-12-06) */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
+"Proje bazlı tadilat":["Loyiha asosidagi ta'mir","Проектный ремонт","Project-based renovation"],"PROJE BAZLI TADİLAT":["LOYIHA ASOSIDAGI TA'MIR","ПРОЕКТНЫЙ РЕМОНТ","PROJECT-BASED RENOVATION"],"Yeni proje talebi":["Yangi loyiha so'rovi","Новая заявка на проект","New project request"],
+"Özel yapı":["Maxsus bino","Особый объект","Special building"],"Fabrika, depo, otel, okul gibi yapılar":["Zavod, ombor, mehmonxona, maktab kabi binolar","Заводы, склады, гостиницы, школы","Factories, warehouses, hotels, schools"],
+"Toplu proje":["Ommaviy loyiha","Групповой проект","Multi-unit project"],"Bir binada ya da sitede çok daire veya ofis":["Bitta bino yoki majmuada ko'p xonadon yoki ofis","Много квартир или офисов в одном здании или комплексе","Many flats or offices in one building or complex"],
+"Anlaşmalı proje":["Kelishilgan loyiha","Проект по договорённости","Agreed project"],"Remont15 ile önceden anlaşılmış iş":["Remont15 bilan oldindan kelishilgan ish","Работа, заранее согласованная с Remont15","Work agreed with Remont15 in advance"],
+"Fabrika":["Zavod","Завод","Factory"],"Depo":["Ombor","Склад","Warehouse"],"Otel":["Mehmonxona","Гостиница","Hotel"],"Okul":["Maktab","Школа","School"],"Hastane":["Shifoxona","Больница","Hospital"],"Diğer":["Boshqa","Другое","Other"],"Konut sitesi":["Turar-joy majmuasi","Жилой комплекс","Residential complex"],"Ofis binası":["Ofis binosi","Офисное здание","Office building"],
+"En kısa sürede":["Imkon qadar tez","Как можно скорее","As soon as possible"],"Bu ay":["Shu oy","В этом месяце","This month"],"Gelecek ay":["Keyingi oy","В следующем месяце","Next month"],"Görüşerek belirleyelim":["Gaplashib belgilaymiz","Обсудим и решим","Let's agree together"],
+"Talep":["So'rov","Заявка","Request"],"Keşif":["Ko'rik","Осмотр","Site survey"],"Teklif":["Taklif","Предложение","Offer"],"Sözleşme":["Shartnoma","Договор","Contract"],"Uygulama":["Bajarish","Выполнение","Execution"],"Teslim":["Topshirish","Сдача","Handover"],
+"Siz":["Siz","Вы","You"],"Müşteri":["Mijoz","Клиент","Customer"],"Görüşme":["Muloqot","Переписка","Conversation"],"Remont15 proje ekibi":["Remont15 loyiha jamoasi","Проектная команда Remont15","Remont15 project team"],"Müşteri ile":["Mijoz bilan","С клиентом","With the customer"],
+"Dosya ekle":["Fayl qo'shish","Добавить файл","Add file"],"Mesaj yazın…":["Xabar yozing…","Напишите сообщение…","Write a message…"],"Gönder":["Yuborish","Отправить","Send"],"Dosya":["Fayl","Файл","File"],"Görüntülü görüşme":["Video qo'ng'iroq","Видеозвонок","Video call"],
+"Süreç":["Jarayon","Процесс","Process"],"Atlandı":["O'tkazib yuborildi","Пропущено","Skipped"],"Şimdi":["Hozir","Сейчас","Now"],"Sıra esnek: her adım Remont15 ekibiyle konuşarak ilerler.":["Tartib moslashuvchan: har qadam Remont15 jamoasi bilan gaplashib boriladi.","Порядок гибкий: каждый шаг идёт в диалоге с командой Remont15.","The order is flexible: every step moves forward by talking with the Remont15 team."],
+"Birimler":["Birliklar","Помещения","Units"],"Tümü":["Hammasi","Все","All"],"Bu durumda birim yok.":["Bu holatda birlik yo'q.","Нет помещений с этим статусом.","No units in this status."],"Daire":["Xonadon","Квартира","Flat"],"Kat":["Qavat","Этаж","Floor"],"Ofis katı":["Ofis qavati","Офисный этаж","Office floor"],"Ofis":["Ofis","Офис","Office"],"Daha az göster":["Kamroq ko'rsatish","Свернуть","Show less"],"Durumu değiştir":["Holatni o'zgartirish","Сменить статус","Change status"],
+"Toplam birim":["Jami birliklar","Всего помещений","Total units"],"Bitti":["Tugadi","Готово","Done"],"Sürüyor":["Jarayonda","В работе","In progress"],"Seçildi":["Tanlandi","Выбран","Chosen"],"Sırada":["Navbatda","Ожидает","Up next"],"Biten":["Tugagan","Готово","Done"],
+"Talep bilgileri":["So'rov ma'lumotlari","Данные заявки","Request details"],"Proje türü":["Loyiha turi","Тип проекта","Project type"],"Yapı":["Bino","Объект","Building"],"Bölge":["Hudud","Район","District"],"Alan":["Maydon","Площадь","Area"],"Başlangıç":["Boshlanish","Начало","Start"],
+"Yerinde keşif":["Joyida ko'rik","Осмотр на месте","On-site survey"],"Kim":["Kim","Кто","Who"],"Remont15 keşif ekibi":["Remont15 ko'rik jamoasi","Команда осмотра Remont15","Remont15 survey team"],"Keşiften sonra notlar burada görünür.":["Ko'rikdan keyin eslatmalar shu yerda ko'rinadi.","Заметки появятся здесь после осмотра.","Notes appear here after the survey."],"Remont15 sizi arayıp keşif günü belirleyecek.":["Remont15 sizga qo'ng'iroq qilib, ko'rik kunini belgilaydi.","Remont15 позвонит вам и согласует день осмотра.","Remont15 will call you to set the survey day."],
+"Anlaşmalı projede teklif adımı yok.":["Kelishilgan loyihada taklif bosqichi yo'q.","В проекте по договорённости нет этапа предложения.","Agreed projects have no offer step."],"Keşiften sonra Remont15 teklif hazırlar.":["Ko'rikdan keyin Remont15 taklif tayyorlaydi.","После осмотра Remont15 готовит предложение.","After the survey Remont15 prepares an offer."],
+"Değişiklik istendi":["O'zgartirish so'raldi","Запрошены изменения","Changes requested"],"Onayınızı bekliyor":["Tasdiqingizni kutmoqda","Ждёт вашего одобрения","Awaiting your approval"],"Onaylandı":["Tasdiqlandi","Одобрено","Approved"],"Yenilendi":["Yangilandi","Обновлено","Updated"],
+"Sözleşme ve banka":["Shartnoma va bank","Договор и банк","Contract and bank"],"Didox":["Didox","Didox","Didox"],"İmzalandı":["Imzolandi","Подписан","Signed"],"İmza bekliyor":["Imzo kutmoqda","Ждёт подписи","Awaiting signature"],"Banka":["Bank","Банк","Bank"],"Bankada güvende":["Bankda xavfsiz","В банке под защитой","Safe in the bank"],"Sözleşmeden sonra":["Shartnomadan keyin","После договора","After the contract"],"Para bankada görünmeden iş başlamaz.":["Pul bankda ko'rinmaguncha ish boshlanmaydi.","Работа не начнётся, пока деньги не видны в банке.","No work starts until the money is visible in the bank."],
+"Özel ekran":["Maxsus ekran","Особый экран","Dedicated screen"],"Bu proje için Remont15 size özel bir ekran açtı.":["Remont15 bu loyiha uchun sizga maxsus ekran ochdi.","Remont15 открыл для этого проекта отдельный экран.","Remont15 opened a dedicated screen for this project."],"Proje sorumlusu":["Loyiha mas'uli","Ответственный за проект","Project lead"],
+"Sıradaki":["Navbatdagi","Следующий шаг","Next"],"Remont15 sizi arayacak":["Remont15 sizga qo'ng'iroq qiladi","Remont15 вам позвонит","Remont15 will call you"],"Yerinde keşif günü birlikte belirlenir.":["Joyida ko'rik kuni birga belgilanadi.","День осмотра согласуем вместе.","The survey day is agreed together."],"Remont15 keşif ekibi yerinde inceleme yapacak.":["Remont15 ko'rik jamoasi joyida tekshiradi.","Команда Remont15 проведёт осмотр на месте.","The Remont15 survey team will inspect on site."],
+"İnceleyin, onaylayın ya da değişiklik isteyin.":["Ko'rib chiqing, tasdiqlang yoki o'zgartirish so'rang.","Изучите, одобрите или запросите изменения.","Review it, approve it or ask for changes."],"Teklifi onayla":["Taklifni tasdiqlash","Одобрить предложение","Approve offer"],"Değişiklik iste":["O'zgartirish so'rash","Запросить изменения","Ask for changes"],
+"Teklif hazırlanıyor":["Taklif tayyorlanmoqda","Предложение готовится","Offer in preparation"],"Remont15 isteğinize göre teklifi yeniliyor.":["Remont15 so'rovingiz bo'yicha taklifni yangilamoqda.","Remont15 обновляет предложение по вашей просьбе.","Remont15 is updating the offer as you asked."],
+"Sözleşmeyi imzalayın":["Shartnomani imzolang","Подпишите договор","Sign the contract"],"Her firmayla ayrı sözleşme, Didox ile e-imza.":["Har bir firma bilan alohida shartnoma, Didox orqali e-imzo.","Отдельный договор с каждой фирмой, ЭЦП через Didox.","A separate contract with each firm, e-signed via Didox."],"Didox ile imzala":["Didox orqali imzolash","Подписать через Didox","Sign with Didox"],
+"Uygulama sürüyor":["Ish davom etmoqda","Работы идут","Work in progress"],"Birimler aşağıda, durumları renkli.":["Birliklar pastda, holati rangli.","Помещения ниже, статусы выделены цветом.","Units are below, colour-coded by status."],"Gelişmeleri görüşmede paylaşıyoruz.":["Yangiliklarni muloqotda ulashamiz.","Новости публикуем в переписке.","We share updates in the conversation."],"Teslim edildi":["Topshirildi","Сдано","Handed over"],"Garanti belgeleri Belgelerim'de.":["Kafolat hujjatlari Hujjatlarimda.","Гарантийные документы в разделе «Мои документы».","Warranty documents are in My documents."],
+"Standart akışa uymayan büyük ve özel işler. Remont15 ekibi doğrudan devreye girer.":["Standart jarayonga mos kelmaydigan katta va maxsus ishlar. Remont15 jamoasi bevosita shug'ullanadi.","Крупные и особые работы вне стандартного процесса. Команда Remont15 ведёт их напрямую.","Large and special jobs outside the standard flow. The Remont15 team handles them directly."],
+"Ne tür bir proje?":["Qanday loyiha?","Какой проект?","What kind of project?"],"Proje adı":["Loyiha nomi","Название проекта","Project name"],"Örn. Sergeli fabrika binası":["Masalan, Sergeli zavod binosi","Напр., здание завода в Сергели","E.g. Sergeli factory building"],"Kaç birim?":["Nechta birlik?","Сколько помещений?","How many units?"],"Kaç birim? (varsa)":["Nechta birlik? (bo'lsa)","Сколько помещений? (если есть)","How many units? (if any)"],"Örn. 24":["Masalan, 24","Напр., 24","E.g. 24"],
+"Nerede, ne büyüklükte?":["Qayerda, qanchalik katta?","Где и какой площади?","Where, and how big?"],"Örn. 2.400 m² ya da 2 blok":["Masalan, 2 400 m² yoki 2 blok","Напр., 2 400 м² или 2 корпуса","E.g. 2,400 m² or 2 blocks"],"Ne yapılacak?":["Nima qilinadi?","Что нужно сделать?","What needs doing?"],"Kısaca yazın. Ayrıntıyı keşifte ve görüşmede konuşuruz.":["Qisqacha yozing. Tafsilotlarni ko'rikda va muloqotda gaplashamiz.","Кратко опишите. Детали обсудим на осмотре и в переписке.","Write briefly. We'll discuss details at the survey and in the conversation."],
+"Plan, fotoğraf ya da belge ekle":["Reja, rasm yoki hujjat qo'shish","Добавить план, фото или документ","Add a plan, photo or document"],"Ne zaman başlansın?":["Qachon boshlansin?","Когда начать?","When should it start?"],"Talebi gönder":["So'rovni yuborish","Отправить заявку","Send request"],"Örnek bilgilerle doldur (demo)":["Namuna ma'lumotlar bilan to'ldirish (demo)","Заполнить примером (демо)","Fill with sample data (demo)"],"Talebinizden sonra Remont15 sizi arar, yerinde keşif yapılır.":["So'rovingizdan keyin Remont15 qo'ng'iroq qiladi va joyida ko'rik o'tkaziladi.","После заявки Remont15 позвонит вам и проведёт осмотр на месте.","After your request Remont15 calls you and surveys the site."],
+"Gelen talepler, keşif, teklif ve görüşmeler. Remont15 ekibi yürütür.":["Kelgan so'rovlar, ko'rik, taklif va muloqotlar. Remont15 jamoasi boshqaradi.","Входящие заявки, осмотры, предложения и переписка. Ведёт команда Remont15.","Incoming requests, surveys, offers and conversations. Run by the Remont15 team."],"Toplam talep":["Jami so'rovlar","Всего заявок","Total requests"],"Teklif ve sözleşme":["Taklif va shartnoma","Предложение и договор","Offer and contract"],"Uygulamada":["Bajarilmoqda","В работе","In execution"],"Talepler":["So'rovlar","Заявки","Requests"],"birim":["birlik","помещ.","units"],
+"Remont15 ekibi":["Remont15 jamoasi","Команда Remont15","Remont15 team"],"Keşif günü":["Ko'rik kuni","День осмотра","Survey day"],"Örn. 12 Aralık · 10:00":["Masalan, 12-dekabr · 10:00","Напр., 12 декабря · 10:00","E.g. 12 December · 10:00"],"Kaydet":["Saqlash","Сохранить","Save"],"Keşif notu":["Ko'rik eslatmasi","Заметка осмотра","Survey note"],"Yerinde ne gördünüz?":["Joyida nimani ko'rdingiz?","Что увидели на месте?","What did you see on site?"],"Keşfi tamamla":["Ko'rikni yakunlash","Завершить осмотр","Complete survey"],
+"Yeni teklif sürümü":["Taklifning yangi versiyasi","Новая версия предложения","New offer version"],"Teklifte ne var, ne değişti?":["Taklifda nima bor, nima o'zgardi?","Что в предложении, что изменилось?","What's in the offer, what changed?"],"Teklifi gönder":["Taklifni yuborish","Отправить предложение","Send offer"],"Müşterinin Didox ile imzası bekleniyor.":["Mijozning Didox orqali imzosi kutilmoqda.","Ждём подписи клиента через Didox.","Waiting for the customer's Didox signature."],"Birime dokunarak durumunu değiştirin.":["Holatini o'zgartirish uchun birlikni bosing.","Нажмите на помещение, чтобы сменить статус.","Tap a unit to change its status."],"Bekleyen iş yok.":["Kutilayotgan ish yo'q.","Нет ожидающих задач.","Nothing pending."],"Katma değeri yüksek projeler için":["Qo'shilgan qiymati yuqori loyihalar uchun","Для проектов с высокой добавленной стоимостью","For high value-added projects"],
+"Partner fiyatları":["Hamkor narxlari","Цены партнёров","Partner prices"],"Henüz fiyat gelmedi.":["Hali narx kelmadi.","Цен пока нет.","No prices yet."],"Partnerlere açık.":["Hamkorlarga ochiq.","Открыто партнёрам.","Open to partners."],"Partnerlerden fiyat iste":["Hamkorlardan narx so'rash","Запросить цены у партнёров","Ask partners for prices"],"Proje talepleri":["Loyiha so'rovlari","Заявки на проекты","Project requests"],
+"Remont15'in fiyat istediği büyük ve özel projeler.":["Remont15 narx so'ragan katta va maxsus loyihalar.","Крупные и особые проекты, по которым Remont15 запросил цены.","Large and special projects Remont15 wants prices for."],"Fiyat istenen projeler":["Narx so'ralgan loyihalar","Проекты с запросом цены","Projects awaiting prices"],"Fiyat gönderildi":["Narx yuborildi","Цена отправлена","Price sent"],"Fiyat bekleniyor":["Narx kutilmoqda","Ждём цену","Price awaited"],"Şu an fiyat istenen proje yok.":["Hozircha narx so'ralgan loyiha yo'q.","Сейчас нет проектов с запросом цены.","No projects need prices right now."],
+"Fiyatınız gönderildi":["Narxingiz yuborildi","Ваша цена отправлена","Your price was sent"],"Remont15 inceliyor. Soru olursa sizi arar.":["Remont15 ko'rib chiqmoqda. Savol bo'lsa qo'ng'iroq qiladi.","Remont15 изучает. Если будут вопросы, позвонит.","Remont15 is reviewing it and will call if there are questions."],"Fiyatınızı Remont15'e gönderin":["Narxingizni Remont15 ga yuboring","Отправьте цену в Remont15","Send your price to Remont15"],"Tutar ($)":["Summa ($)","Сумма ($)","Amount ($)"],"Toplam tutar":["Umumiy summa","Общая сумма","Total amount"],"Süre (gün)":["Muddat (kun)","Срок (дней)","Duration (days)"],"Gün":["Kun","Дней","Days"],"Not":["Izoh","Примечание","Note"],"Fiyata neler dahil?":["Narxga nimalar kiradi?","Что входит в цену?","What does the price include?"],"Fiyat teklifi dosyası ekle":["Narx taklifi faylini qo'shish","Добавить файл ценового предложения","Add price offer file"],"Fiyatı gönder":["Narxni yuborish","Отправить цену","Send price"],
+"Teklif onaylandı":["Taklif tasdiqlandi","Предложение одобрено","Offer approved"],"Ne değişsin, görüşmeye yazın":["Nima o'zgarsin, muloqotga yozing","Напишите в переписке, что изменить","Write in the conversation what should change"],"Sözleşmeler imzalandı":["Shartnomalar imzolandi","Договоры подписаны","Contracts signed"],"Keşif gününü yazın":["Ko'rik kunini yozing","Укажите день осмотра","Enter the survey day"],"Keşif günü kaydedildi":["Ko'rik kuni saqlandi","День осмотра сохранён","Survey day saved"],"Keşif tamamlandı":["Ko'rik yakunlandi","Осмотр завершён","Survey completed"],"Teklif müşteriye gönderildi":["Taklif mijozga yuborildi","Предложение отправлено клиенту","Offer sent to the customer"],
+"Özel ekran açıldı":["Maxsus ekran ochildi","Особый экран открыт","Dedicated screen opened"],"Özel ekran kapatıldı":["Maxsus ekran yopildi","Особый экран закрыт","Dedicated screen closed"],"Partnerlerden fiyat istendi":["Hamkorlardan narx so'raldi","Цены запрошены у партнёров","Prices requested from partners"],"Tutarı yazın":["Summani yozing","Укажите сумму","Enter the amount"],"Fiyatınız Remont15'e gönderildi":["Narxingiz Remont15 ga yuborildi","Ваша цена отправлена в Remont15","Your price was sent to Remont15"],"Örnek bilgiler dolduruldu":["Namuna ma'lumotlar to'ldirildi","Заполнено примером","Sample data filled in"],"Proje türünü seçin":["Loyiha turini tanlang","Выберите тип проекта","Choose the project type"],"Talebiniz alındı. Remont15 sizi arayacak":["So'rovingiz qabul qilindi. Remont15 sizga qo'ng'iroq qiladi","Заявка принята. Remont15 вам позвонит","Request received. Remont15 will call you"],
+"Talep alındı":["So'rov qabul qilindi","Заявка принята","Request received"],"Keşif planlandı":["Ko'rik rejalashtirildi","Осмотр назначен","Survey scheduled"],"Keşif yapıldı":["Ko'rik o'tkazildi","Осмотр проведён","Survey done"],"Anlaşmalı proje açıldı":["Kelishilgan loyiha ochildi","Проект по договорённости открыт","Agreed project opened"],"Anlaşmalı proje talebi alındı":["Kelishilgan loyiha so'rovi qabul qilindi","Заявка на проект по договорённости принята","Agreed project request received"],"Sözleşmeler Didox ile imzalandı":["Shartnomalar Didox orqali imzolandi","Договоры подписаны через Didox","Contracts signed with Didox"],"Para bankada görününce iş başlar":["Pul bankda ko'ringach ish boshlanadi","Работа начнётся, когда деньги будут видны в банке","Work starts once the money is visible in the bank"],
+"Fabrikamızın üretim alanı ve idari katı için tadilat düşünüyoruz.":["Zavodimizning ishlab chiqarish maydoni va ma'muriy qavatini ta'mirlamoqchimiz.","Планируем ремонт производственной зоны и административного этажа завода.","We're planning to renovate our factory's production area and office floor."],
+"Merhaba, talebinizi aldık. Yerinde keşif için 9 Aralık saat 10:00 uygun mu?":["Assalomu alaykum, so'rovingizni oldik. Joyida ko'rik uchun 9-dekabr soat 10:00 qulaymi?","Здравствуйте, заявку получили. Удобно ли провести осмотр 9 декабря в 10:00?","Hello, we've received your request. Is 9 December at 10:00 good for the site survey?"],
+"Uygun. Güvenlik girişinde sizi karşılayacağız.":["Qulay. Sizni qo'riqlash kirishida kutib olamiz.","Удобно. Встретим вас на проходной.","That works. We'll meet you at the security gate."],
+"Keşif notlarını ve ilk teklifi ekledik.":["Ko'rik eslatmalari va birinchi taklifni qo'shdik.","Добавили заметки осмотра и первое предложение.","We've added the survey notes and the first offer."],
+"3+1 dairelerde mutfak dolabını ayrı görmek istiyoruz.":["3+1 xonadonlarda oshxona shkafini alohida ko'rmoqchimiz.","Хотим видеть кухонные шкафы в квартирах 3+1 отдельной позицией.","We'd like the kitchen cabinets in the 3+1 flats listed separately."],
+"Teklifi buna göre yeniledik.":["Taklifni shunga ko'ra yangiladik.","Обновили предложение с учётом этого.","We've updated the offer accordingly."],
+"3. kat teslim edildi, fotoğraflar raporda.":["3-qavat topshirildi, rasmlar hisobotda.","3-й этаж сдан, фото в отчёте.","Floor 3 is handed over, photos are in the report."],
+"Teşekkürler, 4. kat için sabah toplantı yapabilir miyiz?":["Rahmat, 4-qavat bo'yicha ertalab uchrashsak bo'ladimi?","Спасибо, можем встретиться утром по 4-му этажу?","Thanks, can we meet in the morning about floor 4?"],
+"Elbette, yarın 09:00 binada olacağız.":["Albatta, ertaga 09:00 da binoda bo'lamiz.","Конечно, завтра в 09:00 будем в здании.","Of course, we'll be at the building tomorrow at 09:00."],
+"Merhaba, talebinizi aldık. Yerinde keşif için sizi arayıp gün belirleyeceğiz.":["Assalomu alaykum, so'rovingizni oldik. Joyida ko'rik uchun qo'ng'iroq qilib kunini belgilaymiz.","Здравствуйте, заявку получили. Позвоним и согласуем день осмотра.","Hello, we've received your request. We'll call you to set a survey day."],
+"Mesajınız proje ekibine ulaştı. Kısa sürede yanıtlayacağız.":["Xabaringiz loyiha jamoasiga yetdi. Tez orada javob beramiz.","Сообщение получено проектной командой. Скоро ответим.","Your message reached the project team. We'll reply shortly."],
+"Teşekkürler. Sözleşmeleri Didox ile imzaya açtık.":["Rahmat. Shartnomalarni Didox orqali imzoga ochdik.","Спасибо. Договоры открыты для подписи в Didox.","Thank you. The contracts are open for signing in Didox."],
+"Teklif hazır.":["Taklif tayyor.","Предложение готово.","The offer is ready."],"Teklifte değişiklik istiyorum.":["Taklifga o'zgartirish kiritmoqchiman.","Хочу изменить предложение.","I'd like changes to the offer."],
+"Sergeli fabrika binası":["Sergeli zavod binosi","Здание завода в Сергели","Sergeli factory building"],"Sergeli fabrika":["Sergeli zavodi","Завод в Сергели","Sergeli factory"],"Chilonzor konut sitesi":["Chilonzor turar-joy majmuasi","ЖК в Чиланзаре","Chilonzor residential complex"],"Chilonzor sitesi":["Chilonzor majmuasi","ЖК Чиланзар","Chilonzor complex"],"Mirobod ofis binası":["Mirobod ofis binosi","Офисное здание в Мирабаде","Mirobod office building"],"Mirobod ofis":["Mirobod ofisi","Офис в Мирабаде","Mirobod office"],
+"Yashnobod konut sitesi":["Yashnobod turar-joy majmuasi","ЖК в Яшнабаде","Yashnobod residential complex"],"Yunusobod ofis binası":["Yunusobod ofis binosi","Офисное здание в Юнусабаде","Yunusobod office building"],"Yashnobod depo binası":["Yashnobod ombor binosi","Склад в Яшнабаде","Yashnobod warehouse building"],
+"A ve B blok":["A va B blok","Корпуса A и B","Blocks A and B"],"8 kat":["8 qavat","8 этажей","8 floors"],"2 blok":["2 blok","2 корпуса","2 blocks"],
+"Üretim alanında zemin yenileme, idari katta ofis tadilatı, elektrik tesisatının yenilenmesi":["Ishlab chiqarish maydonida pol yangilash, ma'muriy qavatda ofis ta'miri, elektr tarmog'ini yangilash","Обновление пола в цехе, ремонт офисов на административном этаже, замена электропроводки","New flooring in the production area, office refit on the admin floor, new electrical wiring"],
+"Yeni yapı. 24 dairenin anahtar teslim iç tadilatı, iki tip plan (2+1 ve 3+1)":["Yangi bino. 24 xonadonning kalit topshirish ichki ta'miri, ikki xil reja (2+1 va 3+1)","Новостройка. Ремонт под ключ 24 квартир, два типа планировки (2+1 и 3+1)","New build. Turnkey interior renovation of 24 flats, two layouts (2+1 and 3+1)"],
+"Anlaşmaya göre 8 ofis katının iç tadilatı, kat kat teslim":["Kelishuvga ko'ra 8 ofis qavatining ichki ta'miri, qavatma-qavat topshirish","По договорённости: ремонт 8 офисных этажей, сдача поэтажно","As agreed: interior renovation of 8 office floors, handed over floor by floor"],
+"Yeni yapı, söküm yok. İki tip plan var, ıslak zeminler tüm dairelerde aynı. Malzeme tek paket olarak alınabilir.":["Yangi bino, buzish yo'q. Ikki xil reja bor, nam zonalar barcha xonadonlarda bir xil. Material bitta paket qilib olinishi mumkin.","Новостройка, демонтажа нет. Два типа планировки, мокрые зоны во всех квартирах одинаковые. Материалы можно взять одним пакетом.","New build, no demolition. Two layouts, wet areas identical in every flat. Materials can be bought as one package."],
+"Katlar aynı plan. Çalışma mesai dışında, kat kat yapılacak.":["Qavatlar rejasi bir xil. Ish ish vaqtidan tashqari, qavatma-qavat bajariladi.","Этажи одной планировки. Работы вне рабочего времени, поэтажно.","Floors share one layout. Work happens outside office hours, floor by floor."],
+"Tüm daireler için tek malzeme paketi":["Barcha xonadonlar uchun bitta material paketi","Один пакет материалов для всех квартир","One material package for all flats"],"3+1 dairelerde mutfak dolabı ayrı kalem":["3+1 xonadonlarda oshxona shkafi alohida band","Кухонные шкафы в 3+1 отдельной позицией","Kitchen cabinets in 3+1 flats as a separate line"],
+"Mevcut durumu birlikte görelim, ihtiyaçları keşifte konuşalım.":["Hozirgi holatni birga ko'raylik, ehtiyojlarni ko'rikda gaplashaylik.","Посмотрим объект вместе и обсудим потребности на осмотре.","Let's look at the site together and discuss needs at the survey."],
+"Aziz Tesisat (örnek)":["Aziz Tesisat (namuna)","Aziz Tesisat (пример)","Aziz Tesisat (sample)"]
+});
+(window.R360_OWN_FX=window.R360_OWN_FX||[]).unshift(
+ [/^(\d+) (Kasım|Aralık)$/,(m,i)=>{const M={Kasım:["noyabr","ноября","November"],Aralık:["dekabr","декабря","December"]}[m[2]];return [`${m[1]}-${M[0]}`,`${m[1]} ${M[1]}`,`${m[1]} ${M[2]}`][i]}],
+ [/^(\d+) (Kasım|Aralık) · (\d\d:\d\d)$/,(m,i,T)=>T(m[1]+" "+m[2])+" · "+m[3]],
+ [/^Keşif: (.+)$/,(m,i,T)=>T("Keşif")+": "+T(m[1])],
+ [/^Teklif v(\d+)$/,(m,i)=>[`Taklif v${m[1]}`,`Предложение v${m[1]}`,`Offer v${m[1]}`][i]],
+ [/^Teklif v(\d+) onayınızı bekliyor$/,(m,i)=>[`Taklif v${m[1]} tasdiqingizni kutmoqda`,`Предложение v${m[1]} ждёт вашего одобрения`,`Offer v${m[1]} awaits your approval`][i]],
+ [/^([A-Z]) blok$/,(m,i)=>[`${m[1]} blok`,`Корпус ${m[1]}`,`Block ${m[1]}`][i]]
+);
 /* Proje özeti çevirileri */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
 "Proje özeti":["Loyiha xulosasi","Сводка проекта","Project summary"],"Şimdiki adım":["Hozirgi qadam","Текущий шаг","Current step"],"Devam et":["Davom etish","Продолжить","Continue"],"Proje tamamlandı":["Loyiha yakunlandi","Проект завершён","Project completed"],"Sıradaki iş":["Navbatdagi ish","Следующее дело","Next task"],"Diğer bekleyenler":["Boshqa kutilayotganlar","Другие ожидающие","Other pending"],"Tamamlandı":["Yakunlandi","Завершено","Completed"]
 });
@@ -6655,6 +6910,21 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   return kpi+h};
 }
 
+ /* ===== Proje bazlı tadilat (2026-12-06): sol panelde ayrı bölüm, talep formu, görüşme merkezli proje sayfası ===== */
+ {const OZ=window.R15OZ;I.fab=OZ.FAB;
+  V.ozel=()=>OZ.ownerPage(S.oid||OZ.all()[0].id,ic);
+  V.ozelnew=()=>OZ.ownerForm(OZ.form(),ic);
+  window.__ozGo=(r,id)=>{if(r==="new"){S.r="ozelnew"}else{S.r="ozel";S.oid=id}S.drawer=false;S.sheet=null;S.help=false;R();if(r!=="new")OZ.scrollChat()};
+  window.__ozToast=t=>toast(t);
+  const TI={ozel:"fab",toplu:"r:bina",anl:"r:didox-sozlesme"};
+  const T0=treeHTML;treeHTML=function(){const on=S.r==="ozel"||S.r==="ozelnew";
+   const L=OZ.all().map(p=>`<div class="lpm${S.r==="ozel"&&S.oid===p.id?" on":""}" style="--pc:#0E7490"><button class="nav lpp oz-lpp" data-ozgo="page" data-id="${p.id}" aria-current="${S.r==="ozel"&&S.oid===p.id}" title="${esc(p.t)}"><span class="lpi">${ic(TI[p.ty])}</span><span class="nt1">${esc(p.sn||p.t)}</span><em class="lpc2 oz-st">${OZ.stName(p)}</em></button></div>`).join("");
+   return T0()+`<div class="lpl lplh oz-lph"><span class="lplt">${ic("fab")}<span>PROJE BAZLI TADİLAT</span></span><button class="lpadd" data-ozgo="new" title="Yeni proje talebi" aria-label="Yeni proje talebi" aria-current="${S.r==="ozelnew"}">${ic("plus")}</button></div><div class="lplist oz-list">${L}</div>`};
+  const H0=html;html=ov=>{let h=H0(ov);if(ov==null&&(S.r==="ozel"||S.r==="ozelnew")){const p=S.r==="ozel"?OZ.get(S.oid):null;const sep=`<i class="erp-bs">${ic("chev")}</i>`;
+    const cr=`<button class="erp-bi${p?"":" cur"}" data-ozgo="new">${ic("fab")}<span>Proje bazlı tadilat</span></button>`+(p?sep+`<span class="erp-bi cur">${ic(TI[p.ty])}<span>${esc(p.t)}</span></span>`:"");
+    h=h.replace(/<h2 class="erp-bc">[\s\S]*?<\/h2>/,`<h2 class="erp-bc">${cr}</h2>`).replace(/<nav class="tnav"><span class="tgen">[\s\S]*?<\/nav>/,"")}
+   return h};
+ }
 return {html};})();
 
 /* ===== Mimar: talep → plan ve mevcut durum fotoğrafları → konsept → iş sırası (mimarın sorumluluğu) → mülk sahibi onayı ===== */
@@ -6756,7 +7026,7 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
  /* Demo verilerini sıfırla: tüm demo verisi örnek veriye, adımlar başa döner. Dil, görünüm ve panel tercihleri korunur. */
  R15STD.sifirla=R15STD.sifirla||'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>';
  function wipe(){const lang=S.lang;
-  ["remont360-demo-v8","remont360-portfolyo-v1","remont360-sahip-v3","r15-mim-v1","r15-cc"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+  ["remont360-demo-v8","remont360-portfolyo-v1","remont360-sahip-v3","r15-mim-v1","r15-cc","r15-ozel-v1"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
   try{sessionStorage.setItem("r15-dev","0");sessionStorage.setItem("r15-rst","1")}catch(_){}
   S=seed();if(lang)S.lang=lang;if(V.uid&&!U(V.uid)){V.uid=null;V.scr="enter"}save();
   if(V.uid)history.replaceState(null,"",location.pathname);location.reload()}
@@ -6874,6 +7144,26 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-r15pnl]");if(!b||!b.closest(".r15r"))return;const m=b.closest(".r15i");const off=!m.classList.contains("poff");m.classList.toggle("poff",off);try{localStorage.setItem("r15-pnl",off?"0":"1")}catch(_){}});
 }
 
+/* ===== Proje bazlı tadilat (2026-12-06): Yönetim (talepler, keşif, teklif, özel ekran) + partner (Proje talepleri, fiyat gönderme) ===== */
+{const OZ=window.R15OZ;
+ const isOzP=u=>u.group==="PARTNER"&&myOrg().kind==="furnish"||u.group==="CONTRACTOR"&&isLead(u);
+ const NO2=navOld;navOld=function(){const u=me();const L=NO2();
+  if(u.group==="MANAGEMENT"){const i=L.findIndex(x=>x&&x[0]==="home");L.splice(i+1,0,["ozel","list","Proje bazlı tadilat"]);return L}
+  if(isOzP(u)){L.push(["ozel","list","Proje talepleri"]);return L}
+  return L};
+ OLDICON.ozel="r:teklif";ICON6.ozel="r:teklif";
+ const BG2=badge;badge=function(k){const u=me();if(k==="ozel"){if(u.group==="MANAGEMENT")return OZ.all().filter(p=>p.st<=1).length;if(isOzP(u)){const org=window.__ozOrg();return OZ.all().filter(p=>p.shared&&!p.partners.some(x=>x.n===org)).length}return 0}return BG2(k)};
+ window.__ozOrg=()=>{const u=me();return u.group==="PARTNER"?myOrg().name:(O(u.org)||{}).name||u.name};
+ window.__ozMe=()=>{const u=me&&V.uid?me():null;return u&&u.group==="MANAGEMENT"?"r":"p"};
+ window.__ozMg=id=>{V.route="ozel";V.oid=id;render();if(id)OZ.scrollChat()};
+ window.__ozPt=id=>{V.route="ozel";V.oid=id;render()};
+ const T0=window.__ozToast;window.__ozToast=t=>{if(document.querySelector(".own")&&T0)return T0(t);toast(t)};
+ const view=()=>{const u=me();const id=V.oid&&OZ.all().some(p=>p.id===V.oid)?V.oid:null;
+  if(u.group==="MANAGEMENT")return id?OZ.mgmtPage(id,ic):OZ.mgmtList(ic);
+  return id?OZ.partnerPage(id,ic,window.__ozOrg()):OZ.partnerList(ic,window.__ozOrg())};
+ ROUTES.MANAGEMENT.ozel=view;ROUTES.PARTNER.ozel=view;ROUTES.CONTRACTOR.ozel=view;
+ const GO=go;go=function(r){if(r==="ozel")V.oid=null;GO(r)};
+}
 {const __R0=render;render=function(k){__R0(k);DEVR.paint()}}
 
 render();
@@ -7702,5 +7992,111 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 html .devr,html.r15d .devr{right:auto!important;left:max(12px,env(safe-area-inset-left,0px))!important;top:auto!important;bottom:calc(40px + env(safe-area-inset-bottom,0px))!important;align-items:flex-end!important}
 html .devr-pn,html.r15d .devr-pn{top:auto!important;bottom:calc(100% + 8px)!important;right:auto!important;left:0!important}
 @media (max-width:899px){html .devr,html.r15d .devr{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}}
+</style>
+<style id="r15-ozel">
+/* Proje bazlı tadilat (2026-12-06) */
+.oz-pg{font-family:Inter,system-ui,sans-serif}
+.oz-h .erp-ht h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oz-h{flex-wrap:wrap}
+.oz-tag{white-space:nowrap;flex:none;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.04em;color:#B26A00;background:#FFF4E0;border-radius:99px;padding:3px 9px}
+.oz-pl{border-color:color-mix(in srgb,var(--oc) 30%,#fff);background:color-mix(in srgb,var(--oc) 9%,#fff);color:var(--oc)}
+.oz-ox{border-color:#F1D38A;background:#FFF8E6;color:#9A6A00}.oz-ox svg{width:14px;height:14px}
+.oz-pg .oz-b{padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.oz-kv{display:flex;justify-content:space-between;gap:12px;font:400 13.5px Inter,system-ui,sans-serif;color:#5F7088;padding:2px 0}
+.oz-kv b{font-weight:600;color:#13202F;text-align:right}
+.oz-txt{margin:2px 0 0;font:400 13.5px/1.45 Inter,system-ui,sans-serif;color:#2B3B4D}
+.oz-mut{margin:0;font:400 13px/1.45 Inter,system-ui,sans-serif;color:#7A8A9C;display:flex;gap:6px;align-items:center}.oz-mut svg{width:14px;height:14px;color:#12805A}
+.oz-file{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #E3EAF2;border-radius:8px;background:#F7FAFD;font:500 13px Inter,system-ui,sans-serif;color:#2B3B4D}
+.oz-file svg{width:15px;height:15px;color:#2F6FE4;flex:none}
+.oz-note{display:flex;gap:7px;align-items:flex-start;margin:2px 0 0;font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#6B7C8F}.oz-note svg{width:14px;height:14px;flex:none;margin-top:1px;color:#2F6FE4}
+.oz-hr{margin-left:auto;display:flex;gap:6px;align-items:center}
+.oz-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 13px;border:1px solid #D5E0EC;border-radius:8px;background:#fff;font:600 13.5px Inter,system-ui,sans-serif;color:#1D3557;cursor:pointer;white-space:nowrap}
+.oz-btn svg{width:16px;height:16px}.oz-btn:hover{border-color:#9FC0E6;background:#F7FAFD}
+.oz-btn.pri{background:#2F64C8;border-color:#2F64C8;color:#fff}.oz-btn.pri:hover{background:#2756AE}
+.oz-btn.big{height:44px;padding:0 20px;font-size:15px}
+.oz-acts{display:flex;gap:8px;flex-wrap:wrap}
+.oz-nt{font:700 16px Inter,system-ui,sans-serif;color:#13202F}
+.oz-next{border-color:#BCD5F5}.oz-next>header{background:#EEF5FE}
+/* görüşme */
+.oz-chat{display:flex;flex-direction:column}
+.oz-msgs{display:flex;flex-direction:column;gap:10px;padding:14px;max-height:460px;min-height:260px;overflow-y:auto;background:#F7FAFD}
+.oz-m{max-width:78%;align-self:flex-start;display:flex;flex-direction:column;gap:3px}
+.oz-m.me{align-self:flex-end;align-items:flex-end}
+.oz-mh{display:flex;gap:8px;align-items:baseline;font:600 12px Inter,system-ui,sans-serif;color:#2B3B4D}.oz-mh em{font-style:normal;font-weight:400;color:#8796A8}
+.oz-bb{background:#fff;border:1px solid #E3EAF2;border-radius:4px 12px 12px 12px;padding:9px 12px;font:400 14px/1.45 Inter,system-ui,sans-serif;color:#13202F;display:flex;flex-direction:column;gap:8px}
+.oz-m.me .oz-bb{background:#2F64C8;border-color:#2F64C8;color:#fff;border-radius:12px 4px 12px 12px}
+.oz-att{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;background:#F1F5FA;border:1px solid #E3EAF2;color:#13202F}
+.oz-m.me .oz-att{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.oz-att svg{width:18px;height:18px;flex:none}.oz-att span{display:flex;flex-direction:column}.oz-att b{font:600 13.5px Inter,system-ui,sans-serif}.oz-att small{font:400 12px Inter,system-ui,sans-serif;opacity:.75}
+.oz-sys{align-self:center;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;background:#E8F2FD;color:#1D5FD0;font:600 12px Inter,system-ui,sans-serif}
+.oz-sys svg{width:13px;height:13px}.oz-sys em{font-style:normal;font-weight:400;color:#6B86A8}
+.oz-in{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid #EEF2F7;background:#fff}
+.oz-in input{flex:1;min-width:0;height:38px;border:1px solid #D5E0EC;border-radius:8px;padding:0 12px;font:400 14px Inter,system-ui,sans-serif;background:#fff;color:#13202F}
+.oz-in input:focus,.oz-pg textarea:focus,.oz-fld input:focus,.oz-row input:focus{outline:2px solid #BCD5F5;border-color:#7FA8E0}
+.oz-up{flex:none;width:38px;height:38px;display:grid;place-items:center;border:1px solid #D5E0EC;border-radius:8px;color:#5F7088;cursor:pointer}.oz-up svg{width:17px;height:17px}.oz-up:hover{background:#F7FAFD}
+/* süreç */
+.oz-fl{display:flex;flex-direction:column;gap:2px}
+.oz-fs{display:flex;align-items:center;gap:10px;padding:5px 0;font:500 13.5px Inter,system-ui,sans-serif;color:#7A8A9C}
+.oz-fs i{width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font:700 12px Inter,system-ui,sans-serif;font-style:normal;border:1.5px solid #CBD6E2;background:#fff;color:#7A8A9C;flex:none}
+.oz-fs i svg{width:13px;height:13px}
+.oz-fs.ok{color:#13202F}.oz-fs.ok i{border-color:#9ED9BD;background:#E8F7EF;color:#12805A}
+.oz-fs.now{color:#13202F;font-weight:700}.oz-fs.now i{border-color:#2F64C8;background:#2F64C8;color:#fff}
+.oz-fs.skip{text-decoration:line-through;color:#AEBBC9}.oz-fs.skip i{border-style:dashed}
+.oz-fs em{margin-left:auto;font-style:normal;font:600 11.5px Inter,system-ui,sans-serif;padding:2px 8px;border-radius:99px;background:#EEF5FE;color:#1D5FD0;text-decoration:none}
+.oz-fs.skip em{background:#F1F5FA;color:#7A8A9C}
+/* teklif sürümleri */
+.oz-v{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #EEF2F7}.oz-v:first-child{border-top:0}
+.oz-vi{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#F1F5FA;border:1px solid #E3EAF2;font:700 12px Inter,system-ui,sans-serif;color:#2F64C8}.oz-vi svg{width:16px;height:16px}
+.oz-vt{flex:1;min-width:0;display:flex;flex-direction:column}.oz-vt b{font:600 13.5px Inter,system-ui,sans-serif;color:#13202F}.oz-vt small{font:400 12.5px Inter,system-ui,sans-serif;color:#6B7C8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* birimler */
+.oz-units>header{flex-wrap:wrap}
+.oz-units .erp-chips button{height:28px;padding:0 9px;font-size:12.5px}
+.oz-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.oz-ug{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:12px 14px}
+.oz-u{display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;border:1px solid #E3EAF2;border-left:4px solid var(--uc);border-radius:8px;background:#fff;text-align:left;font:inherit;color:inherit}
+button.oz-u{cursor:pointer}button.oz-u:hover{background:#F7FAFD}
+.oz-ui{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--uc) 10%,#fff);color:var(--uc)}.oz-ui svg{width:16px;height:16px}
+.oz-ut{flex:1;min-width:0;display:flex;flex-direction:column}.oz-ut b{font:600 13.5px Inter,system-ui,sans-serif;color:#13202F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oz-ut small{font:400 12px Inter,system-ui,sans-serif;color:#6B7C8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oz-us{flex:none;font:600 11.5px Inter,system-ui,sans-serif;color:var(--uc)}
+.oz-more{display:block;width:100%;border:0;border-top:1px solid #EEF2F7;background:#fff;padding:9px;font:600 13px Inter,system-ui,sans-serif;color:#2F64C8;cursor:pointer}
+.oz-empty{padding:14px;font:400 13px Inter,system-ui,sans-serif;color:#7A8A9C}
+.oz-k{margin-top:2px}
+/* form */
+.oz-form{max-width:900px}
+.oz-tys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.oz-ty{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border:1.5px solid #E1E8F0;border-radius:10px;background:#fff;text-align:left;cursor:pointer;font:inherit}
+.oz-ty:hover{border-color:#9FC0E6}
+.oz-ty[aria-pressed="true"]{border-color:#2F64C8;background:#EEF5FE;box-shadow:0 0 0 3px rgba(47,100,200,.12)}
+.oz-tyi{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#F1F5FA;color:#2F64C8;margin-bottom:4px}.oz-tyi svg{width:20px;height:20px}
+.oz-ty[aria-pressed="true"] .oz-tyi{background:#2F64C8;color:#fff}
+.oz-ty b{font:700 15px Inter,system-ui,sans-serif;color:#13202F}.oz-ty small{font:400 12.5px/1.35 Inter,system-ui,sans-serif;color:#6B7C8F}
+.oz-chs{display:flex;flex-wrap:wrap;gap:6px}
+.oz-ch{height:34px;padding:0 13px;border:1px solid #D5E0EC;border-radius:99px;background:#fff;font:500 13.5px Inter,system-ui,sans-serif;color:#2B3B4D;cursor:pointer}
+.oz-ch[aria-pressed="true"]{background:#2F64C8;border-color:#2F64C8;color:#fff}
+.oz-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.oz-row>*{flex:1;min-width:180px}.oz-row>.oz-btn{flex:none;min-width:0}
+.oz-fld{display:flex;flex-direction:column;gap:5px;font:600 12.5px Inter,system-ui,sans-serif;color:#5F7088}
+.oz-fld input,.oz-row>input{height:38px;border:1px solid #D5E0EC;border-radius:8px;padding:0 12px;font:400 14px Inter,system-ui,sans-serif;color:#13202F;background:#fff}
+.oz-pg textarea{width:100%;box-sizing:border-box;border:1px solid #D5E0EC;border-radius:8px;padding:9px 12px;font:400 14px/1.45 Inter,system-ui,sans-serif;color:#13202F;resize:vertical;background:#fff}
+.oz-lbl{font:600 12.5px Inter,system-ui,sans-serif;color:#5F7088;margin-top:4px}
+.oz-upl{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px dashed #BCD0E6;border-radius:8px;background:#F7FAFD;font:600 13.5px Inter,system-ui,sans-serif;color:#2F64C8;cursor:pointer}.oz-upl svg{width:17px;height:17px}
+.oz-send{margin-top:2px}
+/* yönetim */
+.oz-pg .erp-r>svg:last-child{transform:rotate(-90deg)}
+.oz-back{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border:0;background:none;padding:4px 2px;font:600 13.5px Inter,system-ui,sans-serif;color:#2F64C8;cursor:pointer}.oz-back svg{width:15px;height:15px}
+.oz-oxr{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:6px;padding-top:10px;border-top:1px solid #EEF2F7}
+.oz-oxr span{display:flex;flex-direction:column}.oz-oxr b{font:600 13.5px Inter,system-ui,sans-serif;color:#13202F}.oz-oxr small{font:400 12px Inter,system-ui,sans-serif;color:#7A8A9C}
+.oz-sw{flex:none;width:42px;height:24px;border-radius:12px;border:0;background:#CBD6E2;position:relative;cursor:pointer;padding:0}
+.oz-sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.oz-sw[aria-pressed="true"]{background:#12805A}.oz-sw[aria-pressed="true"] i{left:21px}
+/* sol panel */
+html.r15d .own .oz-lph{margin-top:10px}
+html.r15d .own .side.lp .lplist{flex:0 1 auto}html.r15d .own .lplist.oz-list{flex:0 1 auto;max-height:34vh}
+.own .oz-lpp .lpi{color:#0E7490}
+.own .oz-lpp em.oz-st{font-style:normal;font-size:11px;color:#6B7C8F;white-space:nowrap}
+.own .oz-lph .lplt svg{width:14px;height:14px}
+.r15i .oz-pg .erp-2{display:flex;flex-direction:column;align-items:stretch}.r15i .oz-pg .erp-col{display:contents}.r15i .oz-pg .oz-next{order:-1}.r15i .oz-pg .erp-2>*,.r15i .oz-pg .erp-col>*{min-width:0;max-width:100%}.r15i .oz-pg .erp-k{grid-template-columns:repeat(3,minmax(0,1fr))}.r15i .oz-ug{grid-template-columns:minmax(0,1fr)}.r15i .oz-pg .erp-k.erp-k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1100px){.oz-pg .erp-2{display:flex;flex-direction:column;align-items:stretch}.oz-pg .erp-col{display:contents}.oz-pg .erp-2>*,.oz-pg .erp-col>*{min-width:0;max-width:100%}.oz-pg{min-width:0;max-width:100%}.oz-pg>*{min-width:0;max-width:100%}.oz-pg .oz-next{order:-1}}
+@media (max-width:760px){.oz-tys{grid-template-columns:minmax(0,1fr)}.oz-m{max-width:90%}.oz-msgs{max-height:none;min-height:200px}.oz-ug{grid-template-columns:minmax(0,1fr)}.oz-h .oz-tag{display:none}}
 </style>
 </body></html>
