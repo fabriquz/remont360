@@ -3894,6 +3894,9 @@ const D={
 });
 (window.R360_OWN_FX=window.R360_OWN_FX||[]).unshift([/^(\d+) iş bitti$/,(m,i)=>[`${m[1]} ta ish tugadi`,`Завершено работ: ${m[1]}`,`${m[1]} jobs done`][i]],[/^(\d+) \/ (\d+) imzalı$/,(m,i)=>[`${m[1]} / ${m[2]} imzolangan`,`${m[1]} / ${m[2]} подписано`,`${m[1]} / ${m[2]} signed`][i]],[/^ALINACAKLAR · (\d+) · (.+)$/,(m,i)=>[`XARIDLAR · ${m[1]} · ${m[2]}`,`ПОКУПКИ · ${m[1]} · ${m[2]}`,`TO BUY · ${m[1]} · ${m[2]}`][i]]);
 
+/* Proje özeti çevirileri */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
+"Proje özeti":["Loyiha xulosasi","Сводка проекта","Project summary"],"Şimdiki adım":["Hozirgi qadam","Текущий шаг","Current step"],"Devam et":["Davom etish","Продолжить","Continue"],"Proje tamamlandı":["Loyiha yakunlandi","Проект завершён","Project completed"]
+});
 if(window.R360_OWN_D)Object.assign(D,window.R360_OWN_D);
 const FX=window.R360_OWN_FX||[];
 const PFX=[["Öneri: ",["Taklif: ","Рекомендация: ","Suggested: "]]];
@@ -5667,7 +5670,7 @@ const ptab=(id,q)=>(S.lt&&S.lt[id])||(q.step==="takip"||q.done?"takip":q.step);
 const ctx=()=>OVR?"genel":S.r==="prop"?"proje":S.r==="mulk"?"mulk":"genel";
 function treeHTML(){const pd=pending().length;const cx=ctx();
  const props=Object.entries(PROPS).map(([id,q])=>{const on=cx!=="genel"&&id===S.pid;const c=pcol(id);const pc=q.done?100:pct(q);
-  return `<div class="lpm${on?" on":""}" style="--pc:${c}"><button class="nav lpp" data-go="prop" data-pid="${id}" data-tab="${ptab(id,q)}" aria-current="${on}" title="${q.t} · ${q.k}"><span class="lpi">${ic("r:"+(/Ofis/i.test(q.k)?"ofis":/Müstakil|Ev\b/i.test(q.k)?"ev":/Dükkân|mağaza/i.test(q.k)?"dukkan":"daire"))}</span><span class="nt1">${sname(id)}</span><em class="lpc2">%${pc}</em></button></div>`}).join("");
+  return `<div class="lpm${on?" on":""}" style="--pc:${c}"><button class="nav lpp" data-go="mulk" data-pid="${id}" data-tab="${ptab(id,q)}" aria-current="${on}" title="${q.t} · ${q.k}"><span class="lpi">${ic("r:"+(/Ofis/i.test(q.k)?"ofis":/Müstakil|Ev\b/i.test(q.k)?"ev":/Dükkân|mağaza/i.test(q.k)?"dukkan":"daire"))}</span><span class="nt1">${sname(id)}</span><em class="lpc2">%${pc}</em></button></div>`}).join("");
  return `<button class="nav lph" ${go("home")} aria-current="${S.r==="home"&&!OVR}" title="Ana sayfa">${ic("home")}<span class="nt">Ana sayfa</span>${pd?`<span class="cnt">${pd}</span>`:""}</button><div class="lptiles">${[["docs","Belgelerim","doc","teal"],["garanti","Garanti","shield","violet"]].map(([r,t,i,c])=>`<button class="lptile g-${c}" ${go(r)} title="${t}" aria-current="${!OVR&&S.r===r}">${ic(i)}<span>${t}</span></button>`).join("")}</div><div class="lpl lplh"><span class="lplt">${ic("r:bina")}<span>MÜLKLERİM</span></span><button class="lpadd" ${go("new")} title="Yeni mülk" aria-label="Yeni mülk">${ic("plus")}</button></div><div class="lplist">${props}</div>`}
 function side(){return `<aside class="side lp"><div class="brand">${LOGO("lg1")}<div class="bt"><b>remont<i>15</i></b><small>Mülk sahibi · ${__NAME()}</small></div></div>${treeHTML()}<button class="lpt" data-lpc="1" title="Paneli daralt / aç">${ic("chev")}<span class="nt">Paneli daralt</span></button></aside>`}
 const stepName=p=>p.done?"Teslim edildi":STEPS.find(s=>s[0]===p.step)[1];
@@ -6350,7 +6353,7 @@ document.addEventListener("click",e=>{if(!document.querySelector(".own"))return;
  if(d.set){if(d.set==="bcat")S.bcat=d.v;else if(d.set==="onlyOk")S.onlyOk=!S.onlyOk;else if(d.set==="have")S.have=+d.v.replace(/\D/g,"");else if(d.set==="camn")S.sheet.n=["Salon","Banyo","Mutfak"].indexOf(d.v);else if(d.set==="chgc")S.sheet.c=d.v;else if(d.set==="lang"){S.ch.lang=d.v;toast("Dil: "+d.v)}else if(d.set==="hq"){S.sheet={k:"chat"};CHAT.push({me:1,t:d.v+" hakkında sorum var"});setTimeout(()=>{CHAT.push({me:0,t:botReply(d.v)});R(true)},700)}else if(["sort","ecat","fin","bank","pmc","docf","fintab"].includes(d.set))S[d.set]=d.v;else S.ch[d.set]=d.v;R(true);return}
  if(d.tg){S.tg=true;toast("Telegram bağlandı");R(true);return}
  if(d.t)toast(d.t)});
-document.addEventListener("change",e=>{if(!document.querySelector(".own"))return;if(e.target.matches("[data-flt]")){const k=e.target.dataset.flt,v=e.target.value;if(k==="sort")S.sort=v;else if(k.startsWith("cat:"))S[k.slice(4)]=v;else{S.flt=S.flt||{};S.flt[k]=v}R(true);return}if(e.target.matches("[data-psel]")){S.pid=e.target.value;S.r="prop";S.tab=PROPS[S.pid].step;S.drawer=false;R();return}
+document.addEventListener("change",e=>{if(!document.querySelector(".own"))return;if(e.target.matches("[data-flt]")){const k=e.target.dataset.flt,v=e.target.value;if(k==="sort")S.sort=v;else if(k.startsWith("cat:"))S[k.slice(4)]=v;else{S.flt=S.flt||{};S.flt[k]=v}R(true);return}if(e.target.matches("[data-psel]")){S.pid=e.target.value;S.r="mulk";S.tab=PROPS[S.pid].step;S.drawer=false;R();return}
  if(e.target.matches("[data-up]")){const f=e.target.files&&e.target.files[0];if(!f)return;const k=e.target.dataset.up;const p=P();p.files[k]=f.name;toast("Yüklendi: "+f.name);
   if(k==="plan"){addDoc("Plan ve konsept","Mimari kat planı",S.pid,"Yüklendi");phDone(S.pid)}R(true)}
  if(e.target.matches("[data-upph]")){const f=e.target.files&&e.target.files[0];if(!f)return;const i=+e.target.dataset.upph;const p=P();const pid=S.pid;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const w=480,h=Math.round(im.height*w/im.width);const cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);let u;try{u=cv.toDataURL("image/jpeg",.72)}catch(_){u=rd.result}p.photos=p.photos||{};p.photos[i]=u;toast("Fotoğraf eklendi");if(phOk(p))addDoc("Plan ve konsept","Mevcut durum fotoğrafları",pid,"Yüklendi");phDone(pid);R(true)};im.onerror=()=>toast("Fotoğraf açılamadı");im.src=rd.result};rd.readAsDataURL(f)}});
@@ -6363,7 +6366,7 @@ const kpi=(l,v,s,k="")=>`<div class="kp ${k}"><small>${l}</small><b>${v}</b>${s?
 const qa=(a,t,i,c)=>`<button class="qa g-${c}" ${a}><span class="ti" style="color:${C[c][0]};background:${C[c][1]}">${ic(i)}</span>${t}</button>`;
 const garCount=()=>DOCS.filter(d=>d[0]==="Garanti"&&d[4]==="ok").length;
 const inBank=()=>Object.entries(PROPS).filter(([id,p])=>p.bankOk&&!p.done).reduce((a,[id])=>a+estTotal(id),0);
-const projTable=()=>`<div class="ptbl"><div class="h">Proje</div><div class="h dm">Paket</div><div class="h">Adım</div><div class="h dm">İlerleme</div><div class="h dm">Para</div><div class="h dm">Sorumlu</div>${Object.entries(PROPS).map(([id,p])=>{const a=`data-go="prop" data-pid="${id}" data-tab="${p.step==="takip"||p.done?"takip":p.step}"`;const pc=p.done?100:pct(p);return `<button class="pr" ${a}><span><b>${p.t}</b><small>${p.k}</small></span><span class="dm">${pill(p.mode,p.mode==="Remont15"?"":"mute")}</span><span>${stepName(p)}${p.step==="takip"&&p.day?`<small>${p.day}. gün / 15</small>`:""}</span><span class="dm"><span class="bar"><i style="width:${pc}%"></i></span><small>%${pc}</small></span><span class="dm">${p.done?pill("Ödendi","ok"):p.bankOk?pill("Bankada","ok"):p.bankPending?pill("İnceleniyor","warn"):pill("Bekliyor","mute")}</span><span class="dm"><small>${pmN(p)}</small></span></button>`}).join("")}</div>`;
+const projTable=()=>`<div class="ptbl"><div class="h">Proje</div><div class="h dm">Paket</div><div class="h">Adım</div><div class="h dm">İlerleme</div><div class="h dm">Para</div><div class="h dm">Sorumlu</div>${Object.entries(PROPS).map(([id,p])=>{const a=`data-go="mulk" data-pid="${id}" data-tab="${p.step==="takip"||p.done?"takip":p.step}"`;const pc=p.done?100:pct(p);return `<button class="pr" ${a}><span><b>${p.t}</b><small>${p.k}</small></span><span class="dm">${pill(p.mode,p.mode==="Remont15"?"":"mute")}</span><span>${stepName(p)}${p.step==="takip"&&p.day?`<small>${p.day}. gün / 15</small>`:""}</span><span class="dm"><span class="bar"><i style="width:${pc}%"></i></span><small>%${pc}</small></span><span class="dm">${p.done?pill("Ödendi","ok"):p.bankOk?pill("Bankada","ok"):p.bankPending?pill("İnceleniyor","warn"):pill("Bekliyor","mute")}</span><span class="dm"><small>${pmN(p)}</small></span></button>`}).join("")}</div>`;
 const PKG=[["Remont15","En hızlı, mükemmel tadilat sihirbazı","15 günde teslim",["Paranın tamamı bankada görünür olmalı: hesabınızda ya da onaylı kredi","Tüm işler konseptteki sırayla, tek planla","Tek Didox sözleşme paketi","Günlük fotoğraf, canlı kamera, her yenilikte bildirim","Garanti şemsiyesi"],"blue"],
  ["Esnek tadilat","Elinizdeki paraya göre adım adım","Süre paraya göre (tahmini)",["Bankada hazır olan paraya göre yapılabilecek işler çıkar","Sistem bu işlerin tahmini süresini gösterir","Kalan işler para bankada görününce açılır","Aynı partnerler, aynı kalite kontrolü","Garanti şemsiyesi"],"teal"]];
 const pkgCard=([n,s,d,L,c],full)=>`<section class="pk ${c}"><div class="pkh"><span class="seal sm">${ic("shield")}Garantili</span><b>${n}</b><small>${s}</small><div class="pkd">${d}</div></div>${full?`<ul>${L.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul>`:""}<div class="acts"><button class="btn sm" data-pkgnew="${n}">${ic("plus")}Bu paketle yeni mülk</button>${false&&full&&PROPS[S.pid]&&SK.indexOf(P().step)<=SK.indexOf("finans")&&!P().bankOk?`<button class="btn ghost sm" data-pkgapply="${n}" ${P().mode===n?"disabled":""}>${P().mode===n?`${P().t}: seçili`:`${P().t} projesine uygula`}</button>`:""}${full?"":`<button class="btn ghost sm" ${go("paket")}>Karşılaştır</button>`}</div></section>`;
@@ -6620,8 +6623,22 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
    .concat(pd.map(([n,t,p,tb])=>{const T0=tabT(tb);return rw(p?gop(p,tb):'data-sheet="notifs"',T0?T0[2]:"r:bildirim",t,p?esc(PROPS[p].t):"Tüm projeler",n>1?`<span class="erp-pill">${n}</span>`:"")}));
   const MX=6;const more=rows.length-MX;
   const bk=`<section class="erp-c"><header>${ic("r:kontrol-listesi")}<b>Bekleyen işler</b><em>${rows.length}</em></header>${rows.length?`<div class="erp-qg">${rows.slice(0,MX).join("")}</div>${more>0?`<details class="erp-more"><summary>Tümünü gör (${rows.length})</summary><div class="erp-qg">${rows.slice(MX).join("")}</div></details>`:""}`:`<div class="erp-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`;
-  const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header><div class="erp-ps">${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-p" style="--pc:${pcol(id)}" data-go="prop" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small>${stepName(p)}</small><span class="erp-mb"><i style="width:${pc}%"></i></span></span><em>%${pc}</em></button>`}).join("")}</div></section>`;
+  const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header><div class="erp-ps">${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-p" style="--pc:${pcol(id)}" data-go="mulk" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small>${stepName(p)}</small><span class="erp-mb"><i style="width:${pc}%"></i></span></span><em>%${pc}</em></button>`}).join("")}</div></section>`;
   return `<div class="erp-pg-wrap">${head("r:ana-sayfa",`Merhaba, ${__FIRST()}`,"")}${kpi}${bk}${pj}</div>`};
+ /* Proje özeti (2026-12-06): soldan ya da Ana sayfadan proje seçilince önce kısa özet açılır; adıma "Devam et" ya da üst menüyle geçilir. Mülk bilgileri altta aynen durur. */
+ {const VM=V.mulk;V.mulk=()=>{const h=VM();const p=P(),id=S.pid;const si=SK.indexOf(p.step);const pc=p.done?100:pct(p);
+  const k0=p.done?"teslim":p.step;const T0=tabT(k0)||["","",""];const gi=GROUPS.findIndex(g=>g[2].includes(k0));const gc=gi>=0?GROUPS[gi][1]:"#2F6FE4";
+  const ct=p.step==="takip"||p.done?"takip":p.step;
+  const now=`<div class="ps-now" style="--gc:${gc}"><span class="ps-ni">${ic(T0[2])}</span><span class="ps-nt"><small>${p.done?"Proje tamamlandı":"Şimdiki adım"}</small><b>${sNo(SNUM(k0),p.done?"ok":"now",gc)}<span>${p.done?"Teslim edildi":T0[1]}</span></b>${p.step==="takip"&&p.day&&!p.done?`<em>${p.day}. gün / 15</em>`:""}</span><button class="ps-go" ${gop(id,ct)}><span>${p.done?"Projeyi aç":"Devam et"}</span>${ic("chev")}</button></div>`;
+  const tiles=GROUPS.map(([g,c,L],k)=>{const ks=L.filter(x=>SK.includes(x)&&!skipStep(p,x));const dn=p.done?ks.length:ks.filter(x=>SK.indexOf(x)<si).length;const nw=!p.done&&ks.some(x=>SK.indexOf(x)===si);const st=ks.length&&dn===ks.length?"ok":nw?"now":"todo";
+   return `<div class="ps-g ${st}" style="--gc:${c}">${sNo(k+1,st,c)}<span class="ps-gi">${ic(GIC[g])}</span><span class="ps-gt"><b>${g}</b><small>${st==="ok"?"Bitti":st==="now"?"Şimdi":"Sırada"}</small></span><em>${dn} / ${ks.length}</em></div>`}).join("");
+  const rw=(a,i,t,n,cls="")=>`<button class="erp-q ${cls}" ${a}><span class="erp-qi">${ic(i)}</span><b>${t}</b>${n}</button>`;
+  const lt=p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad";
+  const rows=(lt?[rw(gop(id,"takip"),"r:sorun-bildir",WG[p.late][0],`<span class="erp-pill bad">1 gün geride</span>`,"bad")]:[])
+   .concat(pending().filter(x=>x[2]===id).map(([n,t,q,tb])=>{const T1=tabT(tb);return rw(gop(id,tb),T1?T1[2]:"r:bildirim",t,n>1?`<span class="erp-pill">${n}</span>`:"")}));
+  const sec=`<section class="erp-c ps"><header>${ic("r:kontrol-listesi")}<b>Proje özeti</b></header><div class="ps-b">${now}${pbar(pc,"İlerleme")}<div class="ps-gs">${tiles}</div></div></section>`+
+   (rows.length?`<section class="erp-c ps-bk"><header>${ic("r:bildirim")}<b>Bekleyen işler</b><em>${rows.length}</em></header><div class="erp-qg">${rows.join("")}</div></section>`:"");
+  return h.replace(/^(<div class="mhead"[\s\S]*?<\/div><\/div>)/,(m)=>m+sec)}}
  /* İş takvimi: KPI + grup filtresi */
  const TK=T.takip;T.takip=p=>{let h=TK(p);if(!begun(p)||!/class="gnt"/.test(h)&&!/data-tkv/.test(h))return h;
   const J=JI(p);const st=J.map(gi=>jobSt(p,gi));const dn=st.filter(s=>s.done).length,bd=st.filter(s=>!s.done&&s.k==="bad").length,go_=st.filter(s=>!s.done&&s.k!=="bad"&&s.pc).length,pl=J.length-dn-bd-go_;const pc=J.length?Math.round(dn/J.length*100):0;
@@ -7522,6 +7539,34 @@ html.r15d .own .main{background:linear-gradient(180deg,#F4F8FC 0,#F8FBFE 260px)!
 html.r15d .own .phead.pcol{padding:4px 2px 10px!important}
 @media (max-width:900px){html.r15d .own .tnav .tnb{min-width:0;padding:0 11px!important}}
 html.r15d .own .side.lp .brand{margin-top:-10px!important;height:61px;box-sizing:border-box;padding:0 8px!important;display:flex;align-items:center;margin-bottom:8px}
+/* Proje özeti (2026-12-06) */
+.erp-c.ps{margin:0 0 12px}.erp-c.ps-bk{margin:0 0 12px}
+.ps-b{display:flex;flex-direction:column;gap:12px;padding:14px}
+.ps-b .erp-pg{margin:0}
+.ps-now{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--gc) 30%,#fff);border-radius:10px;background:color-mix(in srgb,var(--gc) 7%,#fff)}
+.ps-ni{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--gc);color:#fff}.ps-ni svg{width:23px;height:23px}
+.ps-nt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ps-nt small{font:500 12.5px Inter,system-ui,sans-serif;color:#5F7088}
+.ps-nt b{display:flex;align-items:center;gap:8px;font:700 18px Inter,system-ui,sans-serif;color:#13202F;min-width:0}.ps-nt b>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps-nt em{font:500 12.5px Inter,system-ui,sans-serif;font-style:normal;color:#5F7088}
+.ps-nt .sno{flex:none;min-width:30px;height:22px;border-radius:6px;display:inline-grid;place-items:center;padding:0 6px;font:700 12px/1 Inter,system-ui,sans-serif;background:var(--gc);color:#fff;border:0}
+.ps-nt .sno.ok{background:#E8F7EF;color:#12805A}.ps-nt .sno svg{display:none}
+.ps-go{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border:0;border-radius:9px;background:#2F6FE4;color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(47,111,228,.25)}
+.ps-go:hover{background:#2560CC}.ps-go svg{width:17px;height:17px}
+.ps-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ps-g{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 11px;border:1px solid #E3EAF2;border-radius:9px;background:#fff}
+.ps-g.now{border-color:var(--gc);box-shadow:inset 0 0 0 1px var(--gc)}
+.ps-g .sno{flex:none;min-width:22px;height:22px;border-radius:11px;display:inline-grid;place-items:center;font:600 12px/1 Inter,system-ui,sans-serif;border:1.5px solid #CBD6E2;background:#fff;color:#5F7088;padding:0 5px}
+.ps-g .sno.ok{border-color:#9ED9BD;background:#E8F7EF;color:#12805A}.ps-g .sno.ok svg{display:none}
+.ps-g .sno.now{border-color:var(--gc);background:var(--gc);color:#fff}
+.ps-gi{flex:none;display:grid;place-items:center;color:var(--gc)}.ps-gi svg{width:18px;height:18px}
+.ps-gt{display:flex;flex-direction:column;min-width:0;flex:1}
+.ps-gt b{font:600 13.5px Inter,system-ui,sans-serif;color:#13202F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-gt small{font:500 12px Inter,system-ui,sans-serif;color:#7A8A9C}.ps-g.ok .ps-gt small{color:#12805A}.ps-g.now .ps-gt small{color:var(--gc)}
+.ps-g em{flex:none;font:600 12.5px Inter,system-ui,sans-serif;font-style:normal;color:#5F7088}
+@media (max-width:900px){.ps-gs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ps-go,.ps-go span{color:#fff!important}
+@media (max-width:560px){.ps-now{flex-wrap:wrap}.ps-go{width:100%;justify-content:center}.ps-gi{display:none}.ps-g{padding:8px 9px;gap:7px}.ps-gt b{white-space:normal;line-height:1.2}}
 </style>
 <script>
 /* ERP görünümü: iş takvimi grup çipleri */
