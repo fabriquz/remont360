@@ -3731,6 +3731,43 @@ Remont15: ______________`]];
  [/^Tüm iş grupları \((\d+) \/ (\d+) seçildi\)$/,(m,i)=>[`Barcha ish guruhlari (${m[1]} / ${m[2]} tanlandi)`,`Все группы работ (выбрано ${m[1]} / ${m[2]})`,`All work groups (${m[1]} / ${m[2]} chosen)`][i]],
  [/^Sonraki: (\d+)\/(\d+)$/,(m,i)=>[`Keyingi: ${m[1]}/${m[2]}`,`Далее: ${m[1]}/${m[2]}`,`Next: ${m[1]}/${m[2]}`][i]],
  [/^(\d+)\. gün$/,(m,i)=>[`${m[1]}-kun`,`День ${m[1]}`,`Day ${m[1]}`][i]]);
+/* ERP görünüm çevirileri (2026-12-06) */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
+"Sizden beklenen işler ve projelerinizin durumu.":["Sizdan kutilayotgan ishlar va loyihalaringiz holati.","Что ждут от вас и как идут ваши проекты.","What's waiting for you and how your projects are doing."],
+"Tapu ya da noter onaylı vekâletname yükleyin, platform kontrol eder.":["Kadastr hujjati yoki notarial ishonchnomani yuklang, platforma tekshiradi.","Загрузите свидетельство о праве собственности или нотариальную доверенность, платформа проверит.","Upload the title deed or a notarized power of attorney; the platform checks it."],
+"İşleri sahada kim takip edecek, seçin: siz, bir yakınınız ya da profesyonel.":["Ishlarni joyida kim kuzatadi, tanlang: siz, yaqiningiz yoki mutaxassis.","Выберите, кто будет следить за работами: вы, близкий человек или профессионал.","Choose who follows the work on site: you, a relative or a professional."],
+"Mimari planı ve odaların şimdiki fotoğraflarını yükleyin.":["Arxitektura rejasini va xonalarning hozirgi suratlarini yuklang.","Загрузите архитектурный план и текущие фото комнат.","Upload the floor plan and current photos of the rooms."],
+"Konsepti çizecek mimarı seçin.":["Konseptni chizadigan arxitektorni tanlang.","Выберите архитектора, который нарисует концепцию.","Choose the architect who will draw the concept."],
+"Mimarın tasarımını ve iş sırasını inceleyin, onaylayın.":["Arxitektor dizayni va ishlar tartibini ko'rib chiqing, tasdiqlang.","Посмотрите дизайн архитектора и порядок работ, утвердите.","Review the architect's design and work order, then approve."],
+"Her iş grubu için bir uygulayıcı seçin, sepete ekleyin.":["Har bir ish guruhi uchun ijrochi tanlang, savatga qo'shing.","Выберите исполнителя для каждой группы работ и добавьте в корзину.","Pick a contractor for each work group and add it to the basket."],
+"Odalarınız için mobilya ve dekorasyon ürünlerini seçin.":["Xonalaringiz uchun mebel va dekor mahsulotlarini tanlang.","Выберите мебель и декор для ваших комнат.","Choose furniture and decor for your rooms."],
+"Buzdolabı, çamaşır makinesi gibi beyaz eşyaları seçin.":["Muzlatgich, kir yuvish mashinasi kabi maishiy texnikani tanlang.","Выберите бытовую технику: холодильник, стиральную машину и другое.","Choose appliances such as a fridge or washing machine."],
+"Seçtiğiniz işler ve ürünler, fiyatlarıyla tek listede.":["Tanlagan ishlar va mahsulotlar narxlari bilan bitta ro'yxatda.","Выбранные работы и товары с ценами в одном списке.","Your chosen jobs and products, with prices, in one list."],
+"Paketi seçin. Para bankada görünmeden iş başlamaz.":["Paketni tanlang. Pul bankda ko'rinmaguncha ish boshlanmaydi.","Выберите пакет. Работы не начнутся, пока деньги не видны в банке.","Choose a package. No work starts until the money is visible in the bank."],
+"Her firmayla ayrı sözleşme: sonuna kadar okuyun, Didox ile imzalayın.":["Har bir firma bilan alohida shartnoma: oxirigacha o'qing, Didox orqali imzolang.","Отдельный договор с каждой фирмой: прочитайте до конца и подпишите в Didox.","A separate contract with each firm: read to the end, sign with Didox."],
+"Hangi iş hangi gün, kim yapıyor. Geciken iş kırmızı görünür.":["Qaysi ish qaysi kuni, kim bajaradi. Kechikkan ish qizil ko'rinadi.","Какая работа в какой день и кто делает. Просроченная работа видна красным.","Which job on which day, and who does it. Late jobs show in red."],
+"Sahadan günlük fotoğraf, canlı kamera ve görüntülü görüşme.":["Ob'ektdan kunlik suratlar, jonli kamera va video qo'ng'iroq.","Ежедневные фото с объекта, живая камера и видеозвонок.","Daily site photos, live camera and video call."],
+"Biten işi onaylayın, ödeme bankadan gider. Değişiklik ve sorunlar da burada.":["Tugagan ishni tasdiqlang, to'lov bankdan o'tadi. O'zgarishlar va muammolar ham shu yerda.","Подтвердите готовую работу, оплата пойдёт из банка. Изменения и проблемы тоже здесь.","Approve finished work and the bank pays. Changes and issues are here too."],
+"Evinizi teslim alın, garanti belgelerini saklayın.":["Uyingizni qabul qiling, kafolat hujjatlarini saqlang.","Примите объект и сохраните гарантийные документы.","Take over your home and keep the warranty papers."],
+"Geciken":["Kechikkan","Просрочено","Late"],
+"Biten":["Tugagan","Готово","Done"],
+"Süren":["Davom etayotgan","Идёт","In progress"],
+"Toplam iş":["Jami ish","Всего работ","Total jobs"],
+"işler sürüyor":["ishlar davom etmoqda","работы идут","work in progress"],
+"Gecikme yok":["Kechikish yo'q","Задержек нет","No delays"],
+"sizden bekleniyor":["sizdan kutilmoqda","ждут от вас","waiting for you"],
+"iş bitince ödenir":["ish tugagach to'lanadi","оплата после работы","paid when work is done"],
+"Genel ilerleme":["Umumiy jarayon","Общий прогресс","Overall progress"],
+"Gecikenler":["Kechikkanlar","Просроченные","Late"],
+"Gün geçti, iş bitmedi. Dokunun, iş takvimi açılır.":["Kun o'tdi, ish tugamadi. Bosing, ish jadvali ochiladi.","Срок прошёл, работа не закончена. Нажмите, откроется график.","The day has passed and the job isn't done. Tap to open the schedule."],
+"Salı, 2 Aralık":["Seshanba, 2-dekabr","Вторник, 2 декабря","Tuesday, 2 December"],
+"İşlerim":["Ishlarim","Мои работы","My jobs"],
+"Ekibin işleri":["Jamoa ishlari","Работы бригады","Team jobs"],
+"Bugünkü işleriniz ve hızlı düğmeler.":["Bugungi ishlaringiz va tezkor tugmalar.","Ваши работы на сегодня и быстрые кнопки.","Today's jobs and quick buttons."],
+"Ekibin işleri ve hızlı düğmeler.":["Jamoa ishlari va tezkor tugmalar.","Работы бригады и быстрые кнопки.","The team's jobs and quick buttons."],
+"Bugün iş yok":["Bugun ish yo'q","Сегодня работ нет","No jobs today"]
+});
+(window.R360_OWN_FX=window.R360_OWN_FX||[]).unshift([/^(\d+)\. gün \/ 15$/,(m,i)=>[`${m[1]}-kun / 15`,`${m[1]}-й день / 15`,`Day ${m[1]} / 15`][i]],[/^%(\d+) tamam$/,(m,i)=>[`%${m[1]} tayyor`,`${m[1]}% готово`,`${m[1]}% done`][i]],[/^(\d+) mülk$/,(m,i)=>[`${m[1]} ta mulk`,`Объектов: ${m[1]}`,`${m[1]} properties`][i]]);
+
 window.R360I18N=(()=>{
 const D={
 "Platforma gir":["Platformaga kirish","Войти на платформу","Enter the platform"],
@@ -6554,6 +6591,47 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   `<section class="hm-c"><header><b>Bekleyen işler</b></header>${rows.length?`<div class="hm-g">${rows.join("")}</div>`:`<div class="hm-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`+
   `<section class="hm-c"><header><b>Projelerim</b></header><div class="hm-ps">${proj}</div></section></div>`}}
 
+/* ===== ERP görünümü (2026-12-06): breadcrumb üst satır, sade modül çubuğu, ikonlu sayfa başlığı + tek satır açıklama, KPI kartları ===== */
+{const ED={home:"Sizden beklenen işler ve projelerinizin durumu.",yetki:"Tapu ya da noter onaylı vekâletname yükleyin, platform kontrol eder.",pm:"İşleri sahada kim takip edecek, seçin: siz, bir yakınınız ya da profesyonel.",plan:"Mimari planı ve odaların şimdiki fotoğraflarını yükleyin.",mimar:"Konsepti çizecek mimarı seçin.",konsept:"Mimarın tasarımını ve iş sırasını inceleyin, onaylayın.",isler:"Her iş grubu için bir uygulayıcı seçin, sepete ekleyin.",mobilya:"Odalarınız için mobilya ve dekorasyon ürünlerini seçin.",beyaz:"Buzdolabı, çamaşır makinesi gibi beyaz eşyaları seçin.",sepet:"Seçtiğiniz işler ve ürünler, fiyatlarıyla tek listede.",finans:"Paketi seçin. Para bankada görünmeden iş başlamaz.",sozlesme:"Her firmayla ayrı sözleşme: sonuna kadar okuyun, Didox ile imzalayın.",takip:"Hangi iş hangi gün, kim yapıyor. Geciken iş kırmızı görünür.",saha:"Sahadan günlük fotoğraf, canlı kamera ve görüntülü görüşme.",onay:"Biten işi onaylayın, ödeme bankadan gider. Değişiklik ve sorunlar da burada.",teslim:"Evinizi teslim alın, garanti belgelerini saklayın."};
+ const kindI=p=>/Ofis/i.test(p.k)?"ofis":/Müstakil|Ev\b/i.test(p.k)?"ev":"daire";
+ const tabT=k=>TABS.find(x=>x[0]===k)||null;
+ const crumbs=()=>{const sep=`<i class="erp-bs">${ic("chev")}</i>`;const home=`<button class="erp-bi${S.r==="home"?" cur":""}" data-go="home">${ic("r:ana-sayfa")}<span>Ana sayfa</span></button>`;
+  if(S.r==="home")return home;
+  if(S.r==="prop"||S.r==="mulk"){const p=P();const t=S.r==="prop"?tabT(S.tab):null;
+   return home+sep+`<button class="erp-bi${t?"":" cur"}" data-go="mulk" data-pid="${S.pid}">${ic("r:"+kindI(p))}<span>${esc(p.t)}</span></button>`+(t?sep+`<span class="erp-bi cur">${ic(t[2])}<span>${t[1]}</span></span>`:"")}
+  return home+sep+`<span class="erp-bi cur"><span>${title()}</span></span>`};
+ const HE=html;html=ov=>{let h=HE(ov);
+  h=h.replace(/(<header class="top">[\s\S]*?)<h2>[\s\S]*?<\/h2>/,`$1<h2 class="erp-bc">${crumbs()}</h2><button class="erp-hb" data-go="destek">${ic("help")}<span>Yardım</span></button>`)
+   .replace(/<summary class="av" title="Profil">([^<]*)<\/summary>/,(m,i)=>`<summary class="av erp-me" title="Profil"><span class="erp-avi">${i}</span><b>${esc(__FIRST())}</b>${ic("chev")}</summary>`)
+   .replace('<div class="app','<div class="erp app');
+  if(S.r==="prop"&&ED[S.tab])h=h.replace(/<\/h1><\/div><div class="acts">/,`</h1><p class="erp-d">${ED[S.tab]}</p></div><div class="acts">`);
+  return h};
+ /* KPI kartı */
+ const kc=(i,c,l,n,s,on)=>`<div class="erp-kc${on?" on":""}" style="--kc:${c}">${ic(i)}<span><small>${l}</small><b>${n}</b>${s?`<em>${s}</em>`:""}</span></div>`;
+ const pbar=(pc,lbl)=>`<div class="erp-pg"><span>${lbl}</span><b>%${pc}</b><div class="erp-pb"><i style="width:${pc}%"></i></div></div>`;
+ const head=(i,t,d,right="")=>`<div class="erp-h"><span class="erp-hi">${ic(i)}</span><div class="erp-ht"><h1>${t}</h1>${d?`<p class="erp-d">${d}</p>`:""}</div>${right?`<div class="erp-ha">${right}</div>`:""}</div>`;
+ /* Ana sayfa */
+ V.home=()=>{const L=Object.entries(PROPS);const pd=pending();const act=L.filter(([,p])=>!p.done).length;const inTk=L.filter(([,p])=>!p.done&&p.step==="takip").length;
+  const lt=L.filter(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");
+  const avg=L.length?Math.round(L.reduce((a,[,p])=>a+(p.done?100:pct(p)),0)/L.length):0;
+  const kpi=`<div class="erp-k">${kc("r:projeler","#2F6FE4","Aktif proje",act,`${L.length} mülk`,1)+kc("r:uygulama","#7B5CE0","Uygulamada",inTk,"işler sürüyor")+kc("r:sorun-bildir",lt.length?"#C0392B":"#12805A","Geciken",lt.length,lt.length?"1 gün geride":"Gecikme yok")+kc("r:kontrol-listesi","#D9822B","Bekleyen iş",pd.length,"sizden bekleniyor")+kc("r:bankada-para","#12805A","Bankada güvende",cur(inBank()),"iş bitince ödenir")}</div>`+pbar(avg,"Genel ilerleme");
+  const al=lt.length?`<section class="erp-c erp-al"><header>${ic("r:sorun-bildir")}<b>Gecikenler</b><em>${lt.length}</em><small>Gün geçti, iş bitmedi. Dokunun, iş takvimi açılır.</small></header>${lt.map(([id,p])=>`<button class="erp-r" ${gop(id,"takip")}><span class="erp-ri">${ic(IG[grpOf(p.late)][2])}</span><span class="erp-rt"><b>${WG[p.late][0]}</b><small><i class="bad">${p.day}. gün / 15</i> · ${esc(p.t)}</small></span><span class="erp-pill bad">1 gün geride</span></button>`).join("")}</section>`:"";
+  const rows=pd.map(([n,t,p,tb])=>{const T0=tabT(tb);return `<button class="erp-r" ${p?gop(p,tb):'data-sheet="notifs"'}><span class="erp-ri">${ic(T0?T0[2]:"r:bildirim")}</span><span class="erp-rt"><b>${t}</b><small>${p?esc(PROPS[p].t):"Tüm projeler"}${T0?` · ${T0[1]}`:""}</small></span><span class="erp-pill">${n}</span>${ic("chev")}</button>`}).join("");
+  const bk=`<section class="erp-c"><header>${ic("r:kontrol-listesi")}<b>Bekleyen işler</b><em>${pd.length}</em></header>${rows||`<div class="erp-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`;
+  const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header>${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-r erp-pr" style="--pc:${pcol(id)}" data-go="prop" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small>${stepName(p)}${p.step==="takip"&&p.day&&!p.done?` · ${p.day}. gün / 15`:""}</small><span class="erp-mb"><i style="width:${pc}%"></i></span></span><span class="erp-pc">%${pc}</span></button>`}).join("")}</section>`;
+  return `<div class="erp-pg-wrap">${head("r:ana-sayfa",`Merhaba, ${__FIRST()}`,ED.home)}${kpi}<div class="erp-2"><div class="erp-col">${al}${bk}</div><div class="erp-col">${pj}</div></div></div>`};
+ /* İş takvimi: KPI + grup filtresi */
+ const TK=T.takip;T.takip=p=>{let h=TK(p);if(!begun(p)||!/class="gnt"/.test(h)&&!/data-tkv/.test(h))return h;
+  const J=JI(p);const st=J.map(gi=>jobSt(p,gi));const dn=st.filter(s=>s.done).length,bd=st.filter(s=>!s.done&&s.k==="bad").length,go_=st.filter(s=>!s.done&&s.k!=="bad"&&s.pc).length,pl=J.length-dn-bd-go_;const pc=J.length?Math.round(dn/J.length*100):0;
+  const kpi=`<div class="erp-k">${kc("r:kontrol-listesi","#2F6FE4","Toplam iş",J.length,p.step==="takip"&&p.day?`${p.day}. gün / 15`:"",1)+kc("r:onayla","#12805A","Biten",dn,`%${pc} tamam`)+kc("r:uygulama","#7B5CE0","Süren",go_,"")+kc("r:sorun-bildir",bd?"#C0392B":"#12805A","Geciken",bd,bd?"1 gün geride":"Gecikme yok")+kc("r:takvim","#D9822B","Sırada",pl,"")}</div>`+pbar(pc,"Biten");
+  const f=(window.__erpg||{})[S.pid]||"all";let g=-1;
+  const gs=[];h=h.replace(/<div class="gr (gg|gi2)">/g,(m,k)=>{if(k==="gg"){g++;gs.push(g)}const hid=f!=="all"&&String(g)!==f;return `<div class="gr ${k}" data-g="${g}"${hid?" hidden":""}>`});
+  const gIdx=[...new Set(J.map(grpOf))];
+  const chips=/class="gnt"/.test(h)?`<div class="erp-chips"><button type="button" data-erpg="all" aria-pressed="${f==="all"}">Tümü</button>${gIdx.map((gi,k)=>`<button type="button" data-erpg="${k}" aria-pressed="${f===String(k)}">${ic(IG[gi][2])}<span>${IG[gi][0]}</span></button>`).join("")}</div>`:"";
+  h=h.replace(/<div class="seg2" role="group">[\s\S]*?<\/div>/,m=>`<div class="erp-tb">${m}${chips}</div>`);
+  return kpi+h};
+}
+
 return {html};})();
 
 /* ===== Mimar: talep → plan ve mevcut durum fotoğrafları → konsept → iş sırası (mimarın sorumluluğu) → mülk sahibi onayı ===== */
@@ -6709,6 +6787,15 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
  const CH=ROUTES.CONTRACTOR.home;ROUTES.CONTRACTOR.home=()=>{const u=me();let h=CH();
   if(isPM(u)){const ps=myProjects(u).map(p=>p.id);const n=(S.issues||[]).filter(x=>x.open&&ps.includes(x.pid)).length;return n?h+strip(kIssue()):h}
   return doneFold(h.replace(/<button class="big-btn"[\s\S]*?<\/button>/,tiles()))};
+ /* ERP görünümü (2026-12-06): usta / ekip lideri Bugün — ikonlu başlık, sayı kartları, yatay hızlı düğmeler */
+ {const CH2=ROUTES.CONTRACTOR.home;ROUTES.CONTRACTOR.home=()=>{const u=me();let h=CH2();if(isPM(u))return h;
+  const lead=O(u.org)&&O(u.org).lead===u.id;const list=myProjects(u).filter(p=>p.contract&&p.contract.org===u.org&&stepOf(p)===3);
+  const tk=list.flatMap(p=>{const s=curStage(p);return lead?s.checklist:s.checklist.filter(c=>c.who===first(u.name))});const dn=tk.filter(c=>c.done).length;
+  const kc=(i,c,l,n,on)=>`<div class="erp-kc${on?" on":""}" style="--kc:${c}">${ic(i)}<span><small>${l}</small><b>${n}</b></span></div>`;
+  const hd=`<div class="erp-h"><span class="erp-hi">${ic("r:bugun")}</span><div class="erp-ht"><h1>Bugün</h1><p class="erp-d">Salı, 2 Aralık · ${lead?"Ekibin işleri ve hızlı düğmeler.":"Bugünkü işleriniz ve hızlı düğmeler."}</p></div></div>`;
+  const kpi=`<div class="erp-k erp-k4">${kc("r:kontrol-listesi","#2F6FE4",lead?"Ekibin işleri":"İşlerim",tk.length,1)+kc("r:onayla","#12805A","Biten",dn)+kc("r:takvim","#D9822B","Kalan",tk.length-dn)+kc("r:projeler","#7B5CE0","Proje",list.length)}</div>`;
+  h=h.replace(/^<div class="phead">[\s\S]*?<\/h1><\/div>(?:<span[^>]*>[^<]*<\/span>)?<\/div>/,hd+kpi).replace('<div class="k6tiles">','<div class="k6tiles erp-t">');
+  return `<div class="erp-pg-wrap erp-k6">${h}</div>`}}
 }
 /* ===== İkiz görünüm kancaları (partner, uygulayıcı, yönetim) ===== */
 {const VIS=window.R15VIS;window.__r15role=()=>render();
@@ -7267,4 +7354,143 @@ details.tdone>summary::after{margin-left:auto}
 .own .hm-k b{white-space:nowrap}
 @media (max-width:480px){.own .hm-k>span{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:0}.own .hm-k>span svg{grid-row:span 2}.own .hm-k small{font-size:11.5px}.own .hm-pi{display:none}.own .hm-r{padding:6px 9px}.own .hm-g{gap:5px}.own .hm-p{padding:9px 10px}.own .hm-p .hm-pt b{padding-right:34px;font-size:13.5px}}
 </style>
+<style id="r15-erp">
+/* ===== ERP görünümü (2026-12-06): ERP360 örneğine göre — beyaz üst satır + breadcrumb, sade modül çubuğu, ikonlu başlık, KPI kartları, ince kenarlı kartlar ===== */
+html.r15d body{background:linear-gradient(180deg,#EDF4FB 0,#F5F9FD 320px,#F7FAFD 100%) fixed}
+/* sol panel */
+html.r15d .own .side.lp{background:#F7FAFD;border-right:1px solid #E3EAF2}
+html.r15d .own .side.lp .brand{padding:8px 8px 12px;border-bottom:1px solid #E9EFF5;margin-bottom:8px}
+html.r15d .own .side.lp .bt b{font-size:15px}html.r15d .own .side.lp .bt small{display:none!important}
+html.r15d .own .lplt{font:700 11px Inter,system-ui,sans-serif!important;letter-spacing:.08em;color:#8796A8!important;text-transform:uppercase}
+html.r15d .own .side.lp .nav{border-radius:8px;border:1px solid transparent;font-size:14px}
+html.r15d .own .side.lp .nav:hover{background:#fff;border-color:#E3EAF2}
+html.r15d .own .lpm.on .nav,html.r15d .own .nav.lph[aria-current="true"],html.r15d .own .nav.lph.on{background:#fff!important;border-color:#DCE6F0!important;box-shadow:inset 3px 0 0 #2F6FE4,0 1px 3px rgba(19,32,47,.06)!important;color:#1D5FD0!important}
+/* üst satır: breadcrumb + Yardım + dil + kişi */
+html.r15d .own .top{background:#fff!important;backdrop-filter:none;border-bottom:1px solid #E3EAF2!important;height:52px;padding:0 18px!important;gap:8px}
+html.r15d .own .top h2.erp-bc{display:flex;align-items:center;gap:2px;flex:1;min-width:0;margin:0;font:500 14px Inter,system-ui,sans-serif;color:#5F7088;overflow:hidden}
+.erp-bi{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:5px 6px;border-radius:7px;font:500 14px Inter,system-ui,sans-serif;color:#5F7088;cursor:pointer;white-space:nowrap;min-width:0}
+.erp-bi span{overflow:hidden;text-overflow:ellipsis}
+button.erp-bi:hover{background:#F2F6FA;color:#13202F}.erp-bi svg{width:16px;height:16px;flex:none;color:#7A8A9C}
+.erp-bi.cur{color:#13202F;font-weight:600;cursor:default}.erp-bi.cur svg{color:#2F6FE4}
+.erp-bs{display:inline-grid;place-items:center;color:#AEBBC9}.erp-bs svg{width:14px;height:14px}
+.erp-hb{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid #E1E8F0;border-radius:8px;background:#fff;font:500 13.5px Inter,system-ui,sans-serif;color:#2B3B4D;cursor:pointer;flex:none}
+.erp-hb:hover{border-color:#B9CFE6;background:#F7FAFD}.erp-hb svg{width:16px;height:16px;color:#5F7088}
+html.r15d .own .top .langbtn,html.r15d .own .top .tb{height:34px;border:1px solid #E1E8F0!important;border-radius:8px!important;background:#fff!important}
+html.r15d .own summary.av.erp-me{width:auto!important;height:34px!important;border-radius:8px!important;background:#fff!important;border:1px solid transparent;display:flex!important;align-items:center;gap:8px;padding:0 6px 0 2px!important;color:#13202F!important;font:600 14px Inter,system-ui,sans-serif!important}
+html.r15d .own summary.av.erp-me:hover{border-color:#E1E8F0}
+.erp-avi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3C7BE8,#2F5FC8);color:#fff;font:700 12px Inter,system-ui,sans-serif}
+html.r15d .own summary.av.erp-me>svg{width:14px;height:14px;transform:rotate(90deg);color:#8796A8}
+@media (max-width:760px){.erp-hb span,html.r15d .own summary.av.erp-me>b,html.r15d .own summary.av.erp-me>svg{display:none}.erp-hb{padding:0 9px}.erp-bi:not(.cur) span{display:none}}
+/* modül çubuğu */
+html.r15d .own .tnav{background:#fff!important;border-bottom:1px solid #E3EAF2!important;box-shadow:none!important;height:46px;padding:0 14px!important;gap:2px!important}
+html.r15d .own .tnav .tproj{display:none!important}
+html.r15d .own .tnav .tnb{background:none!important;border:0!important;box-shadow:none!important;border-radius:8px!important;padding:6px 10px!important;font:500 14.5px Inter,system-ui,sans-serif!important;color:#2B3B4D!important;gap:7px!important;height:34px}
+html.r15d .own .tnav .tnb:hover{background:#F2F6FA!important}
+html.r15d .own .tnav .tnb[aria-current="true"]{color:#1D5FD0!important;background:#EEF5FE!important}
+html.r15d .own .tnav .tnb>svg{width:17px;height:17px;color:#5F7088}html.r15d .own .tnav .tnb[aria-current="true"]>svg{color:#1D5FD0}
+html.r15d .own .tnav .tnb .sno{min-width:22px;height:22px;border-radius:11px!important;border:1.5px solid #CBD6E2!important;background:#fff!important;color:#5F7088!important;font:600 12px/1 Inter,system-ui,sans-serif!important;padding:0 5px!important;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center;gap:2px}
+html.r15d .own .tnav .tnb .sno svg{width:11px;height:11px}
+html.r15d .own .tnav .tnb .sno.ok{border-color:#9ED9BD!important;background:#E8F7EF!important;color:#12805A!important}
+html.r15d .own .tnav .tnb .sno.now{border-color:var(--gc)!important;background:var(--gc)!important;color:#fff!important}
+html.r15d .own .tnav .tnb .cv svg{width:14px;height:14px;color:#9AA8B8}
+html.r15d .own .tnav .tgen{font-size:14px}
+/* sayfa başlığı (adım sayfaları) */
+html.r15d .own .phead.pcol{background:transparent!important;border:0!important;border-top:0!important;box-shadow:none!important;padding:2px 2px 4px!important}
+html.r15d .own .phead.pcol .top2{align-items:center}
+html.r15d .own .phead h1.sth{font:700 20px Inter,system-ui,sans-serif!important;color:#13202F;gap:10px!important}
+html.r15d .own .phead .sti{width:40px!important;height:40px!important;border-radius:10px!important;background:linear-gradient(135deg,#3C7BE8,#2F5FC8)!important;color:#fff!important;box-shadow:0 4px 10px rgba(47,95,200,.22)}
+html.r15d .own .phead .sti svg{width:21px;height:21px}
+html.r15d .own .phead .sno.big{font:700 12px/1 Inter,system-ui,sans-serif!important;padding:5px 7px!important;border-radius:6px!important;height:auto!important;min-width:0!important}
+html.r15d .own .phead .top2>div:first-child{position:relative;padding-left:50px;min-height:40px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+html.r15d .own .phead .top2>div:first-child .sti{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+html.r15d .own .tnav .tnb .sno.ok svg{display:none}
+.erp-d{margin:2px 0 0;font:400 14px/1.4 Inter,system-ui,sans-serif;color:#667085}
+/* kartlar */
+html.r15d .own .card,html.r15d .own details.card{border:1px solid #E3EAF2!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(19,32,47,.04)!important;background:#fff}
+html.r15d .own .card>summary.ch{padding:11px 14px!important}
+html.r15d .own .r15si{width:30px!important;height:30px!important;border-radius:8px!important;background:#F1F5FA!important;color:#2F6FE4!important;border:1px solid #E3EAF2}
+html.r15d .own .r15h>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+html.r15d .own .r15h>div>b{font:700 15px Inter,system-ui,sans-serif}html.r15d .own .r15h>div>small{font-size:13px;color:#7A8A9C}
+html.r15d .own .row.uxr{padding:10px 14px!important;border-top:1px solid #EEF2F7}
+html.r15d .own .uxi{width:32px!important;height:32px!important;border-radius:8px!important;border:1px solid #E3EAF2;background:#F7FAFD!important}
+/* sayfa çerçevesi */
+.erp-pg-wrap{display:flex;flex-direction:column;gap:12px;max-width:1240px}
+.erp-h{display:flex;align-items:center;gap:10px;margin:2px 2px 2px}
+.erp-hi{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#3C7BE8,#2F5FC8);color:#fff;box-shadow:0 4px 10px rgba(47,95,200,.22)}
+.erp-hi svg{width:21px;height:21px}
+.erp-ht{min-width:0;flex:1}.erp-ht h1{margin:0;font:700 20px Inter,system-ui,sans-serif;color:#13202F}.erp-ht .erp-d{margin:1px 0 0}
+.erp-ha{display:flex;gap:8px}
+/* KPI */
+.erp-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.erp-k.erp-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.erp-kc{display:flex;align-items:center;gap:12px;min-width:0;background:#fff;border:1px solid #E3EAF2;border-radius:10px;padding:12px 14px}
+.erp-kc>svg{flex:none;width:22px;height:22px;color:var(--kc)}
+.erp-kc>span{display:flex;flex-direction:column;min-width:0}
+.erp-kc small{font:500 13px Inter,system-ui,sans-serif;color:#5F7088;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erp-kc b{font:700 21px/1.2 Inter,system-ui,sans-serif;color:var(--kc);white-space:nowrap}
+.erp-kc em{font:400 12.5px Inter,system-ui,sans-serif;font-style:normal;color:#7A8A9C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erp-kc.on{background:#EEF5FE;border-color:#BCD5F5}
+.erp-pg{display:flex;align-items:center;gap:8px;font:500 12.5px Inter,system-ui,sans-serif;color:#5F7088;margin:-2px 2px 0}
+.erp-pg b{font:700 12.5px Inter,system-ui,sans-serif;color:#13202F}
+.erp-pb{flex:1;height:6px;border-radius:3px;background:#E3EAF2;overflow:hidden}.erp-pb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2F6FE4,#1FBF86)}
+/* iki sütun + liste kartları */
+.erp-2{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+.erp-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.erp-c{background:#fff;border:1px solid #E3EAF2;border-radius:10px;overflow:hidden}
+.erp-c>header{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid #EEF2F7}
+.erp-c>header>svg{width:18px;height:18px;color:#2F6FE4;flex:none}
+.erp-c>header b{font:700 15px Inter,system-ui,sans-serif;color:#13202F}
+.erp-c>header em{font:600 13px Inter,system-ui,sans-serif;font-style:normal;color:#7A8A9C}
+.erp-c>header small{font:400 13px Inter,system-ui,sans-serif;color:#7A8A9C;margin-left:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erp-al{border-color:#F3CFCB}.erp-al>header{background:#FFF7F6;border-bottom-color:#F7DEDB}.erp-al>header>svg,.erp-al>header b{color:#C0392B}
+.erp-r{display:flex;align-items:center;gap:12px;width:100%;min-width:0;border:0;border-top:1px solid #EEF2F7;background:#fff;padding:10px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.erp-c>header+.erp-r{border-top:0}
+.erp-r:hover{background:#F7FAFD}
+.erp-r>svg{width:15px;height:15px;color:#AEBBC9;flex:none}
+.erp-ri{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px solid #E3EAF2;background:#F7FAFD;color:#3D5A80}
+.erp-ri svg{width:17px;height:17px}
+.erp-ri.erp-pi{border-color:transparent;color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,#fff)}
+.erp-rt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.erp-rt b{font:600 14.5px Inter,system-ui,sans-serif;color:#13202F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erp-rt small{font:400 13px Inter,system-ui,sans-serif;color:#6B7C8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erp-rt small i.bad{font-style:normal;color:#C0392B;font-weight:600}
+.erp-pill{flex:none;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;border:1px solid #E1E8F0;background:#F7FAFD;font:600 12.5px Inter,system-ui,sans-serif;color:#3B4C5F;white-space:nowrap}
+.erp-pill.bad{border-color:#F3CFCB;background:#FFF1EF;color:#C0392B}
+.erp-mb{display:block;height:4px;border-radius:2px;background:#EAF0F6;overflow:hidden;margin-top:5px;max-width:220px}.erp-mb i{display:block;height:100%;background:var(--pc);border-radius:2px}
+.erp-pc{flex:none;font:700 14px Inter,system-ui,sans-serif;color:#13202F}
+.erp-e{display:flex;align-items:center;gap:8px;color:#12805A;font:600 13.5px Inter,system-ui,sans-serif;padding:12px 14px}.erp-e svg{width:16px;height:16px}
+/* araç satırı: segment + grup çipleri */
+.erp-tb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.erp-tb .seg2{margin:0!important}
+.erp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.erp-chips button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid #E1E8F0;border-radius:999px;background:#fff;font:500 13px Inter,system-ui,sans-serif;color:#2B3B4D;cursor:pointer;white-space:nowrap}
+.erp-chips button svg{width:15px;height:15px;color:#5F7088}
+.erp-chips button:hover{border-color:#B9CFE6}
+.erp-chips button[aria-pressed="true"]{background:#2F64C8;border-color:#2F64C8;color:#fff}.erp-chips button[aria-pressed="true"] svg{color:#fff}
+.own .wrap>.erp-k{margin:0 0 10px}.own .wrap>.erp-pg{margin:0 2px 12px}
+@media (max-width:1100px){.erp-k{grid-template-columns:repeat(3,minmax(0,1fr))}.erp-2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.erp-k,.erp-k.erp-k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.erp-kc{padding:10px 11px;gap:9px}.erp-kc b{font-size:18px}.erp-chips{margin-left:0}.erp-ht h1{font-size:18px}}
+/* uygulayıcı (usta / ekip lideri) */
+.erp-k6{max-width:1080px;margin:0 auto;width:100%}
+.k6tiles.erp-t{gap:10px;margin:0}
+.k6tiles.erp-t .k6tile{flex-direction:row;justify-content:flex-start;min-height:64px;padding:10px 16px;gap:12px;border-radius:10px;border-color:#E3EAF2;box-shadow:none;font:600 15px Inter,system-ui,sans-serif}
+.k6tiles.erp-t .k6ti{width:42px;height:42px;border-radius:10px}.k6tiles.erp-t .k6ti svg{width:22px;height:22px}
+.erp-k6 details.glass{border:1px solid #E3EAF2!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(19,32,47,.04)!important;background:#fff!important;backdrop-filter:none!important}
+.erp-k6 details.glass>summary{padding:11px 14px}
+.erp-k6 .task{border-top:1px solid #EEF2F7}
+@media (max-width:640px){.k6tiles.erp-t{grid-template-columns:minmax(0,1fr)}.k6tiles.erp-t .k6tile{min-height:56px}}
+.k6side~header.topbar,header.topbar{border-bottom:1px solid #E3EAF2}
+.main .col:has(> .erp-k6){max-width:1080px!important;width:100%}
+@media (max-width:640px){html.r15d .own .top h2.erp-bc{visibility:hidden}
+.erp-k,.erp-k.erp-k4{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px;scrollbar-width:none}.erp-k::-webkit-scrollbar{display:none}
+.erp-k>.erp-kc{flex:0 0 46%;scroll-snap-align:start}
+.erp-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.erp-chips::-webkit-scrollbar{display:none}
+.erp-c>header small{display:none}}
+html.r15d .own .phead h1.sth .sno.big{align-self:center}
+</style>
+<script>
+/* ERP görünümü: iş takvimi grup çipleri */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-erpg]");if(!b)return;e.preventDefault();e.stopPropagation();const f=b.dataset.erpg;const m=location.hash.match(/proje\/([^/]+)/);window.__erpg=window.__erpg||{};if(m)window.__erpg[m[1]]=f;
+ b.parentElement.querySelectorAll("[data-erpg]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));document.querySelectorAll(".gnt .gr[data-g]").forEach(r=>{r.hidden=f!=="all"&&r.dataset.g!==f})},true);
+</script>
 </body></html>
