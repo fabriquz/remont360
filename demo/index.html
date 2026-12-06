@@ -6650,6 +6650,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   const gIdx=[...new Set(J.map(grpOf))];
   const chips=/class="gnt"/.test(h)?`<div class="erp-chips"><button type="button" data-erpg="all" aria-pressed="${f==="all"}">Tümü</button>${gIdx.map((gi,k)=>`<button type="button" data-erpg="${k}" aria-pressed="${f===String(k)}">${ic(IG[gi][2])}<span>${IG[gi][0]}</span></button>`).join("")}</div>`:"";
   h=h.replace(/<div class="seg2" role="group">[\s\S]*?<\/div>/,m=>`<div class="erp-tb">${m}${chips}</div>`);
+  if(p.step==="takip"&&p.day)h=h.replace(/(<div class="gr gg"[^>]*>)/g,`$1<span class="gtd" style="grid-column:${p.day+1}"></span>`);
   h=h.replace('<details class="card cc" data-ck="Bugün sizden beklenen"','<details class="card cc tk-today" data-ck="Bugün sizden beklenen"').replace('<details class="card cc" data-ck="İş takvimi"','<details class="card cc tk-gc" data-ck="İş takvimi"');
   return kpi+h};
 }
@@ -7660,6 +7661,36 @@ html.r15d .own details.tk-gc .gd.on{margin:0 1px}
 .r15i-pnl .erp-tb{flex-wrap:wrap!important}.r15i-pnl .erp-tb .erp-chips{flex:1 1 100%}
 @media(max-width:1000px){.own .r15i:not(.r15r)>.r15i-bg{top:52px;height:44vh}.own .r15i .r15v-log{display:none}}
 @media(max-width:640px){.erp-tb{flex-wrap:wrap!important}.erp-tb .erp-chips{flex:1 1 100%}html.r15d .own details.tk-gc .gwrap{overflow-x:auto}html.r15d .own details.tk-gc .gnt{min-width:600px}html.r15d .own details.tk-gc .gr{grid-template-columns:130px repeat(15,minmax(0,1fr))}.tk-k{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}.tk-n b{font-size:18px}.tk-c{padding:2px 7px}}
+
+/* 4.1 gantt okunur v2 (2026-12-06): net çubuk renkleri, belirgin grup başlığı, sabit gün satırı, kompakt satırlar */
+html.r15d .own details.tk-gc{overflow:clip}
+html.r15d .own details.tk-gc .gwrap{padding:0}
+html.r15d .own details.tk-gc .gr{grid-template-columns:minmax(178px,1.7fr) repeat(15,minmax(0,1fr));min-height:30px;border-bottom:1px solid #EDF2F8}
+html.r15d .own details.tk-gc .gr .gn{padding:4px 8px 4px 14px}
+html.r15d .own details.tk-gc .gr .gn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:500;color:#1B2B40}
+html.r15d .own details.tk-gc .gr.gh{position:sticky;top:116px;z-index:4;min-height:30px;background:#fff;border-bottom:1px solid #D9E4F0;box-shadow:0 2px 4px rgba(19,32,47,.05)}
+html.r15d .own details.tk-gc .gr.gh .gd{font-size:11px;color:#5F7088}
+html.r15d .own details.tk-gc .gr.gh .gd.on{background:#2F6FE4;color:#fff;border-radius:6px;margin:0 1px}
+html.r15d .own details.tk-gc .gr.gg{background:#EEF4FB;min-height:38px;border-top:1px solid #D9E4F0}
+html.r15d .own details.tk-gc .gr.gg .gn b{font-size:13px;font-weight:700;color:#13202F}
+html.r15d .own details.tk-gc .gr.gg .gn small{font-size:11px;color:#5F7088}
+html.r15d .own details.tk-gc .gbg{height:8px;border-radius:4px;background:#9DB4CF;margin:0 2px;z-index:1;position:relative}
+html.r15d .own details.tk-gc .gtd{background:rgba(47,111,228,.10);border-left:1.5px dashed #2F6FE4;border-right:1.5px dashed #2F6FE4}
+.own main.r15i:not(.r15r){padding-bottom:0}
+html.r15d .own details.tk-gc .gb{height:18px;border-radius:5px;margin:0 2px;font-size:10.5px}
+html.r15d .own details.tk-gc .gb.ok{background:#1E9E6A}
+html.r15d .own details.tk-gc .gb.go{background:#F2B705;color:#3D2E00}
+html.r15d .own details.tk-gc .gb.bad{background:#D93A30}
+html.r15d .own details.tk-gc .gb.pl{background:#C7D4E4;border:1px solid #9DB0C8;color:#3B4C5F}
+html.r15d .own details.tk-gc .gb.wt{background:#fff;color:#B25E00;border:1.5px solid #E58A00}
+html.r15d .own details.tk-gc .glg{padding:9px 14px 10px;font-size:12px;color:#3B4C5F;border-top:1px solid #EDF2F8}
+html.r15d .own details.tk-gc .glg i.ok{background:#1E9E6A}
+html.r15d .own details.tk-gc .glg i.go{background:#F2B705}
+html.r15d .own details.tk-gc .glg i.bad{background:#D93A30}
+html.r15d .own details.tk-gc .glg i.pl{background:#C7D4E4;border:1px solid #9DB0C8}
+html.r15d .own details.tk-gc .glg i.wt{background:#fff;border:1.5px solid #E58A00}
+html.r15d .own details.tk-gc .glg i.td{background:rgba(47,111,228,.10);border:1.5px dashed #2F6FE4}
+@media(max-width:640px){html.r15d .own details.tk-gc .gr.gh{position:static}html.r15d .own details.tk-gc .gr{grid-template-columns:150px repeat(15,minmax(0,1fr))}}
 </style>
 <script>
 /* ERP görünümü: iş takvimi grup çipleri */
