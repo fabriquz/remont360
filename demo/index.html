@@ -4,6 +4,21 @@
 .devr-fab svg{width:18px;height:18px;padding:5px;border-radius:8px;background:#CFE6FA;color:#0E2440;box-sizing:content-box}
 .devr-fab small{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#9FC3E6}
 .devr-fab b{font-size:12.5px;font-weight:600}
+.devr{display:flex;align-items:flex-start;gap:6px}
+.devr-rst{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:9px;border:1px solid #CFE0F2;background:#fff;color:#1C4E86;cursor:pointer;font:inherit;font-size:12px;font-weight:600;white-space:nowrap;align-self:center}
+.devr-rst svg{width:13px;height:13px;padding:4px;border-radius:7px;background:#E6F2FC;color:#1C4E86;box-sizing:content-box;fill:none;stroke:currentColor}
+.devr-rst:hover{border-color:#8DBBE6;background:#F4F9FE}
+.r15rst{position:fixed;inset:0;z-index:9500;background:rgba(14,36,64,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.r15rst-c{width:min(380px,100%);background:#fff;border-radius:16px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(14,36,64,.3);text-align:center;color:#0E1B2C}
+.r15rst-i{display:inline-flex;width:44px;height:44px;border-radius:12px;background:#E6F2FC;color:#1C4E86;align-items:center;justify-content:center;margin-bottom:10px}
+.r15rst-i svg{width:22px;height:22px;fill:none;stroke:currentColor}
+.r15rst-c b{display:block;font-size:16px;margin-bottom:6px}
+.r15rst-c p{margin:0 0 16px;font-size:13.5px;color:#5F7088;line-height:1.45}
+.r15rst-b{display:flex;gap:8px}.r15rst-b .btn{flex:1;justify-content:center}
+.r15rst-b svg{width:15px;height:15px}
+.r15rst-ok{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9500;background:#0E2440;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(14,36,64,.3)}
+@media (max-width:760px){.devr-rst span{display:none}.devr-rst{padding:4px}}
+@media print{.r15rst,.r15rst-ok{display:none}}
 .devr-pn{position:absolute;right:0;top:calc(100% + 8px);width:300px;max-height:calc(100vh - 150px);overflow:auto;background:#fff;border:1px solid #DCE6F2;border-radius:14px;box-shadow:0 18px 50px rgba(14,36,64,.22);padding:8px;color:#0E1B2C}
 .devr-hd{display:grid;grid-template-columns:1fr auto;align-items:center;padding:2px 4px 8px;border-bottom:1px solid #EEF4FD;margin-bottom:6px}
 .devr-hd b{font-size:14px}.devr-hd small{grid-column:1;color:#5F7088;font-size:11.5px}
@@ -3604,6 +3619,7 @@ Remont15: ______________`]];
 "Mülk sahibi":["Mulk egasi","Собственник","Property owner"],"Yetki verilen kişi":["Vakolat berilgan shaxs","Доверенное лицо","Authorised person"],"Mimar":["Arxitektor","Архитектор","Architect"],"Ürün ve hizmet":["Mahsulot va xizmat","Товары и услуги","Products and services"],
 "Banka":["Bank","Банк","Bank"],"Sigorta":["Sug'urta","Страхование","Insurance"],"Ekip lideri":["Brigadir","Бригадир","Team lead"],"Usta":["Usta","Мастер","Craftsman"],"Proje yöneticisi":["Loyiha menejeri","Менеджер проекта","Project manager"],
 "Müşteri":["Mijoz","Клиент","Customer"],"Partner":["Hamkor","Партнёр","Partner"],"Uygulayıcı":["Ijrochi","Исполнитель","Contractor"],"Yönetim":["Boshqaruv","Управление","Management"],"Finans":["Moliya","Финансы","Finance"],"Admin":["Admin","Админ","Admin"],
+"Demoyu sıfırla":["Demoni qayta boshlash","Сбросить демо","Reset demo"],"Demo verilerini sıfırla":["Demo ma'lumotlarini qayta boshlash","Сбросить демо-данные","Reset demo data"],"Demo verileri sıfırlansın mı?":["Demo ma'lumotlari qayta boshlansinmi?","Сбросить демо-данные?","Reset the demo data?"],"Yaptığınız tüm değişiklikler silinir. Örnek veriler geri gelir, adımlar baştan başlar.":["Siz kiritgan barcha o'zgarishlar o'chiriladi. Namuna ma'lumotlar qaytadi, qadamlar boshidan boshlanadi.","Все ваши изменения будут удалены. Вернутся примерные данные, шаги начнутся сначала.","All your changes will be deleted. Sample data comes back and the steps start over."],"Vazgeç":["Bekor qilish","Отмена","Cancel"],"Sıfırla":["Qayta boshlash","Сбросить","Reset"],"Demo verileri sıfırlandı":["Demo ma'lumotlari qayta boshlandi","Демо-данные сброшены","Demo data reset"],
 "Kapat":["Yopish","Закрыть","Close"],"Geliştirici: rol değiştir":["Dasturchi: rolni almashtirish","Разработчик: сменить роль","Developer: switch role"]});
 
 /* Dijital ikiz rol çevirileri */
@@ -6364,8 +6380,22 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
  function listHTML(n,t){const c=cur();const all=users(n,t);const k=q.trim().toLocaleLowerCase("tr");
   const f=k?all.filter(u=>(u.name+" "+(O(u.org)?.name||"")+" "+(u.note||"")).toLocaleLowerCase("tr").includes(k)):all;
   return (f.length?f.slice(0,MAX).map(u=>`<button class="devr-u${c&&c.id===u.id?" on":""}" data-act="login" data-id="${u.id}"><i>${esc(initials(u.name))}</i><span><b>${esc(u.name)}</b><small>${sub(u)}</small></span>${c&&c.id===u.id?`<em>Şu an</em>`:""}</button>`).join(""):`<div class="devr-no">Sonuç yok</div>`)+(f.length>MAX?`<div class="devr-no">${f.length-MAX} kişi daha · aramayı daraltın</div>`:"")}
+ /* Demo verilerini sıfırla: tüm demo verisi örnek veriye, adımlar başa döner. Dil, görünüm ve panel tercihleri korunur. */
+ R15STD.sifirla=R15STD.sifirla||'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>';
+ function wipe(){const lang=S.lang;
+  ["remont360-demo-v7","remont360-portfolyo-v1","remont360-sahip-v2","r15-mim-v1","r15-cc"].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+  try{sessionStorage.setItem("r15-dev","0");sessionStorage.setItem("r15-rst","1")}catch(_){}
+  S=seed();if(lang)S.lang=lang;if(V.uid&&!U(V.uid)){V.uid=null;V.scr="enter"}save();
+  if(V.uid)history.replaceState(null,"",location.pathname);location.reload()}
+ function ask(){if(document.getElementById("r15rst"))return;const m=document.createElement("div");m.id="r15rst";m.className="r15rst";
+  m.innerHTML=`<div class="r15rst-c" role="alertdialog" aria-modal="true" aria-labelledby="r15rst-t"><span class="r15rst-i">${ic("r:sifirla")}</span><b id="r15rst-t">Demo verileri sıfırlansın mı?</b><p>Yaptığınız tüm değişiklikler silinir. Örnek veriler geri gelir, adımlar baştan başlar.</p><div class="r15rst-b"><button class="btn ghost" data-rs="no">Vazgeç</button><button class="btn primary" data-rs="ok">${ic("r:sifirla")} Sıfırla</button></div></div>`;
+  document.body.appendChild(m);if(S.lang&&S.lang!=="tr")R360I18N.apply(m,S.lang);
+  const close=()=>{m.remove();document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",k);
+  m.addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(b&&b.dataset.rs==="ok"){wipe();return}if(b||e.target===m)close()});
+  setTimeout(()=>m.querySelector("[data-rs=no]").focus(),0)}
+ try{if(sessionStorage.getItem("r15-rst")==="1"){sessionStorage.removeItem("r15-rst");setTimeout(()=>{const T=document.createElement("div");T.className="r15rst-ok";T.textContent="Demo verileri sıfırlandı";if(S.lang&&S.lang!=="tr")R360I18N.apply(T,S.lang);document.body.appendChild(T);setTimeout(()=>T.remove(),2600)},400)}}catch(_){}
  function paint(){const c=cur();const w=where(c);let curT="Giriş yapılmadı";if(w)curT=`${G[w[0]][0]} · ${G[w[0]][2][w[1]][1]}`;
-  el.innerHTML=`<button class="devr-fab" data-dv="t" aria-expanded="${open}" title="Geliştirici: rol değiştir">${ic("users")}<span><small>Geliştirici</small><b>${curT}</b></span></button>`+(open?`<div class="devr-pn" role="dialog" aria-label="Rol değiştir"><div class="devr-hd"><b>Rol değiştir</b><small>Grup › tür › kullanıcı</small><button class="devr-x" data-dv="t" aria-label="Kapat">×</button></div>
+  el.innerHTML=`<button class="devr-rst" data-dv="rst" title="Demo verilerini sıfırla">${ic("r:sifirla")}<span>Demoyu sıfırla</span></button><button class="devr-fab" data-dv="t" aria-expanded="${open}" title="Geliştirici: rol değiştir">${ic("users")}<span><small>Geliştirici</small><b>${curT}</b></span></button>`+(open?`<div class="devr-pn" role="dialog" aria-label="Rol değiştir"><div class="devr-hd"><b>Rol değiştir</b><small>Grup › tür › kullanıcı</small><button class="devr-x" data-dv="t" aria-label="Kapat">×</button></div>
    ${G.map(([g,gi,T],n)=>{const op=og===n;const tot=T.reduce((a,_,t)=>a+users(n,t).length,0);return `<div class="devr-g${op?" op":""}"><button class="devr-gh" data-dv="g" data-n="${n}" aria-expanded="${op}">${ic(gi)}<span>${g}</span>${w&&w[0]===n?`<i class="devr-dot"></i>`:""}<small>${tot}</small><b class="devr-ch">›</b></button>${op?`<div class="devr-gb">${T.map(([i,t],ti)=>{const key=n+"-"+ti;const to=ot===key;const cnt=users(n,ti).length;return `<div class="devr-t${to?" op":""}"><button class="devr-th" data-dv="ty" data-k="${key}" aria-expanded="${to}">${ic(i)}<span>${t}</span>${w&&w[0]===n&&w[1]===ti?`<i class="devr-dot"></i>`:""}<small>${cnt}</small><b class="devr-ch">›</b></button>${to?`<div class="devr-tb">${cnt>5?`<label class="devr-s">${ic("search")}<input id="devr-q" type="search" placeholder="Kullanıcı ara…" value="${esc(q)}" autocomplete="off"></label>`:""}<div class="devr-l" data-n="${n}" data-t="${ti}">${listHTML(n,ti)}</div></div>`:""}</div>`}).join("")}</div>`:""}</div>`}).join("")}
    <div class="devr-ft"><button data-dv="giris">Giriş ekranı</button><button data-dv="site">Tanıtım sitesi</button></div></div>`:"");
   if(S.lang&&S.lang!=="tr")R360I18N.apply(el,S.lang)}
@@ -6376,6 +6406,7 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
    if(v==="t"){open=!open;if(open){const w=where(cur());og=w?w[0]:-1;ot=w?w.join("-"):"";q=""}try{sessionStorage.setItem("r15-dev",open?"1":"0")}catch(_){}}
    if(v==="giris"){V.uid=null;V.scr="enter";V.adm=false;V.eg="CUSTOMER";V.er=null;save();render();}
    if(v==="site"){V.uid=null;V.scr="site";save();render();}
+   if(v==="rst"){ask();return}
    paint();return}
   if(e.target.closest("[data-act=login]")){open=false;try{sessionStorage.setItem("r15-dev","0")}catch(_){}
    setTimeout(()=>{window.scrollTo({top:0,behavior:"instant"});paint()},0)}});
