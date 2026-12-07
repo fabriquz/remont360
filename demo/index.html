@@ -1897,6 +1897,24 @@ button.pf-j{cursor:pointer}button.pf-j:hover{border-color:#2F6FE4}
 .own .shempty{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);padding:34px 14px}
 .own .shempty svg{width:18px;height:18px}
 .own .shcredit{padding:0 14px 10px;color:var(--muted);font-size:11px;text-align:right}
+.own .lphz{margin:2px 0 4px 30px;width:calc(100% - 36px);font-size:12.5px;padding:6px 9px;border-radius:8px;color:var(--muted)}
+.own .lphz svg{width:15px;height:15px}
+.own .lphz[aria-current=true]{background:#F3F8FF;color:var(--acc);font-weight:600}
+.own .hzcats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.own .hzcats .shcat{flex:1 1 130px}
+.own .hzcats .hzsub{border-style:dashed}
+.own .hzi{aspect-ratio:16/7;cursor:default}
+.own .hzi .shph svg{width:30%;height:52%}
+.own .hzper{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#fff;color:var(--acc);border:1px solid #D6E4F5}
+.own .hzc .shp small{font-size:12px;font-weight:500;color:var(--muted)}
+.own .hzq{font-size:14px;color:var(--muted)}
+.own .hzsel{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+.own .hzsel svg{width:17px;height:17px;color:var(--acc)}
+.own .hzcta{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:12px;border:1px solid #D6E4F5;background:#F5F9FF}
+.own .hzct{width:42px;height:42px;border-radius:11px;background:#fff;color:var(--acc);display:grid;place-items:center;border:1px solid #D6E4F5;flex:none}
+.own .hzct svg{width:22px;height:22px}
+.own .hzctt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.own .hzctt small{color:var(--muted)}
 .own .shsum{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;background:#0E2240;color:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(14,34,64,.25);width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
 .own .shsi{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center}
 .own .shsi svg{width:18px;height:18px}
@@ -3922,6 +3940,48 @@ const D={
 /* Proje özeti çevirileri */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
 "Proje özeti":["Loyiha xulosasi","Сводка проекта","Project summary"],"Şimdiki adım":["Hozirgi qadam","Текущий шаг","Current step"],"Devam et":["Davom etish","Продолжить","Continue"],"Proje tamamlandı":["Loyiha yakunlandi","Проект завершён","Project completed"],"Sıradaki iş":["Navbatdagi ish","Следующее дело","Next task"],"Diğer bekleyenler":["Boshqa kutilayotganlar","Другие ожидающие","Other pending"],"Tamamlandı":["Yakunlandi","Завершено","Completed"]
 });
+/* Ev hizmetleri çevirileri (2026-12-07) */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
+"Ev hizmetleri":["Uy xizmatlari","Услуги для дома","Home services"],
+"taşınma, internet, güvenlik, bakım":["ko'chish, internet, xavfsizlik, xizmat ko'rsatish","переезд, интернет, охрана, обслуживание","moving, internet, security, maintenance"],
+"İnternet ve TV":["Internet va TV","Интернет и ТВ","Internet and TV"],"Güvenlik":["Xavfsizlik","Охрана","Security"],"Bakım ve temizlik":["Xizmat va tozalash","Обслуживание и уборка","Maintenance and cleaning"],"Kiraya verme":["Ijaraga berish","Сдача в аренду","Renting out"],
+"Aboneliklerim":["Obunalarim","Мои подписки","My subscriptions"],"Siparişlerim":["Buyurtmalarim","Мои заказы","My orders"],
+"Ev taşıma (nakliye)":["Uy ko'chirish (yuk tashish)","Переезд (перевозка)","Home moving (transport)"],"Kamyonet, 2 taşıyıcı, paketleme":["Furgon, 2 yuk tashuvchi, qadoqlash","Фургон, 2 грузчика, упаковка","Van, 2 movers, packing"],
+"İnşaat sonrası temizlik":["Ta'mirdan keyingi tozalash","Уборка после ремонта","Post-renovation cleaning"],"Toz, boya lekesi, camlar":["Chang, bo'yoq dog'lari, oynalar","Пыль, пятна краски, окна","Dust, paint stains, windows"],
+"Eski eşya alımı":["Eski jihozlarni sotib olish","Выкуп старой мебели","Old furniture buy-back"],"Eski mobilya ve beyaz eşya":["Eski mebel va maishiy texnika","Старая мебель и техника","Old furniture and appliances"],
+"Ev interneti 50 Mbit/s":["Uy interneti 50 Mbit/s","Домашний интернет 50 Мбит/с","Home internet 50 Mbit/s"],"Ev interneti 100 Mbit/s":["Uy interneti 100 Mbit/s","Домашний интернет 100 Мбит/с","Home internet 100 Mbit/s"],"Fiber, kurulum dahil":["Optika, o'rnatish bilan","Оптика, подключение включено","Fiber, installation included"],
+"İnternet + TV paketi":["Internet + TV paketi","Пакет интернет + ТВ","Internet + TV package"],"100 Mbit/s ve TV kanalları":["100 Mbit/s va TV kanallari","100 Мбит/с и ТВ-каналы","100 Mbit/s and TV channels"],
+"Ofis interneti 300 Mbit/s":["Ofis interneti 300 Mbit/s","Офисный интернет 300 Мбит/с","Office internet 300 Mbit/s"],"Fiber, sabit IP":["Optika, statik IP","Оптика, статический IP","Fiber, static IP"],
+"Alarm ve kamera izleme":["Signalizatsiya va kamera kuzatuvi","Сигнализация и видеонаблюдение","Alarm and camera monitoring"],"7/24 izleme merkezi":["7/24 kuzatuv markazi","Пульт охраны 24/7","24/7 monitoring centre"],
+"Akıllı kilit":["Aqlli qulf","Умный замок","Smart lock"],"Telefonla açılır, kurulum dahil":["Telefon bilan ochiladi, o'rnatish bilan","Открывается телефоном, установка включена","Opens by phone, installation included"],
+"Görüntülü diafon":["Videodomofon","Видеодомофон","Video intercom"],"Kapıdakini telefonda görün":["Eshik oldidagini telefonda ko'ring","Видите гостя на телефоне","See who is at the door on your phone"],
+"Klima bakımı":["Konditsioner xizmati","Обслуживание кондиционера","Air conditioner service"],"Yılda bir, filtre ve gaz kontrolü":["Yiliga bir marta, filtr va gaz tekshiruvi","Раз в год, фильтр и фреон","Once a year, filter and gas check"],
+"Kombi bakımı":["Qozon xizmati","Обслуживание котла","Boiler service"],"Yılda bir, kış öncesi":["Yiliga bir marta, qishdan oldin","Раз в год, перед зимой","Once a year, before winter"],
+"Su arıtma filtresi":["Suv tozalash filtri","Фильтр для воды","Water filter"],"Filtre değişimi":["Filtrni almashtirish","Замена фильтра","Filter replacement"],
+"Düzenli ev temizliği":["Muntazam uy tozalash","Регулярная уборка","Regular home cleaning"],"Haftada bir":["Haftada bir marta","Раз в неделю","Once a week"],
+"Halı ve cam yıkama":["Gilam va oyna yuvish","Мойка ковров и окон","Carpet and window washing"],"Tek sefer":["Bir martalik","Разово","One-off"],
+"İlaçlama":["Dezinseksiya","Дезинсекция","Pest control"],"Böcek ve haşere":["Hasharot va zararkunandalar","Насекомые и вредители","Insects and pests"],
+"Saatlik usta":["Soatbay usta","Мастер на час","Handyman by the hour"],"Küçük tamirler":["Mayda ta'mirlar","Мелкий ремонт","Small repairs"],
+"Kiracı bulma":["Ijarachi topish","Поиск арендатора","Finding a tenant"],"İlan, görüşme, sözleşme":["E'lon, uchrashuv, shartnoma","Объявление, показы, договор","Listing, viewings, contract"],
+"Kira yönetimi":["Ijarani boshqarish","Управление арендой","Rental management"],"Kira takibi, arıza, iletişim":["Ijara nazorati, nosozlik, aloqa","Контроль оплаты, поломки, связь","Rent tracking, repairs, contact"],
+"Kiraya hazırlama":["Ijaraga tayyorlash","Подготовка к сдаче","Preparing to rent out"],"Temizlik ve ilan fotoğrafları":["Tozalash va e'lon suratlari","Уборка и фото для объявления","Cleaning and listing photos"],
+"Teklifle":["Taklif bo'yicha","По предложению","On quote"],"Teklif iste":["Taklif so'rash","Запросить предложение","Request a quote"],"Aylık":["Oylik","Ежемесячно","Monthly"],"Yıllık":["Yillik","Ежегодно","Yearly"],
+"/ ay":["/ oy","/ мес","/ month"],"/ yıl":["/ yil","/ год","/ year"],"Sonraki ödeme":["Keyingi to'lov","Следующий платёж","Next payment"],"İptal et":["Bekor qilish","Отменить","Cancel"],"İptal edildi":["Bekor qilindi","Отменено","Cancelled"],"Abonelik iptal edildi":["Obuna bekor qilindi","Подписка отменена","Subscription cancelled"],
+"Bu mülkte abonelik yok.":["Bu mulkda obuna yo'q.","У этого объекта нет подписок.","No subscriptions for this property."],"Sipariş yok.":["Buyurtma yo'q.","Заказов нет.","No orders."],
+"Planlandı":["Rejalashtirildi","Запланировано","Planned"],"Siparişi onayla":["Buyurtmani tasdiqlash","Подтвердить заказ","Confirm order"],"Siparişiniz partnere gitti":["Buyurtmangiz hamkorga yuborildi","Заказ отправлен партнёру","Your order was sent to the partner"],
+"Ödeme Remont15 üzerinden yapılır, iş bitince partnere aktarılır.":["To'lov Remont15 orqali amalga oshiriladi, ish tugagach hamkorga o'tkaziladi.","Оплата идёт через Remont15 и переводится партнёру после работы.","Payment goes through Remont15 and is passed to the partner when the job is done."],
+"Taşınmaya hazır mısınız?":["Ko'chishga tayyormisiz?","Готовы к переезду?","Ready to move in?"],"Taşınma, temizlik, internet":["Ko'chish, tozalash, internet","Переезд, уборка, интернет","Moving, cleaning, internet"],
+"Klima bakımı zamanı yaklaşıyor":["Konditsioner xizmati vaqti yaqinlashmoqda","Скоро обслуживание кондиционера","Air conditioner service is coming up"],"yıllık bakım":["yillik xizmat","ежегодное обслуживание","yearly service"],
+"Hizmet partneri":["Xizmat hamkori","Сервисный партнёр","Service partner"],"Hizmet partnerleri":["Xizmat hamkorlari","Сервисные партнёры","Service partners"],"Her ay abonelikten, tek seferlik işten":["Har oy obunadan, bir martalik ishdan","Ежемесячно с подписок, с разовых работ","Monthly from subscriptions, per one-off job"],"Abonelikler":["Obunalar","Подписки","Subscriptions"],"Aktif abonelik":["Faol obuna","Активные подписки","Active subscriptions"],
+"Hizmet":["Xizmat","Услуга","Service"],"Ücret (örnek)":["Narx (namuna)","Цена (пример)","Fee (sample)"],"Ne zaman":["Qachon","Когда","When"],"Teslim günü":["Topshirish kuni","В день сдачи","On handover day"],"Hemen":["Darhol","Сразу","Right away"],
+"Ödeme Remont15 üzerinden":["To'lov Remont15 orqali","Оплата через Remont15","Paid via Remont15"],"Kabul et, gün ver":["Qabul qilish, kun belgilash","Принять, назначить день","Accept, set a date"],"Kabul et, aboneliği başlat":["Qabul qilish, obunani boshlash","Принять, начать подписку","Accept, start subscription"],"İş tamamlandı":["Ish bajarildi","Работа выполнена","Job done"],
+"Mülk sahipleri hizmet isteyince burada görünür.":["Mulk egalari xizmat so'rasa, shu yerda ko'rinadi.","Заявки владельцев появятся здесь.","Owner requests appear here."],"Henüz aktif abonelik yok.":["Hali faol obuna yo'q.","Пока нет активных подписок.","No active subscriptions yet."],
+"TAMAMLANAN İŞLER":["BAJARILGAN ISHLAR","ВЫПОЛНЕННЫЕ РАБОТЫ","COMPLETED JOBS"],"Ödemeler Remont15 üzerinden gelir. Platform komisyonu düşülerek aktarılır.":["To'lovlar Remont15 orqali keladi. Platforma komissiyasi ushlab qolinib o'tkaziladi.","Оплата приходит через Remont15 за вычетом комиссии платформы.","Payments come through Remont15, minus the platform commission."],
+"Hizmet talebi":["Xizmat so'rovi","Заявка на услугу","Service request"],"Mülk sahibine gün bildirildi":["Mulk egasiga kun xabar qilindi","Владельцу сообщили дату","Date sent to the owner"],"Abonelik başladı":["Obuna boshlandi","Подписка началась","Subscription started"],
+"Yerel İnternet A (örnek)":["Mahalliy Internet A (namuna)","Местный интернет A (пример)","Local Internet A (sample)"],"Yerel Ev Hizmetleri B (örnek)":["Mahalliy uy xizmatlari B (namuna)","Местные услуги B (пример)","Local Home Services B (sample)"],"Yerel Güvenlik C (örnek)":["Mahalliy xavfsizlik C (namuna)","Местная охрана C (пример)","Local Security C (sample)"],
+"Taşınma, bakım ve temizlik":["Ko'chish, xizmat va tozalash","Переезд, обслуживание и уборка","Moving, maintenance and cleaning"],"Alarm, kamera, akıllı kilit":["Signalizatsiya, kamera, aqlli qulf","Сигнализация, камеры, умный замок","Alarm, cameras, smart lock"],
+"Hizmet · internet ve TV":["Xizmat · internet va TV","Услуги · интернет и ТВ","Service · internet and TV"],"Hizmet · taşınma, bakım, temizlik":["Xizmat · ko'chish, xizmat, tozalash","Услуги · переезд, обслуживание, уборка","Service · moving, maintenance, cleaning"],"Hizmet · güvenlik":["Xizmat · xavfsizlik","Услуги · охрана","Service · security"]
+});
+window.R360_OWN_FX=window.R360_OWN_FX||[];window.R360_OWN_FX.push([/^(\d+) hizmet$/,(m,i)=>[`${m[1]} ta xizmat`,`Услуг: ${m[1]}`,`${m[1]} services`][i]],[/^(\d+) aktif$/,(m,i)=>[`${m[1]} ta faol`,`Активных: ${m[1]}`,`${m[1]} active`][i]]);
 if(window.R360_OWN_D)Object.assign(D,window.R360_OWN_D);
 const FX=window.R360_OWN_FX||[];
 const PFX=[["Öneri: ",["Taklif: ","Рекомендация: ","Suggested: "]]];
@@ -4776,6 +4836,7 @@ function yUsers(){
   return head("Admin","Kullanıcılar ve Partnerler")+
   box("brush","Tasarım partnerleri",`${orgs("design").length} firma`,orgs("design").map(orow).join(""),{open:true,id:"ud"})+
   box("sofa","Eşya partnerleri",`${orgs("furnish").length} firma`,orgs("furnish").map(orow).join(""),{id:"uf"})+
+  box("truck","Hizmet partnerleri",`${orgs("service").length} firma`,orgs("service").map(orow).join(""),{id:"uh"})+
   box("hardhat","Usta ekipleri","Yalnızca doğrulanmışlar teklif verir",orgs("team").map(orow).join("")+S.users.filter(x=>x.group==="CONTRACTOR"&&x.verify<2).map(x=>`<div class="kv"><span>${x.name}</span>${pill(x.verify?"warn":"mut",VERIFY[x.verify])}</div>`).join(""),{id:"ut"})+
   box("shield","Proje yöneticileri",`${orgs("pm").length} kişi`,orgs("pm").map(orow).join(""),{id:"upm"})+
   box("users","Yönetim ekibi","İzinleri açıp kapatın",S.users.filter(x=>x.group==="MANAGEMENT").map(x=>`<div class="kv"><b>${x.name}</b>${x.id===V.uid?pill("mut","Siz"):""}</div><div class="chips">${["finance","admin"].map(k=>`<button class="chip" data-act="mperm" data-u="${x.id}" data-k="${k}" aria-pressed="${(x.perms||[]).includes(k)}" ${x.id===V.uid&&k==="admin"?"disabled":""}>${PERM_TR[k]}</button>`).join("")}</div>`).join(""),{id:"um"})+
@@ -5292,7 +5353,7 @@ function vSatis(){const K=[["Talep",[["Yashnobod ofis","140 m² · web"],["Serge
  return W(kHead("Satış takibi","Talepten sözleşmeye her müşteri")+kStat([["Talep → keşif","%62"],["Keşif → teklif","%85"],["Teklif → sözleşme","%41"],["Ortalama m²","88"]])+
  `<div class="k-kan">${K.map(([h,L])=>`<div class="k-kc"><h4>${h}<span class="k-pill mute">${L.length}</span></h4>${L.map(([t,s])=>`<button class="it" data-k6="t" data-v="${t}: müşteri kartı açılır">${t}<small>${s}</small></button>`).join("")}</div>`).join("")}</div><p class="k-note">Oranlar örnek veridir.</p>`)}
 function vOnay(){const k=K6();return W(kHead("Partner onayları","Belgeleri kontrol edip onaylayın")+kCard("Onay bekleyenler","",[["Aysel İnşaat","Kapı ve pencere · 6/6 belge"],["Abdullah Yılmaz Akıllı Ev","Akıllı ev · 5/6 belge, sigorta eksik"],["Usta Pro (örnek)","Uygulayıcı · 4/6 belge"]].map(([t,s])=>`<div class="k-row"><span class="k-t">${t}<small>${s}</small></span>${k.ap[t]?kPill(k.ap[t]==="ok"?"Onaylandı":"Eksik istendi",k.ap[t]==="ok"?"ok":"warn"):`<button class="k-btn sm" data-k6="ap" data-key="${t}" data-v="ok">Onayla</button><button class="k-btn sm ghost" data-k6="ap" data-key="${t}" data-v="no">Eksik iste</button>`}</div>`).join("")))}
-function vRapor(){return W(kHead("Komisyon raporu","Banka her ödemede komisyonu ayırır")+kAlert("info","Komisyon oranlarını siz belirlersiniz. Aşağıdaki oranlar boş bırakıldı.")+kCard("Partner türüne göre","",[["Uygulayıcı ekipler","Aşama ödemelerinden"],["İç mimarlar","Konsept bedelinden"],["Eşya satıcıları","Satış tutarından"],["Bankalar","Kredi başına"],["Sigorta","Poliçe başına"]].map(([t,s])=>kRow(null,t,s,kPill("% __","warn"))).join("")))}
+function vRapor(){return W(kHead("Komisyon raporu","Banka her ödemede komisyonu ayırır")+kAlert("info","Komisyon oranlarını siz belirlersiniz. Aşağıdaki oranlar boş bırakıldı.")+kCard("Partner türüne göre","",[["Uygulayıcı ekipler","Aşama ödemelerinden"],["İç mimarlar","Konsept bedelinden"],["Eşya satıcıları","Satış tutarından"],["Bankalar","Kredi başına"],["Sigorta","Poliçe başına"],["Hizmet partnerleri","Her ay abonelikten, tek seferlik işten"]].map(([t,s])=>kRow(null,t,s,kPill("% __","warn"))).join("")))}
 function vPaz(){const room=(w,f,before)=>`<svg viewBox="0 0 160 100" width="100%" style="display:block"><rect width="160" height="100" fill="${w}"/><rect y="70" width="160" height="30" fill="${f}"/>${before?'<path d="M20 30l15 10M60 20l10 20M110 35l20-8" stroke="#9A948B" stroke-width="2"/><rect x="100" y="50" width="30" height="20" fill="#A8A29A"/>':'<rect x="105" y="18" width="34" height="40" fill="#CFE3F1" stroke="#E6E1D8" stroke-width="3"/><rect x="15" y="50" width="62" height="20" rx="4" fill="#7F96AE"/><rect x="20" y="42" width="52" height="12" rx="4" fill="#8FA5BC"/>'}</svg>`;
  return W(kHead("Pazarlama","Önce ve sonra galerisi, tavsiye programı")+kCard("Önce / sonra galerisi","Tanıtım sitesinde gösterilir",`<div class="k-cb"><div class="k-ba"><figure>${room("#C9C4BC","#9E9890",1)}<figcaption>Önce · kaba inşaat</figcaption></figure><figure>${room("#F1EEE8","#D8C6A6")}<figcaption>15 gün sonra</figcaption></figure></div><p class="k-note">Gerçek proje fotoğrafları partnerlerden yüklenecek.</p></div>`)+
  kCard("Tavsiye programı","Arkadaşını getiren müşteriye indirim",`<div class="k-cb"><div class="k-acts"><span class="k-pill" style="font-size:15px;padding:7px 14px">DILNOZA15</span><span class="k-pill warn">indirim oranı: siz belirleyin</span></div><div class="k-legend"><span>Bu ay kullanılan kod: <b>6</b></span><span>Sözleşmeye dönen: <b>2</b></span></div></div>`))}
@@ -5493,6 +5554,50 @@ return {view,strip,drawer,allowed,fill};
 })();
 
 ROUTES.PARTNER.portfolyo=PFM.view;ROUTES.CONTRACTOR.portfolyo=PFM.view;
+/* ===== Hizmet partneri (Ev hizmetleri, 2026-12-07) ===== */
+const SVC_SEED=()=>({orgs:[
+  {id:"h1",name:"Yerel İnternet A (örnek)",kind:"service",rating:4.6,verified:true,lead:"u24",about:"İnternet ve TV"},
+  {id:"h2",name:"Yerel Ev Hizmetleri B (örnek)",kind:"service",rating:4.7,verified:true,lead:"u25",about:"Taşınma, bakım ve temizlik"},
+  {id:"h3",name:"Yerel Güvenlik C (örnek)",kind:"service",rating:4.5,verified:true,lead:"u26",about:"Alarm, kamera, akıllı kilit"}],
+ users:[
+  {id:"u24",name:"Jasur Karimov",group:"PARTNER",org:"h1",demo:true,note:"Hizmet · internet ve TV"},
+  {id:"u25",name:"Madina Tursunova",group:"PARTNER",org:"h2",demo:true,note:"Hizmet · taşınma, bakım, temizlik"},
+  {id:"u26",name:"Sardor Nazarov",group:"PARTNER",org:"h3",demo:true,note:"Hizmet · güvenlik"}],
+ svc:[
+  {id:"v1",pid:"p2",uid:"u1",org:"h1",n:"Ev interneti 100 Mbit/s",per:"ay",price:15,st:"NEW",date:"Bugün",when:"Teslim günü"},
+  {id:"v2",pid:"p1",uid:"u1",org:"h1",n:"İnternet + TV paketi",per:"ay",price:20,st:"NEW",date:"Dün",when:"Teslim günü"},
+  {id:"v3",pid:"p3",uid:"u1",org:"h1",n:"Ev interneti 100 Mbit/s",per:"ay",price:15,st:"ACTIVE",date:"28.11",next:"01.01.2027"},
+  {id:"v4",pid:"p2",uid:"u1",org:"h2",n:"İnşaat sonrası temizlik",per:"kez",price:90,st:"NEW",date:"Bugün",when:"Teslim günü"},
+  {id:"v5",pid:"p3",uid:"u1",org:"h2",n:"Klima bakımı",per:"yıl",price:30,st:"ACTIVE",date:"28.11",next:"01.06.2027"},
+  {id:"v6",pid:"p3",uid:"u1",org:"h3",n:"Alarm ve kamera izleme",per:"ay",price:25,st:"ACTIVE",date:"28.11",next:"01.01.2027"},
+  {id:"v7",pid:"p2",uid:"u1",org:"h3",n:"Akıllı kilit",per:"kez",price:180,st:"NEW",date:"Dün",when:"Hemen"}]});
+const svcAdd=s=>{if(!s||!s.orgs||s.orgs.some(o=>o.kind==="service"))return s;const x=SVC_SEED();s.orgs.push(...x.orgs);s.users.push(...x.users);s.svc=x.svc;return s};
+{const SD0=seed;seed=function(){return svcAdd(SD0())}}
+svcAdd(S);
+const usd=n=>`${fmt(n)} $`;
+const SVST={NEW:["warn","Yeni talep"],PLANNED:["acc","Planlandı"],DONE:["ok","Tamamlandı"],ACTIVE:["ok","Aktif abonelik"]};
+const svcPer=x=>x.per==="ay"?"/ ay":x.per==="yıl"?"/ yıl":"";
+const svcQueue=()=>{const o=myOrg();return (S.svc||[]).filter(x=>x.org===o.id&&(x.st==="NEW"||x.st==="PLANNED"))};
+const svcBox=(x,open)=>{const p=Pj(x.pid);const c=U(x.uid);
+ return box(x.per==="kez"?"truck":"clock",`${esc(c.name)} · <span>${x.n}</span>`,`${esc(p.title)} · <span>${SVST[x.st][1]}</span>`,
+ `<div class="kv"><span>Mülk</span><b>${esc(p.title)} · ${p.area} m²</b></div><div class="kv"><span>Hizmet</span><b>${x.n}</b></div><div class="kv"><span>Ücret (örnek)</span><b>${usd(x.price)} <span>${svcPer(x)}</span></b></div>`+
+ (x.when?`<div class="kv"><span>Ne zaman</span><b>${x.when}</b></div>`:"")+(x.next?`<div class="kv"><span>Sonraki ödeme</span><b>${x.next}</b></div>`:"")+
+ `<div class="chips">${pill("ok","Ödeme Remont15 üzerinden")}${pill("mut",x.per==="kez"?"Tek sefer":x.per==="ay"?"Aylık":"Yıllık")}</div>`+
+ (x.st==="NEW"?`<button class="btn primary" data-act="svcok" data-v="${x.id}">${ic("check")} ${x.per==="kez"?"Kabul et, gün ver":"Kabul et, aboneliği başlat"}</button>`:x.st==="PLANNED"?`<button class="btn primary" data-act="svcdone" data-v="${x.id}">${ic("check")} İş tamamlandı</button>`:""),{open,id:"sv"+x.id})};
+function svHome(){const o=myOrg();const q=svcQueue();const all=(S.svc||[]).filter(x=>x.org===o.id);
+ return head(o.name,"Talepler",sample)+`<div class="tiles"><div class="glass tile"><small>Bekleyen</small><span class="big">${q.length}</span></div><div class="glass tile"><small>Aktif abonelik</small><span class="big">${all.filter(x=>x.st==="ACTIVE").length}</span></div></div>`+
+ (q.length?q.map((x,i)=>svcBox(x,i===0)).join(""):`<div class="done-state"><span class="ok-c">${ic("check",2.5)}</span><h3>Bekleyen talep yok</h3><p>Mülk sahipleri hizmet isteyince burada görünür.</p></div>`)}
+function svSubs(){const o=myOrg();const all=(S.svc||[]).filter(x=>x.org===o.id&&x.st==="ACTIVE");const done=(S.svc||[]).filter(x=>x.org===o.id&&x.st==="DONE");
+ return head(o.name,"Abonelikler")+(all.length?all.map(x=>svcBox(x,false)).join(""):hint("Henüz aktif abonelik yok."))+(done.length?`<div class="label">TAMAMLANAN İŞLER · ${done.length}</div>`+done.map(x=>svcBox(x,false)).join(""):"")+hint("Ödemeler Remont15 üzerinden gelir. Platform komisyonu düşülerek aktarılır.")}
+{const NV=navOld;navOld=function(){const u=me();if(u.group==="PARTNER"&&myOrg()?.kind==="service")return [["home","list","Talepler"],["subs","clock","Abonelikler"]];return NV()}}
+{const BD=badge;badge=function(k){const u=me();if(u.group==="PARTNER"&&k==="home"&&myOrg()?.kind==="service")return svcQueue().length;return BD(k)}}
+{const TD=todo;todo=function(u=me()){const out=TD(u);const o=u.org?O(u.org):null;if(o?.kind==="service")svcQueue().forEach(x=>out.push({icon:"list",t:`Hizmet talebi · ${x.n}`,s:`${U(x.uid).name} · ${Pj(x.pid).title}`,act:`data-act="go" data-r="home"`}));return out}}
+{const PH=ROUTES.PARTNER.home;ROUTES.PARTNER.home=()=>myOrg().kind==="service"?svHome():PH();ROUTES.PARTNER.subs=svSubs}
+PERM_TR.service="Hizmet partneri";
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-act="svcok"],[data-act="svcdone"]');if(!t)return;const x=(S.svc||[]).find(y=>y.id===t.dataset.v);if(!x)return;
+ if(t.dataset.act==="svcok"){if(x.per==="kez"){x.st="PLANNED";x.when="10.12"}else{x.st="ACTIVE";x.next="01.01.2027"}toast(x.per==="kez"?"Mülk sahibine gün bildirildi":"Abonelik başladı")}
+ else{x.st="DONE";toast("Mülk sahibine bildirim gitti")}
+ audit(`${Pj(x.pid).title} · ${x.n}: ${SVST[x.st][1]}`);save();render(true)});
 const __R=render,__LANG=()=>langBtn(),__LNG=()=>S.lang||"tr",__NAME=()=>esc(me().name),__FIRST=()=>esc(first(me().name)),__INI=()=>initials(me().name);
 window.__r15home=()=>{if(V.route==="profile"||V.route==="notifs")V.route="home"};
 const OWNER=(function(){
@@ -6678,6 +6783,75 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   return kpi+h};
 }
 
+
+/* ===== Ev hizmetleri (2026-12-07): mülke bağlı hizmet mağazası + Aboneliklerim ===== */
+{
+ const WIFI='<path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>';
+ const HZC=[["Taşınma","r:teslimat"],["İnternet ve TV",WIFI],["Güvenlik","r:canli-kamera"],["Bakım ve temizlik","r:servis"],["Kiraya verme","r:anahtar"]];
+ const hic=i=>i[0]==="<"?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg>`:ic(i);
+ /* [kategori, hizmet, açıklama, örnek fiyat $ (null = teklifle), periyot: kez|ay|yıl, partner (müşteriye gösterilmez)] */
+ const HZ=[
+  ["Taşınma","Ev taşıma (nakliye)","Kamyonet, 2 taşıyıcı, paketleme",120,"kez","h2"],
+  ["Taşınma","İnşaat sonrası temizlik","Toz, boya lekesi, camlar",90,"kez","h2"],
+  ["Taşınma","Eski eşya alımı","Eski mobilya ve beyaz eşya",null,"kez","h2"],
+  ["İnternet ve TV","Ev interneti 50 Mbit/s","Fiber, kurulum dahil",10,"ay","h1"],
+  ["İnternet ve TV","Ev interneti 100 Mbit/s","Fiber, kurulum dahil",15,"ay","h1"],
+  ["İnternet ve TV","İnternet + TV paketi","100 Mbit/s ve TV kanalları",20,"ay","h1"],
+  ["İnternet ve TV","Ofis interneti 300 Mbit/s","Fiber, sabit IP",35,"ay","h1"],
+  ["Güvenlik","Alarm ve kamera izleme","7/24 izleme merkezi",25,"ay","h3"],
+  ["Güvenlik","Akıllı kilit","Telefonla açılır, kurulum dahil",180,"kez","h3"],
+  ["Güvenlik","Görüntülü diafon","Kapıdakini telefonda görün",140,"kez","h3"],
+  ["Bakım ve temizlik","Klima bakımı","Yılda bir, filtre ve gaz kontrolü",30,"yıl","h2"],
+  ["Bakım ve temizlik","Kombi bakımı","Yılda bir, kış öncesi",35,"yıl","h2"],
+  ["Bakım ve temizlik","Su arıtma filtresi","Filtre değişimi",40,"yıl","h2"],
+  ["Bakım ve temizlik","Düzenli ev temizliği","Haftada bir",80,"ay","h2"],
+  ["Bakım ve temizlik","Halı ve cam yıkama","Tek sefer",45,"kez","h2"],
+  ["Bakım ve temizlik","İlaçlama","Böcek ve haşere",35,"kez","h2"],
+  ["Bakım ve temizlik","Saatlik usta","Küçük tamirler",12,"kez","h2"],
+  ["Kiraya verme","Kiracı bulma","İlan, görüşme, sözleşme",null,"kez","h2"],
+  ["Kiraya verme","Kira yönetimi","Kira takibi, arıza, iletişim",null,"ay","h2"],
+  ["Kiraya verme","Kiraya hazırlama","Temizlik ve ilan fotoğrafları",70,"kez","h2"]];
+ try{Object.assign(R15SECX,{"ev hizmetleri":"servis","aboneliklerim":"gecmis","abonelikler":"gecmis","siparişlerim":"siparis"})}catch(_){}
+ const hzBy=n=>HZ.find(x=>x[1]===n);
+ const PER={ay:"/ ay",yıl:"/ yıl",kez:""};
+ const price=x=>x[3]==null?`<span class="hzq">Teklifle</span>`:`${cur(x[3])}${PER[x[4]]?` <small>${PER[x[4]]}</small>`:""}`;
+ const st=()=>{if(!S.hz||S.hz.v!==1)S.hz={v:1,cat:"İnternet ve TV",cart:{},
+   subs:[{pid:"p3",n:"Ev interneti 100 Mbit/s",next:"01.01.2027",on:1},{pid:"p3",n:"Alarm ve kamera izleme",next:"01.01.2027",on:1},{pid:"p3",n:"Klima bakımı",next:"01.06.2027",on:1}],
+   ord:[{pid:"p3",n:"İnşaat sonrası temizlik",d:"28.11",s:"Tamamlandı"},{pid:"p3",n:"Ev taşıma (nakliye)",d:"30.11",s:"Tamamlandı"}]};return S.hz};
+ st();
+ MENU.push(["hizmet","Ev hizmetleri","r:servis"]);
+ if(!NOTES.some(n=>n.hz))NOTES.unshift({pid:"p3",t:"Klima bakımı zamanı yaklaşıyor",s:"Ev hizmetleri · yıllık bakım",k:"",tab:"hizmet",hz:"Bakım ve temizlik",read:false});
+ const cartOf=pid=>{const h=st();return h.cart[pid]||(h.cart[pid]={})};
+ const card2=(x,on)=>`<div class="shc hzc${on?" on":""}"><div class="shimg hzi"><span class="shph">${hic(HZC.find(c=>c[0]===x[0])[1])}</span>${on?`<span class="shin">${ic("check")}</span>`:""}${x[4]!=="kez"?`<span class="hzper">${x[4]==="ay"?"Aylık":"Yıllık"}</span>`:""}</div><div class="shb"><b class="shn">${x[1]}</b><small>${x[2]}</small><div class="shf"><span class="shp">${price(x)}</span>${on?`<button type="button" class="btn ghost sm" data-hz="rm" data-v="${esc(x[1])}">Çıkar</button>`:`<button type="button" class="btn sm" data-hz="add" data-v="${esc(x[1])}">${ic("cart")}${x[3]==null?"Teklif iste":"Sepete ekle"}</button>`}</div></div></div>`;
+ V.hizmet=()=>{const h=st(),pid=S.pid,p=P(),c=cartOf(pid);const subs=h.subs.filter(s=>s.pid===pid&&s.on);const cat=h.cat;
+  const tabs=`<div class="shcats hzcats" role="tablist">${HZC.map(([k,i])=>`<button type="button" class="shcat" data-hz="cat" data-v="${k}" aria-pressed="${cat===k}"><span class="shci">${hic(i)}</span><span>${k}</span><small>${HZ.filter(x=>x[0]===k).length}</small></button>`).join("")}<button type="button" class="shcat hzsub" data-hz="cat" data-v="abone" aria-pressed="${cat==="abone"}"><span class="shci">${ic("r:gecmis")}</span><span>Aboneliklerim</span><small>${subs.length}</small></button></div>`;
+  let body;
+  if(cat==="abone"){const os=h.ord.filter(o=>o.pid===pid);const all=h.subs.filter(s=>s.pid===pid);
+   body=card("Aboneliklerim",`${subs.length} aktif`,all.length?all.map((s,i)=>{const x=hzBy(s.n);return row(null,s.n,s.on?`<span>Sonraki ödeme</span> <b>${s.next}</b> · ${x[3]==null?"<span>Teklifle</span>":`${cur(x[3])} <span>${PER[x[4]]}</span>`}`:"İptal edildi",s.on?`<button class="btn ghost sm" data-hz="cancel" data-v="${h.subs.indexOf(s)}">İptal et</button>`:pill("İptal edildi","mute"))}).join(""):`<div class="cb" style="color:var(--muted)">Bu mülkte abonelik yok.</div>`)+
+    card("Siparişlerim",`${os.length}`,os.length?os.map(o=>row(null,o.n,o.d,pill(o.s,o.s==="Tamamlandı"?"ok":o.s==="Teklif bekleniyor"?"warn":"")) ).join(""):`<div class="cb" style="color:var(--muted)">Sipariş yok.</div>`);}
+  else body=`<section class="card shop hzshop">${`<div class="shbar"><span class="hzsel">${ic("r:"+(/Ofis/i.test(p.k)?"ofis":"daire"))}<b>${p.t}</b></span><span class="shnote">Fiyatlar örnektir</span></div>`}<div class="shg">${HZ.filter(x=>x[0]===cat).filter(x=>!(/Ofis/i.test(p.k)&&/^Ev interneti/.test(x[1]))).map(x=>card2(x,!!c[x[1]])).join("")}</div></section>`;
+  const inC=Object.keys(c).map(hzBy).filter(Boolean);const now=inC.reduce((a,x)=>a+(x[3]||0),0);
+  return head("Ev hizmetleri",`${p.t} · taşınma, internet, güvenlik, bakım`)+tabs+body+
+   (inC.length?`<div class="shsum"><span class="shsi">${ic("cart")}</span><span class="sht"><b>${inC.length} hizmet</b><small>${cur(now)}</small></span><button type="button" class="btn sm" data-hz="buy">${ic("check")}Siparişi onayla</button></div>`:"")+
+   alert("info","Ödeme Remont15 üzerinden yapılır, iş bitince partnere aktarılır.")};
+ /* sol panel: seçili mülkün altında "Ev hizmetleri" */
+ const TH0=treeHTML;treeHTML=function(){let h=TH0();const id=S.pid;if(!PROPS[id]||(ctx()==="genel"&&S.r!=="hizmet"))return h;const on=S.r==="hizmet";
+  const sub=`<button class="nav lphz" data-go="hizmet" data-pid="${id}" aria-current="${on}" title="Ev hizmetleri">${ic("r:servis")}<span class="nt">Ev hizmetleri</span></button>`;
+  const re=new RegExp(`(<div class="lpm( on)?" style="--pc:[^"]*"><button class="nav lpp" data-go="mulk" data-pid="${id}"[\\s\\S]*?</button>)</div>`);
+  return h.replace(re,(m,a,o)=>(on&&!o?a.replace('<div class="lpm"','<div class="lpm on"'):a)+sub+"</div>")};
+ /* üst çubuk: hizmet sayfasında mülk adı */
+ const H0=html;html=function(ov){let h=H0(ov);if(S.r==="hizmet"&&ov==null)h=h.replace(/<nav class="tnav"><span class="tgen">[\s\S]*?<\/span><\/nav>/,`<nav class="tnav"><span class="tgen">${ic("r:servis")}<b>${P().t}</b><small>Ev hizmetleri</small></span></nav>`);return h};
+ /* 4.7 Teslim: tek öneri kartı */
+ const TT=T.teslim;T.teslim=p=>TT(p)+`<section class="card hzcta"><span class="hzct">${hic(HZC[0][1])}</span><div class="hzctt"><b>Taşınmaya hazır mısınız?</b><small>Taşınma, temizlik, internet</small></div><button class="btn" data-go="hizmet" data-pid="${S.pid}">Ev hizmetleri${ic("chev")}</button></section>`;
+ /* bildirim: bakım hatırlatması hizmet sayfasını açar */
+ document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-notego]");if(!el||!document.querySelector(".own"))return;const n=NOTES[+el.dataset.notego];if(!n||!n.hz)return;e.stopImmediatePropagation();S.sheet=null;S.pid=n.pid;S.r="hizmet";st().cat=n.hz;n.read=true;R()},true);
+ document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-hz]");if(!el||!document.querySelector(".own"))return;const d=el.dataset,h=st(),c=cartOf(S.pid);
+  if(d.hz==="cat"){h.cat=d.v;R(true);return}
+  if(d.hz==="add"){c[d.v]=1;R(true);return}
+  if(d.hz==="rm"){delete c[d.v];R(true);return}
+  if(d.hz==="cancel"){const s=h.subs[+d.v];if(s){s.on=0;toast("Abonelik iptal edildi")}R(true);return}
+  if(d.hz==="buy"){Object.keys(c).forEach(n=>{const x=hzBy(n);if(!x)return;if(x[4]!=="kez"&&x[3]!=null)h.subs.push({pid:S.pid,n,next:x[4]==="ay"?"01.01.2027":"01.12.2027",on:1});else h.ord.unshift({pid:S.pid,n,d:"Bugün",s:x[3]==null?"Teklif bekleniyor":"Planlandı"})});h.cart[S.pid]={};h.cat="abone";toast("Siparişiniz partnere gitti");R(true);return}});
+}
 return {html};})();
 
 /* ===== Mimar: talep → plan ve mevcut durum fotoğrafları → konsept → iş sırası (mimarın sorumluluğu) → mülk sahibi onayı ===== */
@@ -6762,7 +6936,7 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
  const own=u=>S.projects.some(p=>(p.members[u.id]||[]).includes("owner"));
  const ok=k=>u=>O(u.org)?.kind===k;
  const G=[["Müşteri","r:giris-musteri",[["r:mulk-sahibi","Mülk sahibi",u=>u.group==="CUSTOMER"&&own(u)],["r:yetki-verilen-kisi","Yetki verilen kişi",u=>u.group==="CUSTOMER"&&!own(u)]]],
-  ["Partner","r:giris-partner",[["r:mimar","Mimar",u=>u.group==="PARTNER"&&ok("design")(u)],["r:urun-hizmet-partneri","Ürün ve hizmet",u=>u.group==="PARTNER"&&ok("furnish")(u)],["r:banka","Banka",u=>u.group==="PARTNER"&&ok("bank")(u)],["r:sigorta","Sigorta",u=>u.group==="PARTNER"&&ok("insurance")(u)]]],
+  ["Partner","r:giris-partner",[["r:mimar","Mimar",u=>u.group==="PARTNER"&&ok("design")(u)],["r:urun-hizmet-partneri","Ürün ve hizmet",u=>u.group==="PARTNER"&&ok("furnish")(u)],["r:banka","Banka",u=>u.group==="PARTNER"&&ok("bank")(u)],["r:sigorta","Sigorta",u=>u.group==="PARTNER"&&ok("insurance")(u)],["r:servis","Hizmet partneri",u=>u.group==="PARTNER"&&ok("service")(u)]]],
   ["Uygulayıcı","r:giris-uygulayici",[["r:ekip-lideri","Ekip lideri",u=>u.group==="CONTRACTOR"&&isLead(u)],["r:usta","Usta",u=>u.group==="CONTRACTOR"&&!isLead(u)&&!isPM(u)],["r:proje-yoneticisi","Proje yöneticisi",u=>u.group==="CONTRACTOR"&&isPM(u)]]],
   ["Yönetim","r:garanti-merkezi",[["r:finans","Finans",u=>u.group==="MANAGEMENT"&&(u.perms||[]).includes("finance")],["tool","Admin",u=>u.group==="MANAGEMENT"&&(u.perms||[]).includes("admin")]]]];
  const MAX=100;
