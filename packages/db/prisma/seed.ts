@@ -35,7 +35,7 @@ async function main() {
     prisma.user.create({ data: { phone: `+99890000${key}`, name, group, isDemo: true, verification: extra.verification ?? "VERIFIED", platformPermissions: extra.platformPermissions ?? [] } });
 
   // Demo hesaplar (giriş ekranındaki seçimler)
-  const dilnoza = await u("0001", "Dilnoza Yusupova", "CUSTOMER");
+  const alirizaCihan = await u("0001", "Alirıza Cihan", "CUSTOMER");
   const aziz = await u("0002", "Aziz Yusupov", "CUSTOMER");
   const sardor = await u("0003", "Sardor Aliyev", "CONTRACTOR");
   const jamshid = await u("0004", "Jamshid Toshev", "CONTRACTOR");
@@ -55,13 +55,13 @@ async function main() {
 
   type Spec = {
     title: string; district: string; rooms: string; area: number; tier: PackageTier; style: StylePreset; target: TargetEvent;
-    owner: typeof dilnoza; team: typeof teamA; lead: typeof sardor; workers: (typeof sardor)[];
+    owner: typeof alirizaCihan; team: typeof teamA; lead: typeof sardor; workers: (typeof sardor)[];
     current: number; currentStatus: StageStatus; startDay: number;
     family?: { user: typeof aziz; permissions: string[] };
   };
 
   const specs: Spec[] = [
-    { title: "Yunusobod 3+1", district: "Yunusobod", rooms: "3+1", area: 86, tier: "STANDARD", style: "MEYMONXONA", target: "TOY", owner: dilnoza, team: teamA, lead: sardor, workers: [jamshid], current: 1, currentStatus: "QUALITY_APPROVED", startDay: 0, family: { user: aziz, permissions: ["customer.viewReports"] } },
+    { title: "Yunusobod 3+1", district: "Yunusobod", rooms: "3+1", area: 86, tier: "STANDARD", style: "MEYMONXONA", target: "TOY", owner: alirizaCihan, team: teamA, lead: sardor, workers: [jamshid], current: 1, currentStatus: "QUALITY_APPROVED", startDay: 0, family: { user: aziz, permissions: ["customer.viewReports"] } },
     { title: "Chilonzor 2+1", district: "Chilonzor", rooms: "2+1", area: 64, tier: "ECONOMY", style: "MODERN", target: "MOVE_IN", owner: rustam, team: teamA, lead: sardor, workers: [jamshid], current: 0, currentStatus: "ACTIVE", startDay: 50 },
     { title: "Sergeli 2+1", district: "Sergeli", rooms: "2+1", area: 58, tier: "STANDARD", style: "CLASSIC", target: "RAMAZAN_HAYIT", owner: gulnora, team: teamB, lead: bekzod, workers: [], current: 2, currentStatus: "SUBMITTED", startDay: -20 },
     { title: "Mirzo Ulug'bek 4+1", district: "Mirzo Ulug'bek", rooms: "4+1", area: 120, tier: "PREMIUM", style: "MEYMONXONA", target: "TOY", owner: timur, team: teamB, lead: bekzod, workers: [], current: 3, currentStatus: "ACTIVE", startDay: -45 },
