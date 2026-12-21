@@ -4225,7 +4225,7 @@ const KEY="remont360-demo-v8";
 let S;try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==8)S=seed();
 let V={scr:"site",uid:null,route:"home",pid:null,tab:null,wiz:null,flow:null,chat:null,toast:null,pick:null};
-try{V.uid=localStorage.getItem(KEY+"-uid")||null}catch(e){}
+/* link her açılışta önce tanıtım sitesi (yeni sekme = yeni oturum); sayfa yenilemede oturum korunur */ try{if(sessionStorage.getItem("r360-acilis"))V.uid=localStorage.getItem(KEY+"-uid")||null;else sessionStorage.setItem("r360-acilis","1")}catch(e){}
 {const h=(location.hash||"").slice(1);if(/^giris/.test(h)){V.uid=null;V.scr="enter";V.etype=null;V.adm=false;V.er=null;V.eg=h==="giris-partner"?"PARTNER":h==="giris-uygulayici"?"CONTRACTOR":"CUSTOMER";}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+"-uid",V.uid||"")}catch(e){}};
 
@@ -7935,7 +7935,5 @@ html:has(.app:not(.erp)) .devr-fab:hover,html:has(.app:not(.erp)) .devr-rst:hove
 </style>
 
 <script>
-/* hoş geldin penceresi: her sayfa yüklemesinde */
-window.addEventListener("load",()=>setTimeout(()=>{const L={tr:["Hoş geldin, Alirıza abi!","Tamam"],uz:["Xush kelibsiz, Alirıza aka!","Yaxshi"],ru:["Добро пожаловать, Alirıza aka!","Хорошо"],en:["Welcome, Alirıza abi!","OK"]};const t=L[document.documentElement.lang]||L.tr;const o=document.createElement("div");o.className="r15hg";o.setAttribute("role","dialog");o.innerHTML=`<style>.r15hg{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(15,30,55,.35);animation:r15hgf .25s ease}.r15hg>div{background:#fff;border-radius:16px;padding:28px 34px;text-align:center;box-shadow:0 20px 60px rgba(15,30,55,.25);max-width:88vw;font-family:inherit}.r15hg b{display:block;font-size:22px;color:#0F1E37;margin-bottom:18px}.r15hg button{background:#0F1E37;color:#fff;border:0;border-radius:10px;padding:10px 34px;font:inherit;font-weight:600;cursor:pointer}@keyframes r15hgf{from{opacity:0}to{opacity:1}}</style><div><b>👋 ${t[0]}</b><button type="button">${t[1]}</button></div>`;o.addEventListener("click",e=>{if(e.target===o||e.target.tagName==="BUTTON")o.remove()});document.body.appendChild(o)},300));
 </script>
 </body></html>
