@@ -3962,6 +3962,7 @@ const D={
 [/^(\d+) sonuç$/,(m,i)=>[`${m[1]} ta natija`,`Найдено: ${m[1]}`,`${m[1]} results`][i]],
 [/^(Bahtiyar|Otabek|Işık Hanım|Serhat|Aziz|Jamshid): (.+)$/,(m,i,T)=>m[1]+": "+T(m[2])],
 [/^(.+) → (.+)$/,(m,i,T)=>T(m[1])+" → "+T(m[2])]);
+/* İş takvimi ilerleme çevirileri 2026-12-31 */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({"Zamanında":["O'z vaqtida","В срок","On time"]});
 /* 5 Ev kurulumu çevirileri 2026-12-31 */ ((A)=>{window.R360_OWN_D=window.R360_OWN_D||{};for(const k in A)if(!window.R360_OWN_D[k])window.R360_OWN_D[k]=A[k]})({
 "Ev kurulumu":["Uyni jihozlash","Обустройство дома","Home setup"],"Teslimat ve kurulum":["Yetkazish va o'rnatish","Доставка и установка","Delivery and setup"],"Oturuma hazır":["Yashashga tayyor","Готово к заселению","Ready to live in"],
 "Mobilya ve beyaz eşya oda oda gelir, kurulur, siz onaylarsınız.":["Mebel va maishiy texnika xonama-xona keladi, o'rnatiladi, siz tasdiqlaysiz.","Мебель и техника приезжают по комнатам, их устанавливают, вы подтверждаете.","Furniture and appliances arrive room by room, get installed, and you approve."],
@@ -6350,10 +6351,15 @@ const uxRow=(i,t,s,right,a)=>`<${a?"button":"div"} class="row uxr" ${a||""}><spa
 const payPill=(p,gi)=>{const st=jobSt(p,gi);return p.paid[gi]?pill("Ödendi","ok"):ux(p).pay[gi]==="bank"?pill("Banka aktarıyor","warn"):st.done?`<button class="pill warn pbtn" data-tab="onay">Onay bekliyor</button>`:pill("Bankada")};
 
 /* 1. İş takvimi */
+/* 2026-12-31: her işin ve her grubun ilerlemesi (yüzde) + hızı (Zamanında / 1 gün geride) ayrı sütunda, çubuk yüzde kadar dolar. Grup yüzdesi = işlerin gün ağırlıklı ortalaması. */
+const gKind=(p,L)=>{const S2=L.map(x=>jobSt(p,x));return S2.every(x=>x.done)?(L.some(x=>!p.paid[x])?"wt":"ok"):S2.some(x=>!x.done&&x.k==="bad")?"bad":S2.some(x=>x.done||x.pc)?"go":"pl"};
+const gPc=(p,L)=>{let w=0,t=0;L.forEach(x=>{const [a,b]=rng(x);w+=b-a+1;t+=(b-a+1)*jobSt(p,x).pc});return w?Math.round(t/w):0};
+const gPr=(k,pc)=>`<span class="gpr ${k}"><b>%${pc}</b><span>${{ok:"Bitti",wt:"Onay bekliyor",bad:"1 gün geride",go:"Zamanında",pl:"Sırada"}[k]}</span></span>`;
+const gFill=(k,pc)=>k==="go"||k==="bad"?`<i class="gfl" style="width:${pc}%"></i>`:"";
 const gantt=p=>{const J=JI(p);const tk=isTk(p);const days=[...Array(15).keys()].map(i=>i+1);
- return `<div class="gwrap"><div class="gnt"><div class="gr gh"><span class="gn">İş</span>${days.map(x=>`<span class="gd${tk&&x===p.day?" on":""}">${x}</span>`).join("")}</div>`+
- J.map((gi,ix)=>{const g=grpOf(gi);const gh=ix===0||grpOf(J[ix-1])!==g?(()=>{const [ga,gb]=gSpan(g);return `<div class="gr gg"><span class="gn"><b>${IG[g][0]}</b><small>${jobW(p,gi)||""}</small></span><span class="gbg" style="grid-column:${ga+1}/${gb+2}"></span></div>`})():"";const [a,b]=rng(gi);const st=jobSt(p,gi);const wt=st.done&&!p.paid[gi];const cls=st.done?(wt?"wt":"ok"):st.k==="bad"?"bad":st.pc?"go":"pl";const lbl=st.done?(p.paid[gi]?"✓":"Onay"):st.pc?`%${st.pc}`:"";
-  return gh+`<div class="gr gi2"><span class="gn"><b>${WG[gi][0]}</b></span>${tk&&p.day?`<span class="gtd" style="grid-column:${p.day+1}"></span>`:""}<span class="gb ${cls}" style="grid-column:${a+1}/${b+2}"><span>${lbl}</span></span></div>`}).join("")+
+ return `<div class="gwrap"><div class="gnt"><div class="gr gh"><span class="gn">İş</span><span class="gpr">İlerleme</span>${days.map(x=>`<span class="gd${tk&&x===p.day?" on":""}">${x}</span>`).join("")}</div>`+
+ J.map((gi,ix)=>{const g=grpOf(gi);const gh=ix===0||grpOf(J[ix-1])!==g?(()=>{const [ga,gb]=gSpan(g);const GL=J.filter(x=>grpOf(x)===g),gk=gKind(p,GL),gp=gPc(p,GL);return `<div class="gr gg"><span class="gn"><b>${IG[g][0]}</b><small>${jobW(p,gi)||""}</small></span>${gPr(gk,gp)}<span class="gbg" style="grid-column:${ga+2}/${gb+3}">${gFill(gk,gp)}</span></div>`})():"";const [a,b]=rng(gi);const st=jobSt(p,gi);const wt=st.done&&!p.paid[gi];const cls=st.done?(wt?"wt":"ok"):st.k==="bad"?"bad":st.pc?"go":"pl";const lbl=st.done?(p.paid[gi]?"✓":"Onay"):"";
+  return gh+`<div class="gr gi2"><span class="gn"><b>${WG[gi][0]}</b></span>${gPr(cls,st.pc)}${tk&&p.day?`<span class="gtd" style="grid-column:${p.day+2}"></span>`:""}<span class="gb ${cls}" style="grid-column:${a+2}/${b+3}">${gFill(cls,st.pc)}<span>${lbl}</span></span></div>`}).join("")+
  `</div></div><div class="glg"><span><i class="ok"></i>Bitti</span><span><i class="wt"></i>Onay bekliyor</span><span><i class="go"></i>Sürüyor</span><span><i class="bad"></i>Gecikme</span><span><i class="pl"></i>Planlı</span>${tk?`<span><i class="td"></i>Bugün</span>`:""}</div>`};
 T.takip=p=>{const pid=S.pid;if(!begun(p))return alert("info","Uygulama Didox imzalarından sonra başlar. O andan itibaren her iş ve her yenilik için size bildirim gelir.");
  const J=JI(p);const done=J.filter(gi=>jobSt(p,gi).done).length;const pw=payWait(p).length;const oi=openIss(pid).length;const td=uxTodo(p,pid);const myN=NOTES.filter(n=>n.pid===pid);
@@ -6862,7 +6868,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   const gIdx=[...new Set(J.map(grpOf))];
   const chips=/class="gnt"/.test(h)?`<div class="erp-chips"><button type="button" data-erpg="all" aria-pressed="${f==="all"}">Tümü</button>${gIdx.map((gi,k)=>`<button type="button" data-erpg="${k}" aria-pressed="${f===String(k)}">${ic(IG[gi][2])}<span>${IG[gi][0]}</span></button>`).join("")}</div>`:"";
   h=h.replace(/<div class="seg2" role="group">[\s\S]*?<\/div>/,m=>`<div class="erp-tb">${m}${chips}</div>`);
-  if(p.step==="takip"&&p.day)h=h.replace(/(<div class="gr gg[^"]*"[^>]*>)/g,`$1<span class="gtd" style="grid-column:${p.day+1}"></span>`);
+  if(p.step==="takip"&&p.day)h=h.replace(/(<div class="gr gg[^"]*"[^>]*>)/g,`$1<span class="gtd" style="grid-column:${p.day+2}"></span>`);
   h=h.replace('<details class="card cc" data-ck="Bugün sizden beklenen"','<details class="card cc tk-today" data-ck="Bugün sizden beklenen"').replace('<details class="card cc" data-ck="İş takvimi"','<details class="card cc tk-gc" data-ck="İş takvimi"');
   return kpi+h};
 }
@@ -7996,6 +8002,21 @@ html.r15d .own details.tk-gc .gb.pl{background:color-mix(in srgb,var(--gc) 22%,#
 html.r15d .own details.tk-gc .gr.gi2 .gn{border-left:3px solid color-mix(in srgb,var(--gc) 55%,#fff);padding-left:29px}
 html.r15d .own details.tk-gc .gr.gg.op{background:color-mix(in srgb,var(--gc) 7%,#fff)}
 html.r15d .own details.tk-gc .glg i.pl{background:#E3E8F5;border:1px solid #A9B8D6}
+/* 2026-12-31 ilerleme sütunu + yüzde kadar dolan çubuk */
+html.r15d .own details.tk-gc .gr{grid-template-columns:minmax(236px,2fr) 146px repeat(15,minmax(0,1fr))}
+html.r15d .own .gpr{grid-column:2;display:flex;align-items:center;gap:7px;min-width:0;padding:0 8px 0 0;--sc:#5F7088}
+html.r15d .own .gh .gpr{font-size:11px;font-weight:700;color:#5F7088;letter-spacing:.04em}
+html.r15d .own .gpr b{flex:none;width:38px;font-size:13px;font-weight:700;color:#13202F;font-variant-numeric:tabular-nums}
+html.r15d .own .gg .gpr b{font-size:14px}
+html.r15d .own details.tk-gc .gpr>span{min-width:0;font-size:11px;font-weight:600;line-height:1.15;color:var(--sc)}
+html.r15d .own .gpr.go,html.r15d .own .gpr.ok{--sc:#12805A}html.r15d .own .gpr.bad{--sc:#C0392B}html.r15d .own .gpr.wt{--sc:#A85800}
+html.r15d .own .gpr.pl b{color:#5F7088;font-weight:600}html.r15d .own .gpr.pl>span{font-weight:500}
+html.r15d .own .gfl{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:#F2B705}
+html.r15d .own .bad>.gfl,html.r15d .own .gg.bad .gfl{background:#D93A30}
+html.r15d .own details.tk-gc .gbg{overflow:hidden}
+html.r15d .own details.tk-gc .gb.go,html.r15d .own details.tk-gc .gg.go .gbg{background:#FBEBB5;box-shadow:inset 0 0 0 1px #E3C04A}
+html.r15d .own details.tk-gc .gb.bad,html.r15d .own details.tk-gc .gg.bad .gbg{background:#F9D9D6;box-shadow:inset 0 0 0 1px #E59A94}
+@media(max-width:640px){html.r15d .own details.tk-gc .gnt{min-width:700px}html.r15d .own details.tk-gc .gr{grid-template-columns:142px 86px repeat(15,minmax(0,1fr))}html.r15d .own .gpr{flex-direction:column;align-items:flex-start;gap:0;padding:2px 4px 2px 0}html.r15d .own details.tk-gc .gpr>span{font-size:10.5px}html.r15d .own details.tk-gc .gr .gn b,html.r15d .own details.tk-gc .gr.gg .gn b>span{white-space:normal;line-height:1.2}}
 </style>
 <script>
 /* ERP görünümü: iş takvimi grup çipleri */
