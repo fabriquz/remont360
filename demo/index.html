@@ -4985,7 +4985,7 @@ function render(keep){
    <header class="topbar"><button class="brand" data-act="site" title="Tanıtım sitesi">${logo()}${WORD}</button><h2 class="k-title">${V.route==="home"?"":titleOf()}</h2>
     <div class="tright">${langBtn()}<button class="fillbtn wdemo" data-act="fill" title="Bu sayfayı örnek veriyle doldur">${ic("wand")}<span class="fl">Örnekle doldur</span><span class="fs">Doldur</span></button>
     <button class="iconbtn" data-act="go" data-r="notifs" aria-label="Bildirimler" aria-current="${V.route==="notifs"}">${ic("bell")}${nU?`<span class="nb">${nU>9?"9+":nU}</span>`:""}</button>
-    <button class="mebtn" data-act="go" data-r="profile" aria-label="Profil"><span class="avatar">${initials(u.name)}</span><span class="mename"><b>${esc(first(u.name))}</b><small>${GROUP_TR[u.group]}</small></span></button></div></header>
+    <details class="tnd avd"><summary class="mebtn" title="Profil"><span class="avatar">${initials(u.name)}</span><span class="mename"><b>${esc(first(u.name))}</b><small>${GROUP_TR[u.group]}</small></span>${ic("chev")}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button>${DEVR.items()}</div></details></div></header>
    ${k6Nav()}
    <main class="main"><div class="col${keep?"":" enter-anim"}">${body}</div></main>
    ${tabHTML()}
@@ -6460,7 +6460,7 @@ function topNav(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null
   `</nav>`}
 const bankChip=()=>`<button class="bchip" ${go("finans")}><span><small>Bankada güvende</small><b>${cur(inBank())}</b></span><span class="bi">${ic("r:bankada-para")}</span></button>`;
 function html(ov){try{uxSweep()}catch(e){}OVR=ov!=null;if(S.r==="prop"&&tabLocked(P(),S.tab))S.tab=P().step;if(S.r==="prop"){S.lt=S.lt||{};S.lt[S.pid]=S.tab}syncHash();return `<div class="app${S.lpc?" lpc":""}" style="--pc:${pcol(S.pid)}">${side()}<div><header class="top"><span class="mbrand">${LOGO("lg2")}<span>Remont<i>360</i></span></span><h2>${S.r==="home"||S.r==="prop"||S.r==="mulk"||ov?"":title()}</h2>
- ${__LANG()}<button class="tb" data-sheet="notifs" aria-label="Bildirimler">${ic("bell")}${unread()?`<span class="nb">${unread()}</span>`:""}</button><details class="tnd avd"><summary class="av" title="Profil">${__INI()}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><button class="ddi" ${go("docs")}>${ic("doc")}<span>Belgelerim</span></button><button class="ddi" ${go("finans")}>${ic("r:bankada-para")}<span>Finans</span></button><button class="ddi" ${go("garanti")}>${ic("shield")}<span>Garanti merkezi</span></button><button class="ddi" ${go("destek")}>${ic("help")}<span>Destek</span></button></div></details></header>${ctx()==="genel"?`<nav class="tnav"><span class="tgen">${ic("r:bina")}<b>Tüm mülkler</b><small>Bir projeyle çalışmak için soldan seçin</small></span></nav>`:topNav()}
+ ${__LANG()}<button class="tb" data-sheet="notifs" aria-label="Bildirimler">${ic("bell")}${unread()?`<span class="nb">${unread()}</span>`:""}</button><details class="tnd avd"><summary class="av" title="Profil">${__INI()}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><button class="ddi" ${go("docs")}>${ic("doc")}<span>Belgelerim</span></button><button class="ddi" ${go("finans")}>${ic("r:bankada-para")}<span>Finans</span></button><button class="ddi" ${go("garanti")}>${ic("shield")}<span>Garanti merkezi</span></button><button class="ddi" ${go("destek")}>${ic("help")}<span>Destek</span></button>${DEVR.items()}</div></details></header>${ctx()==="genel"?`<nav class="tnav"><span class="tgen">${ic("r:bina")}<b>Tüm mülkler</b><small>Bir projeyle çalışmak için soldan seçin</small></span></nav>`:topNav()}
  <main class="main"><div class="wrap">${ov!=null?ov:(V[S.r]||V.home)()}</div></main></div></div>
  <nav class="tabbar">${[["home","Ana sayfa","home"],["props","Mülklerim","folder"],["drawer","Modüller","flow"],["profile","Profil","user"]].map(([k,t,i])=>k==="profile"?`<button data-act="go" data-r="profile">${ic(i)}${t}</button>`:k==="drawer"?`<button data-drawer="1" aria-current="${S.r==="prop"}">${ic(i)}${t}</button>`:`<button ${go(k)} aria-current="${navKey()===k}">${k==="home"&&pending().length?'<span class="dotb"></span>':""}${ic(i)}${t}</button>`).join("")}</nav>
  ${S.drawer?`<div class="drawer" data-drawer="0"><div class="in"><div class="brand">${LOGO("lg3")}<div><b>Remont<i>360</i></b><small>Modüller</small></div></div>${menuHTML()}</div></div>`:""}
@@ -7222,7 +7222,7 @@ return {html};})();
 }
 /* ============ Geliştirici: rol değiştir (yalnız geliştirme süresince; kaldırmak için DEV_ROLES=false) ============ */
 const DEV_ROLES=true;
-const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
+const DEVR=(function(){if(!DEV_ROLES)return {paint(){},items(){return ""}};
  const own=u=>S.projects.some(p=>(p.members[u.id]||[]).includes("owner"));
  const ok=k=>u=>O(u.org)?.kind===k;
  const G=[["Müşteri","r:giris-musteri",[["r:mulk-sahibi","Mülk sahibi",u=>u.group==="CUSTOMER"&&!u.hide&&own(u)],["r:yetki-verilen-kisi","Yetki verilen kişi",u=>u.group==="CUSTOMER"&&!u.hide&&!own(u)]]],
@@ -7256,8 +7256,16 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
  try{if(sessionStorage.getItem("r15-rst")==="1"){sessionStorage.removeItem("r15-rst");setTimeout(()=>{const T=document.createElement("div");T.className="r15rst-ok";T.textContent="Demo verileri sıfırlandı";if(S.lang&&S.lang!=="tr")R360I18N.apply(T,S.lang);document.body.appendChild(T);setTimeout(()=>T.remove(),2600)},400)}}catch(_){}
  const dms=()=>[...document.querySelectorAll(".wdemo")].filter(b=>!b.closest(".devr")&&!b.disabled);
  const dmHTML=()=>{const L=dms();return `<div class="devr-dm"><b>Demo işlemleri</b>${L.length?L.map((b,i)=>`<button class="devr-dmb" data-dv="dm" data-i="${i}">${ic("check")}<span>${esc(((b.querySelector(".fl")||b).textContent||"").replace(/\s*\((demo|демо)\)\s*/i," ").trim())}</span></button>`).join(""):`<small>Bu sayfada demo işlemi yok</small>`}</div>`};
- setInterval(()=>{const f=el.querySelector(".devr-fab");if(!f)return;const n=dms().length;let b=f.querySelector(".devr-n");if(!n){if(b)b.remove();return}if(!b){b=document.createElement("em");b.className="devr-n";f.appendChild(b)}if(b.textContent!==String(n))b.textContent=n},800);
- function paint(){const c=cur();const w=where(c);let curT="Giriş yapılmadı";if(w)curT=`${G[w[0]][0]} · ${G[w[0]][2][w[1]][1]}`;
+ setInterval(()=>{const f=el.querySelector(".devr-fab");if(!f)return;const n=dms().length;const mn=document.querySelector(".devr-mn");if(mn){mn.hidden=!n;if(mn.textContent!==String(n))mn.textContent=n}let b=f.querySelector(".devr-n");if(!n){if(b)b.remove();return}if(!b){b=document.createElement("em");b.className="devr-n";f.appendChild(b)}if(b.textContent!==String(n))b.textContent=n},800);
+ /* Rol ve sıfırlama sağ üstteki profil menüsünde (2027-01-01); profil düğmesi olmayan giriş ekranında ayrı düğme kalır */
+ function items(){const w=where(cur());return `<i class="dvsep"></i><button class="ddi" data-dvo="t">${ic("users")}<span>Rol değiştir</span>${w?`<small>${G[w[0]][2][w[1]][1]}</small>`:""}<em class="devr-mn" hidden></em></button><button class="ddi" data-dvo="rst">${ic("r:sifirla")}<span>Demoyu sıfırla</span></button>`}
+ const shut=()=>{if(!open)return;open=false;try{sessionStorage.setItem("r15-dev","0")}catch(_){}paint()};
+ const toggle=()=>{open=!open;if(open){const w=where(cur());og=w?w[0]:-1;ot=w?w.join("-"):"";q=""}try{sessionStorage.setItem("r15-dev",open?"1":"0")}catch(_){}};
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dvo]");
+  if(b){e.preventDefault();e.stopPropagation();const d=b.closest("details");if(d)d.open=false;if(b.dataset.dvo==="rst"){ask();return}open=false;toggle();paint();const x=el.querySelector(".devr-x");if(x)x.focus();return}
+  if(open&&!e.target.closest(".devr,.r15rst"))shut()},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+ function paint(){const c=cur();el.classList.toggle("in",!!c&&!!document.querySelector(".avd"));const w=where(c);let curT="Giriş yapılmadı";if(w)curT=`${G[w[0]][0]} · ${G[w[0]][2][w[1]][1]}`;
   el.innerHTML=`<button class="devr-rst" data-dv="rst" title="Demo verilerini sıfırla">${ic("r:sifirla")}<span>Demoyu sıfırla</span></button><button class="devr-fab" data-dv="t" aria-expanded="${open}" title="Geliştirici: rol değiştir">${ic("users")}<span><small>Geliştirici</small><b>${curT}</b></span></button>`+(open?`<div class="devr-pn" role="dialog" aria-label="Rol değiştir"><div class="devr-hd"><b>Rol değiştir</b><small>Grup › tür › kullanıcı</small><button class="devr-x" data-dv="t" aria-label="Kapat">×</button></div>${dmHTML()}
    ${G.map(([g,gi,T],n)=>{const op=og===n;const tot=T.reduce((a,_,t)=>a+users(n,t).length,0);return `<div class="devr-g${op?" op":""}"><button class="devr-gh" data-dv="g" data-n="${n}" aria-expanded="${op}">${ic(gi)}<span>${g}</span>${w&&w[0]===n?`<i class="devr-dot"></i>`:""}<small>${tot}</small><b class="devr-ch">›</b></button>${op?`<div class="devr-gb">${T.map(([i,t],ti)=>{const key=n+"-"+ti;const to=ot===key;const cnt=users(n,ti).length;return `<div class="devr-t${to?" op":""}"><button class="devr-th" data-dv="ty" data-k="${key}" aria-expanded="${to}">${ic(i)}<span>${t}</span>${w&&w[0]===n&&w[1]===ti?`<i class="devr-dot"></i>`:""}<small>${cnt}</small><b class="devr-ch">›</b></button>${to?`<div class="devr-tb">${cnt>5?`<label class="devr-s">${ic("search")}<input id="devr-q" type="search" placeholder="Kullanıcı ara…" value="${esc(q)}" autocomplete="off"></label>`:""}<div class="devr-l" data-n="${n}" data-t="${ti}">${listHTML(n,ti)}</div></div>`:""}</div>`}).join("")}</div>`:""}</div>`}).join("")}
    <div class="devr-ft"><button data-dv="giris">Giriş ekranı</button><button data-dv="site">Tanıtım sitesi</button></div></div>`:"");
@@ -7266,7 +7274,8 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
  el.addEventListener("click",e=>{const b=e.target.closest("[data-dv]");if(b){e.stopPropagation();const v=b.dataset.dv;
    if(v==="g"){const n=+b.dataset.n;og=og===n?-1:n;ot="";q=""}
    if(v==="ty"){const k=b.dataset.k;ot=ot===k?"":k;q=""}
-   if(v==="t"){open=!open;if(open){const w=where(cur());og=w?w[0]:-1;ot=w?w.join("-"):"";q=""}try{sessionStorage.setItem("r15-dev",open?"1":"0")}catch(_){}}
+   if(v==="t")toggle();
+   if(v==="giris"||v==="site"){open=false;try{sessionStorage.setItem("r15-dev","0")}catch(_){}}
    if(v==="giris"){V.uid=null;V.scr="enter";V.adm=false;V.eg="CUSTOMER";V.er=null;save();render();}
    if(v==="site"){V.uid=null;V.scr="site";save();render();}
    if(v==="rst"){ask();return}
@@ -7274,7 +7283,7 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){}};
    paint();return}
   if(e.target.closest("[data-act=login]")){open=false;try{sessionStorage.setItem("r15-dev","0")}catch(_){}
    setTimeout(()=>{window.scrollTo({top:0,behavior:"instant"});paint()},0)}});
- return {paint}})();
+ return {paint,items}})();
 /* ===== Sadeleştirme (2026-12-06): uygulayıcı, partner, yönetim ===== */
 {
  const hintK=t=>`<details class="shint"><summary aria-label="Bilgi" title="Bilgi">i</summary><div class="shint-b">${t}</div></details>`;
@@ -8256,12 +8265,7 @@ document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest
 window.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("[data-erpg]");if(c&&c.dataset.erpg!=="all"){const r2=document.querySelector('.gnt [data-tkg="'+c.dataset.erpg+'"]');if(r2&&!r2.classList.contains("op"))tg(r2)}},true);
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.tkg!=null){e.preventDefault();tg(e.target)}})})();
 </script>
-<style id="r15-devr-sol">
-/* Demoyu sıfırla + Rol: sol alta (2026-12-06) */
-html .devr,html.r15d .devr{right:auto!important;left:max(12px,env(safe-area-inset-left,0px))!important;top:auto!important;bottom:calc(40px + env(safe-area-inset-bottom,0px))!important;align-items:flex-end!important}
-html .devr-pn,html.r15d .devr-pn{top:auto!important;bottom:calc(100% + 8px)!important;right:auto!important;left:0!important}
-@media (max-width:899px){html .devr,html.r15d .devr{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}}
-</style>
+<style id="r15-devr-sag"></style>
 <style id="r15-cila">
 /* ===== Cila (2026-12-07): tek tasarım dili, tüm roller. SADECE görünüm: renk, boşluk, boyut, yazı, köşe, gölge. Hiçbir özellik, düğme, menü, adım yeri/adı değişmez. ===== */
 
@@ -8394,12 +8398,6 @@ html .own .pkh>*:not(.seal):not(b):not(small){color:#2F64C8!important}
 html .own .pk.teal .pkh>*:not(.seal):not(b):not(small){color:#12895A!important}
 /* A4: "Yeni" yerine küçük mavi nokta */
 .r15dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2F64C8;box-shadow:0 0 0 3px #E3EEFB;flex:none;margin:0 4px;vertical-align:middle}
-/* A8: geliştirici düğmeleri: sol paneli olmayan ekranlarda ve telefonda küçük, yalnız simge */
-html:has(.app:not(.erp)) .devr-fab>span,html:has(.app:not(.erp)) .devr-rst>span{display:none!important}
-html:has(.app:not(.erp)) .devr-fab,html:has(.app:not(.erp)) .devr-rst{padding:4px!important;opacity:.85}
-html:has(.app:not(.erp)) .devr-fab:hover,html:has(.app:not(.erp)) .devr-rst:hover{opacity:1}
-@media (min-width:900px){html:has(.app:not(.erp)) .devr{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
-@media (max-width:760px){html .devr-fab>span{display:none!important}html .devr-fab{padding:4px!important;opacity:.85}}
 /* A9: telefonda üst çubuk taşmasın */
 @media (max-width:420px){html.r15d .own .top{gap:6px!important}html.r15d .own .top>.erp-bc:empty,html.r15d .own .top>h2.erp-bc{display:none!important}}
 </style>
@@ -8643,4 +8641,28 @@ html.r360q.r360q.r360q.r360q.r360q.r360q.r360q.r360q.r360q .own .tnav{gap:8px!im
 })();
 
 </script>
+<style id="r360-ust">
+/* Rol + sıfırlama sağ üstte, profil menüsünde; üst şerit biraz aşağıda (2027-01-01) */
+html .devr,html.r15d .devr{top:calc(14px + env(safe-area-inset-top,0px))!important;right:max(16px,env(safe-area-inset-right,0px))!important;bottom:auto!important;left:auto!important;align-items:center!important}
+html .devr.in,html.r15d .devr.in{top:calc(56px + env(safe-area-inset-top,0px))!important}
+.devr.in>.devr-fab,.devr.in>.devr-rst{display:none!important}
+html .devr-pn,html.r15d .devr-pn{top:calc(100% + 8px)!important;bottom:auto!important;left:auto!important;right:0!important;max-height:calc(100vh - 90px)}
+@media (max-width:760px){html .devr{right:10px!important}html .devr-fab>span{display:none!important}html .devr-fab{padding:4px!important}html .devr-pn{max-height:calc(100vh - 150px)}}
+html.r15d .avd>.ddm.ddr{min-width:260px}
+.dvsep{display:block;height:1px;background:#DCE8F2;margin:6px 4px}
+.avd .ddi>span{flex:1;white-space:nowrap}.avd .ddi>small{font-size:12px;color:#5F7088}
+.devr-mn{font:700 11px/18px Inter,system-ui,sans-serif;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#F2A93B;color:#13202F;text-align:center}
+summary.mebtn{list-style:none}summary.mebtn::-webkit-details-marker{display:none}
+summary.mebtn>svg{width:14px;height:14px;transform:none!important;color:#8796A8;flex:none}
+@media (max-width:760px){summary.mebtn>svg{display:none}}
+.avd>summary{position:relative}
+html:has(.wdemo:not([disabled])) .avd>summary::after{content:"";position:absolute;left:25px;top:24px;width:9px;height:9px;border-radius:50%;background:#F2A93B;border:2px solid #fff;box-sizing:content-box}
+@media (min-width:900px){
+html.r15d .own .top,html.r15d .app:not(.erp)>.topbar{height:76px!important;min-height:76px!important;padding-top:12px!important;padding-bottom:4px!important;box-sizing:border-box!important}
+html.r15d .own .tnav,html.r15d .tnav{top:76px!important}
+html.r15d .own .side.lp .brand{height:77px!important;padding-top:12px!important}
+html .devr.in,html.r15d .devr.in{top:64px!important}
+html.r15d .own details.tk-gc .gr.gh{top:138px!important}
+}
+</style>
 </body></html>
