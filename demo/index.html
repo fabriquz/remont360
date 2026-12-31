@@ -3703,7 +3703,7 @@ Remont360: ______________`]];
 "Mülk sahibi":["Mulk egasi","Собственник","Property owner"],"Yetki verilen kişi":["Vakolat berilgan shaxs","Доверенное лицо","Authorised person"],"Mimar":["Arxitektor","Архитектор","Architect"],"Ürün ve hizmet":["Mahsulot va xizmat","Товары и услуги","Products and services"],
 "Banka":["Bank","Банк","Bank"],"Sigorta":["Sug'urta","Страхование","Insurance"],"Ekip lideri":["Brigadir","Бригадир","Team lead"],"Usta":["Usta","Мастер","Craftsman"],"Proje yöneticisi":["Loyiha menejeri","Менеджер проекта","Project manager"],
 "Müşteri":["Mijoz","Клиент","Customer"],"Partner":["Hamkor","Партнёр","Partner"],"Uygulayıcı":["Ijrochi","Исполнитель","Contractor"],"Yönetim":["Boshqaruv","Управление","Management"],"Finans":["Moliya","Финансы","Finance"],"Admin":["Admin","Админ","Admin"],
-"Demoyu sıfırla":["Demoni qayta boshlash","Сбросить демо","Reset demo"],"Demo verilerini sıfırla":["Demo ma'lumotlarini qayta boshlash","Сбросить демо-данные","Reset demo data"],"Demo verileri sıfırlansın mı?":["Demo ma'lumotlari qayta boshlansinmi?","Сбросить демо-данные?","Reset the demo data?"],"Yaptığınız tüm değişiklikler silinir. Örnek veriler geri gelir, adımlar baştan başlar.":["Siz kiritgan barcha o'zgarishlar o'chiriladi. Namuna ma'lumotlar qaytadi, qadamlar boshidan boshlanadi.","Все ваши изменения будут удалены. Вернутся примерные данные, шаги начнутся сначала.","All your changes will be deleted. Sample data comes back and the steps start over."],"Vazgeç":["Bekor qilish","Отмена","Cancel"],"Sıfırla":["Qayta boshlash","Сбросить","Reset"],"Demo verileri sıfırlandı":["Demo ma'lumotlari qayta boshlandi","Демо-данные сброшены","Demo data reset"],
+"Örnek veriyle doldur":["Namuna bilan to'ldirish","Заполнить примером","Fill with sample data"],"Örnek veriler dolduruldu":["Namuna ma'lumotlar to'ldirildi","Данные-примеры заполнены","Sample data filled in"],"Demoyu sıfırla":["Demoni qayta boshlash","Сбросить демо","Reset demo"],"Demo verilerini sıfırla":["Demo ma'lumotlarini qayta boshlash","Сбросить демо-данные","Reset demo data"],"Demo verileri sıfırlansın mı?":["Demo ma'lumotlari qayta boshlansinmi?","Сбросить демо-данные?","Reset the demo data?"],"Yaptığınız tüm değişiklikler silinir. Örnek veriler geri gelir, adımlar baştan başlar.":["Siz kiritgan barcha o'zgarishlar o'chiriladi. Namuna ma'lumotlar qaytadi, qadamlar boshidan boshlanadi.","Все ваши изменения будут удалены. Вернутся примерные данные, шаги начнутся сначала.","All your changes will be deleted. Sample data comes back and the steps start over."],"Vazgeç":["Bekor qilish","Отмена","Cancel"],"Sıfırla":["Qayta boshlash","Сбросить","Reset"],"Demo verileri sıfırlandı":["Demo ma'lumotlari qayta boshlandi","Демо-данные сброшены","Demo data reset"],
 "Kapat":["Yopish","Закрыть","Close"],"Geliştirici: rol değiştir":["Dasturchi: rolni almashtirish","Разработчик: сменить роль","Developer: switch role"]});
 
 /* Dijital ikiz rol çevirileri */
@@ -6934,6 +6934,61 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
   if(d.hz==="cancel"){const s=h.subs[+d.v];if(s){s.on=0;toast("Abonelik iptal edildi")}R(true);return}
   if(d.hz==="buy"){Object.keys(c).forEach(n=>{const x=hzBy(n);if(!x)return;if(x[4]!=="kez"&&x[3]!=null)h.subs.push({pid:S.pid,n,next:x[4]==="ay"?"01.01.2027":"01.12.2027",on:1});else h.ord.unshift({pid:S.pid,n,d:"Bugün",s:x[3]==null?"Teklif bekleniyor":"Planlandı"})});h.cart[S.pid]={};h.cat="abone";toast("Siparişiniz partnere gitti");R(true);return}});
 }
+
+/* ===== Örnek veriyle doldur (2026-12-31): her projede, sırası gelen adımda tek düğme. Adımı örnek veriyle doldurur (bekleme yok), sayfa dolu haliyle açık kalır; sayfanın kendi "ilerle" düğmesiyle devam edilir. Dolu adımda düğme görünmez. ===== */
+{
+ I.sihir='<path d="M4 20L15 9"/><path d="M17.5 3v4M15.5 5h4M20 11v3M18.5 12.5h3M10 3v3M8.5 4.5h3"/>';
+ const HZS=["Ev interneti 100 Mbit/s","Düzenli ev temizliği"];
+ const garMiss=pid=>DOCS.filter(x=>x[0]==="Garanti"&&x[2]===pid&&x[4]==="warn");
+ const hzHas=pid=>!!S.hz&&(S.hz.subs.some(x=>x.pid===pid&&x.on)||S.hz.ord.some(x=>x.pid===pid));
+ const grpItems=(pid,k)=>ITEMS.filter(i=>SHOP[k].grps.includes(i[0])&&cart(pid).items[i[1]]);
+ const tOpen=(p,pid)=>payWait(p).length||payBank(p).length||openIss(pid).length||chgNeed(p).length;
+ const can=(p,pid)=>{if(!p||p.done)return false;const c=cart(pid);switch(p.step){
+  case "pm":return !p.pm;
+  case "plan":return !planReady(p)||!p.files.plan;
+  case "mimar":return sc(p).mimar&&!c.mimar;
+  case "konsept":return !p.konOk;
+  case "isler":return GJ(p).some(g=>!gPick(pid,g));
+  case "mobilya":case "beyaz":return konOn(p)?konMiss(pid,p.step)>0:!grpItems(pid,p.step).length;
+  case "sepet":return konMiss(pid)>0||GJ(p).some(g=>!gPick(pid,g));
+  case "finans":return !p.bankOk;
+  case "teslim":return !!tOpen(p,pid)||!TESLIM.every(x=>S.chk[pid+x]);
+  case "kurulum":return krL(p,pid).length>0;
+  case "hizmet":return !hzHas(pid);
+  case "hazir":return garMiss(pid).length>0||!HZR.every(x=>S.chk[pid+"hz:"+x]);
+  default:return true}};
+ const pickAll=(p,pid)=>GJ(p).forEach(g=>{if(!gPick(pid,g))gSet(pid,g,gRec(g).n)});
+ const pickKon=(pid,k)=>{konInit(pid);const c=cart(pid);konSlots(pid).forEach(sl=>{if(k&&slotGrp(sl)!==k||slotItem(c,sl))return;const it=itemByName(sl.def)||ITEMS.find(i=>sl.types.includes(i[10]));if(!it)return;c.kon[sl.key]=it[1];c.items[it[1]]=(+c.items[it[1]]||0)+(sl.q||1)})};
+ const payAll=(p,pid,L)=>{const u=ux(p);L.forEach(gi=>{if(p.paid[gi])return;p.paid[gi]=1;delete u.pay[gi];addDoc("Tutanak","İş teslim tutanağı · "+WG[gi][0],pid);addDoc("Dekont","Ödeme dekontu · "+WG[gi][0],pid,"Hazır","")})};
+ const closeAll=(p,pid)=>{const u=ux(p);issOf(pid).forEach(i=>{if(i.open){i.open=false;i.fixBy=i.fixBy||"Ekip lideri"}});SF().save();u.miss={};
+  (p.reqs||[]).forEach(r=>{if(r.ph==="sent"||r.ph==="offer"){r.ph="ok";r.off=r.off||"+1 gün · +150 $";addDoc("Sözleşme","Ek protokol · "+r.t+" · Didox",pid)}})};
+ const FILL={
+  yetki(p,pid){const t=(S.auth[pid]||"Tapu").startsWith("Tapu");p.files.id=p.files.id||"pasaport-ornek.jpg";p.files.auth=p.files.auth||(t?"tapu-ornek.pdf":"noter-yetki-ornek.pdf");demoDo(pid,"yetki")},
+  pm(p){p.pm=[esc(first(me().name))+" "+(me().name.split(" ")[1]||"").slice(0,1)+".","Kendisi"]},
+  plan(p,pid){if(!p.files.plan){p.files.plan="kat-plani-ornek.pdf";addDoc("Plan ve konsept","Mimari kat planı",pid,"Yüklendi")}
+   p.photos=p.photos||{};mdR(p).forEach(r=>{if(!p.photos[r.i])p.photos[r.i]="px:"+(MDP[r.ty]||MDP.salon)});addDoc("Plan ve konsept","Mevcut durum fotoğrafları",pid,"Yüklendi");phDone(pid)},
+  mimar(p,pid){cart(pid).mimar=ARCHS[0].n;setStep(pid,"konsept");p.konOk=false;demoDo(pid,"konsept")},
+  konsept(p,pid){demoDo(pid,"konsept")},
+  isler(p,pid){pickAll(p,pid);S.gis=S.gis||{};const G=GJ(p);S.gis[pid]=G[G.length-1]},
+  mobilya(p,pid){if(konOn(p))pickKon(pid,p.step);else ITEMS.filter(i=>SHOP[p.step].grps.includes(i[0])).slice(0,3).forEach(i=>cart(pid).items[i[1]]=1)},
+  sepet(p,pid){pickAll(p,pid);if(konOn(p))pickKon(pid)},
+  finans(p,pid){demoDo(pid,"banka")},
+  sozlesme(p,pid){CONTR(p).forEach(x=>{if(!cSigned(pid,x.k)){S.sign[pid+"|"+x.k]=1;addDoc("Sözleşme",cTitle(x),pid)}});setStep(pid,"takip");if(!p.day)p.day=1;note(pid,"Tüm sözleşmeler imzalandı. İş takibi başladı","ok","takip")},
+  /* uygulama: ilk basışta iş ortası (8. gün, ilerlemeler görünür), ikincide tüm işler biter */
+  takip(p,pid){const u=ux(p);const mid=(p.day||0)<6;closeAll(p,pid);if(mid)p.day=8;else{p.day=15;p.late=null;setStep(pid,"teslim")}
+   for(let d=1;d<=p.day;d++)u.rep[d]="seen";payAll(p,pid,JI(p).filter(gi=>jobSt(p,gi).done));
+   if(window.__tkop)delete window.__tkop[pid];if(!mid)note(pid,"Tüm işler bitti. Teslim kontrolüne geçin","warn","teslim","teslim")},
+  teslim(p,pid){closeAll(p,pid);payAll(p,pid,JI(p));TESLIM.forEach(x=>S.chk[pid+x]=true)},
+  kurulum(p,pid){const u=ux(p);krL(p,pid).forEach(x=>u.kr[x.key]=4);garItems(pid).forEach(t=>addDoc("Garanti",t,pid,"Geçerli","ok"));addDoc("Tutanak","Ürün teslim ve kurulum tutanağı",pid);setStep(pid,"hizmet");note(pid,"Tüm ürünler kuruldu, garanti belgeleri yüklendi","ok","kurulum")},
+  hizmet(p,pid){const o=/Ofis/i.test(p.k);S.hz.subs.push({pid,n:o?"Ofis interneti 300 Mbit/s":HZS[0],next:"01.01.2027",on:1},{pid,n:HZS[1],next:"01.01.2027",on:1});S.hz.ord.unshift({pid,n:"İnşaat sonrası temizlik",d:"Bugün",s:"Planlandı"});S.hz.cat="abone"},
+  hazir(p,pid){garMiss(pid).forEach(x=>addDoc("Garanti",x[1],pid,"Geçerli","ok"));HZR.forEach(x=>S.chk[pid+"hz:"+x]=true)}};
+ FILL.beyaz=FILL.mobilya;
+ const btn=cls=>`<button type="button" class="${cls}" data-doldur="${S.pid}">${ic("sihir")}<span>Örnek veriyle doldur</span></button>`;
+ const VPD=V.prop;V.prop=()=>{const h=VPD();const p=P();return stOf(S.tab)===p.step&&can(p,S.pid)?h.replace('<div class="acts">','<div class="acts">'+btn("btn ghost sm doldur")):h};
+ const VMD=V.mulk;V.mulk=()=>{const h=VMD();return can(P(),S.pid)?h.replace('<button class="ps-go"',btn("btn ghost doldur")+'<button class="ps-go"'):h};
+ document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("[data-doldur]");if(!el||!document.querySelector(".own"))return;const pid=el.dataset.doldur,p=PROPS[pid];if(!can(p,pid))return;
+  S.pid=pid;if(S.r!=="prop"||stOf(S.tab)!==p.step)S.tab=p.step;const go_=S.r!=="prop";S.r="prop";S.sheet=null;FILL[p.step](p,pid);R(!go_);toast("Örnek veriler dolduruldu")});
+}
 return {html};})();
 
 /* ===== Mimar: talep → plan ve mevcut durum fotoğrafları → konsept → iş sırası (mimarın sorumluluğu) → mülk sahibi onayı ===== */
@@ -7570,6 +7625,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelect
  document.addEventListener("scroll",ev=>{if(ev.target&&ev.target.id==="slides")upd()},true);
 })();
 </script>
+<style id="r360-doldur">
+html.r360q.r360q.r360q.r360q .own .btn.doldur{border:1.5px dashed #7FB0E0!important;color:#1859C9!important;gap:7px;white-space:nowrap}.own .btn.doldur svg{width:16px;height:16px;flex:none}
+.own .ps2-top .btn.doldur{height:46px;flex:none}
+@media(max-width:760px){.own .ps2-top .btn.doldur{width:100%;justify-content:center}}
+</style>
 <style id="r15-sade">
 /* Sadeleştirme (2026-12-06) */
 .wdemo,.own .wdemo,.fillbtn.wdemo{display:none!important}
