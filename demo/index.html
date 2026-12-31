@@ -6827,6 +6827,11 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
  const pbar=(pc,lbl)=>`<div class="erp-pg"><span>${lbl}</span><b>%${pc}</b><div class="erp-pb"><i style="width:${pc}%"></i></div></div>`;
  const head=(i,t,d,right="")=>`<div class="erp-h"><span class="erp-hi">${ic(i)}</span><div class="erp-ht"><h1>${t}</h1>${d?`<p class="erp-d">${d}</p>`:""}</div>${right?`<div class="erp-ha">${right}</div>`:""}</div>`;
  /* Ana sayfa (sade): 4 sayı kartı, Bekleyen işler 2 sütun tek satır (ilk 6, gerisi "Tümünü gör"), geciken iş ilk kırmızı satır, küçük proje kartları */
+ /* 2026-12-31: proje kartında hız (Zamanında / 1 gün geride / Sırada / Bitti) + süren her işin yüzdesi ve hızı; hesap 4.1 İş takvimi ile aynı (jobSt) */
+ const hPc=(k,l)=>`<span class="hpc ${k}">${l}</span>`;
+ const hJobs=p=>isTk(p)&&p.day&&!p.done?JI(p).map(gi=>[gi,jobSt(p,gi)]).filter(([,x])=>!x.done&&x.pc):[];
+ const hPace=p=>p.done?hPc("ok","Bitti"):!begun(p)||isTk(p)&&!p.day?hPc("pl","Sırada"):hJobs(p).some(([,x])=>x.k==="bad")?hPc("bad","1 gün geride"):hPc("go","Zamanında");
+ const hRows=p=>{const R=hJobs(p);return R.length?`<span class="hjs">${R.map(([gi,x])=>{const b=x.k==="bad";return `<span class="hj ${b?"bad":"go"}"><span class="hjn"><span>${WG[gi][0]}</span><b>%${x.pc}</b></span><span class="hjb"><span class="erp-mb"><i style="width:${x.pc}%"></i></span>${hPc(b?"bad":"go",b?"1 gün geride":"Zamanında")}</span></span>`}).join("")}</span>`:""};
  V.home=()=>{const L=Object.entries(PROPS);const pd=pending();const act=L.filter(([,p])=>!p.done).length;const inTk=L.filter(([,p])=>!p.done&&p.step==="takip").length;
   const lt=L.filter(([id,p])=>p.step==="takip"&&p.late!=null&&jobSt(p,p.late).k==="bad");
   const avg=L.length?Math.round(L.reduce((a,[,p])=>a+(p.done?100:pct(p)),0)/L.length):0;
@@ -6836,7 +6841,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-pkgnew],[
    .concat(pd.map(([n,t,p,tb])=>{const T0=tabT(tb);return rw(p?gop(p,tb):'data-sheet="notifs"',T0?T0[2]:"r:bildirim",t,p?esc(PROPS[p].t):"Tüm projeler",n>1?`<span class="erp-pill">${n}</span>`:"")}));
   const MX=6;const more=rows.length-MX;
   const bk=`<section class="erp-c"><header>${ic("r:kontrol-listesi")}<b>Bekleyen işler</b><em>${rows.length}</em></header>${rows.length?`<div class="erp-qg">${rows.slice(0,MX).join("")}</div>${more>0?`<details class="erp-more"><summary>Tümünü gör (${rows.length})</summary><div class="erp-qg">${rows.slice(MX).join("")}</div></details>`:""}`:`<div class="erp-e">${ic("check")}<span>Bekleyen iş yok.</span></div>`}</section>`;
-  const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header><div class="erp-ps">${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-p" style="--pc:${pcol(id)}" data-go="mulk" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><small>${stepName(p)}</small><span class="erp-mb"><i style="width:${pc}%"></i></span></span><em>%${pc}</em></button>`}).join("")}</div></section>`;
+  const pj=`<section class="erp-c"><header>${ic("r:projeler")}<b>Projelerim</b><em>${L.length}</em></header><div class="erp-ps">${L.map(([id,p])=>{const pc=p.done?100:pct(p);return `<button class="erp-p" style="--pc:${pcol(id)}" data-go="mulk" data-pid="${id}" data-tab="${ptab(id,p)}"><span class="erp-ri erp-pi">${ic("r:"+kindI(p))}</span><span class="erp-rt"><b>${esc(p.t)}</b><span class="hst"><small>${stepName(p)}</small>${hPace(p)}</span><span class="erp-mb"><i style="width:${pc}%"></i></span></span><em>%${pc}</em>${hRows(p)}</button>`}).join("")}</div></section>`;
   return `<div class="erp-pg-wrap">${head("r:ana-sayfa",`Merhaba, ${__FIRST()}`,"")}${kpi}${bk}${pj}</div>`};
  /* Proje özeti v2 (2026-12-06, sade): en üstte tek mesaj "Sıradaki iş" + büyük Devam et, altında ince ilerleme çubuğu (gruplar zaten üst menüde); Mülk bilgileri ve Tapu ve yetki kartları kapalı tek "Mülk bilgileri" satırında (hiçbiri silinmedi). */
  {const VM=V.mulk;V.mulk=()=>{const h=VM();const p=P(),id=S.pid;const si=SK.indexOf(p.step);const pc=p.done?100:pct(p);
@@ -7798,6 +7803,14 @@ details.erp-more{border-top:1px solid #EEF2F7}details.erp-more>summary{list-styl
 details.erp-more[open]>summary{display:none}details.erp-more .erp-qg{padding-top:0}
 .erp-ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px 12px}
 .erp-p{position:relative;display:flex;align-items:center;gap:10px;min-width:0;border:1px solid #E6EEF6;border-radius:9px;background:#fff;padding:9px 11px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+/* 2026-12-31 Ana sayfa: ilerleme hızı */
+.erp-p{flex-wrap:wrap;align-content:flex-start}.erp-p .erp-rt{flex:1 1 0}
+.hst{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;min-width:0}.hst small{min-width:0;max-width:100%}
+.hpc{flex:none;font:600 12px Inter,system-ui,sans-serif;color:#54677B;white-space:nowrap}.hpc.go,.hpc.ok{color:#0D6B45}.hpc.bad{color:#C0392B}
+.hjs{flex:0 0 100%;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E6EEF6;padding-top:8px}
+.hj{display:block;--pc:#1F9D6B}.hj.bad{--pc:#D93A30}
+.hjn{display:flex;justify-content:space-between;gap:8px;font:500 13px/1.3 Inter,system-ui,sans-serif;color:#13202F}.hjn b{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.hjb{display:flex;align-items:center;gap:8px}.hjb .erp-mb{flex:1;margin-top:0}
 .erp-p:hover{border-color:#9CC6EC}.erp-p>em{position:absolute;top:8px;right:10px;font:700 13px Inter,system-ui,sans-serif;font-style:normal;color:#13202F}.erp-p .erp-rt b{padding-right:36px;font-size:14px}.erp-p .erp-mb{max-width:none}
 @media (max-width:1100px){.erp-ps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.erp-qg{grid-template-columns:minmax(0,1fr)}.erp-q small{display:none}}
