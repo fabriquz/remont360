@@ -4487,7 +4487,7 @@ const DOOR_DEF={CUSTOMER:"u1",PARTNER:"u3",CONTRACTOR:"u5"};
 function phoneLogin(g){const el=document.getElementById("ephone");const n=((el&&el.value)||"").replace(/\D/g,"").replace(/^998/,"");let id=DEMO_PH[n];const u=id&&U(id);if(!u||u.group!==g)id=DOOR_DEF[g];return id}
 function viewEnter(){
   if(!(V.adm||/yonetim|admin/.test(location.hash))){const g=DOORS.some(x=>x[0]===V.eg)?V.eg:"CUSTOMER";const D=DOORS.find(x=>x[0]===g);
-  return `<div class="site enter ent"><header class="snav"><button class="brand" data-act="site">${logo()}${WORD}</button><div class="tright">${langBtn()}</div></header>
+  return `<div class="site enter ent"><header class="snav"><button class="brand" data-act="site">${logo()}${WORD}</button><div class="tright">${DEVR.site()}${langBtn()}</div></header>
   <div class="ebox dbox"><div class="ehead"><h1 data-act="admtap">Platforma giriş</h1></div>
   <div class="doors">${DOORS.map(([k,t,s,i])=>`<button class="door" data-act="egroup" data-v="${k}" aria-pressed="${k===g}"><span class="dico">${ic(i)}</span><b>${t}</b><small>${s}</small></button>`).join("")}</div>
   <label class="dph"><span>Telefon numarası</span><input id="ephone" inputmode="tel" value="${D[4]}"></label>
@@ -5038,7 +5038,7 @@ function render(keep){
   root.innerHTML=`<div class="app">
    ${sideHTML()}
    <header class="topbar"><button class="brand" data-act="site" title="Tanıtım sitesi">${logo()}${WORD}</button><h2 class="k-title">${V.route==="home"?"":titleOf()}</h2>
-    <div class="tright">${langBtn()}<button class="fillbtn wdemo" data-act="fill" title="Bu sayfayı örnek veriyle doldur">${ic("wand")}<span class="fl">Örnekle doldur</span><span class="fs">Doldur</span></button>
+    <div class="tright">${DEVR.site()}${langBtn()}<button class="fillbtn wdemo" data-act="fill" title="Bu sayfayı örnek veriyle doldur">${ic("wand")}<span class="fl">Örnekle doldur</span><span class="fs">Doldur</span></button>
     <button class="iconbtn" data-act="go" data-r="notifs" aria-label="Bildirimler" aria-current="${V.route==="notifs"}">${ic("bell")}${nU?`<span class="nb">${nU>9?"9+":nU}</span>`:""}</button>
     <details class="tnd avd"><summary class="mebtn" title="Profil"><span class="avatar">${initials(u.name)}</span><span class="mename"><b>${esc(first(u.name))}</b><small>${GROUP_TR[u.group]}</small></span>${ic("chev")}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button>${DEVR.items()}</div></details></div></header>
    ${k6Nav()}
@@ -6516,7 +6516,7 @@ function topNav(){const si=SK.indexOf(P().step);const cu=S.r==="prop"?S.tab:null
   `</nav>`}
 const bankChip=()=>`<button class="bchip" ${go("finans")}><span><small>Bankada güvende</small><b>${cur(inBank())}</b></span><span class="bi">${ic("r:bankada-para")}</span></button>`;
 function html(ov){try{uxSweep()}catch(e){}OVR=ov!=null;if(S.r==="prop"&&tabLocked(P(),S.tab))S.tab=P().step;if(S.r==="prop"){S.lt=S.lt||{};S.lt[S.pid]=S.tab}syncHash();return `<div class="app${S.lpc?" lpc":""}" style="--pc:${pcol(S.pid)}">${side()}<div><header class="top"><span class="mbrand">${LOGO("lg2")}<span>Remont<i>360</i></span></span><h2>${S.r==="home"||S.r==="prop"||S.r==="mulk"||ov?"":title()}</h2>
- ${__LANG()}<button class="tb" data-sheet="notifs" aria-label="Bildirimler">${ic("bell")}${unread()?`<span class="nb">${unread()}</span>`:""}</button><details class="tnd avd"><summary class="av" title="Profil">${__INI()}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><button class="ddi" ${go("docs")}>${ic("doc")}<span>Belgelerim</span></button><button class="ddi" ${go("finans")}>${ic("r:bankada-para")}<span>Finans</span></button><button class="ddi" ${go("garanti")}>${ic("shield")}<span>Garanti merkezi</span></button><button class="ddi" ${go("destek")}>${ic("help")}<span>Destek</span></button>${DEVR.items()}</div></details></header>${ctx()==="genel"?`<nav class="tnav"><span class="tgen">${ic("r:bina")}<b>Tüm mülkler</b><small>Bir projeyle çalışmak için soldan seçin</small></span></nav>`:topNav()}
+ ${DEVR.site()}${__LANG()}<button class="tb" data-sheet="notifs" aria-label="Bildirimler">${ic("bell")}${unread()?`<span class="nb">${unread()}</span>`:""}</button><details class="tnd avd"><summary class="av" title="Profil">${__INI()}</summary><div class="ddm ddr"><button class="ddi" data-act="go" data-r="profile">${ic("r:profil")}<span>Profil</span></button><button class="ddi" ${go("paket")}>${ic("r:paketler")}<span>Paketler</span></button><button class="ddi" ${go("docs")}>${ic("doc")}<span>Belgelerim</span></button><button class="ddi" ${go("finans")}>${ic("r:bankada-para")}<span>Finans</span></button><button class="ddi" ${go("garanti")}>${ic("shield")}<span>Garanti merkezi</span></button><button class="ddi" ${go("destek")}>${ic("help")}<span>Destek</span></button>${DEVR.items()}</div></details></header>${ctx()==="genel"?`<nav class="tnav"><span class="tgen">${ic("r:bina")}<b>Tüm mülkler</b><small>Bir projeyle çalışmak için soldan seçin</small></span></nav>`:topNav()}
  <main class="main"><div class="wrap">${ov!=null?ov:(V[S.r]||V.home)()}</div></main></div></div>
  <nav class="tabbar">${[["home","Ana sayfa","home"],["props","Mülklerim","folder"],["drawer","Modüller","flow"],["profile","Profil","user"]].map(([k,t,i])=>k==="profile"?`<button data-act="go" data-r="profile">${ic(i)}${t}</button>`:k==="drawer"?`<button data-drawer="1" aria-current="${S.r==="prop"}">${ic(i)}${t}</button>`:`<button ${go(k)} aria-current="${navKey()===k}">${k==="home"&&pending().length?'<span class="dotb"></span>':""}${ic(i)}${t}</button>`).join("")}</nav>
  ${S.drawer?`<div class="drawer" data-drawer="0"><div class="in"><div class="brand">${LOGO("lg3")}<div><b>Remont<i>360</i></b><small>Modüller</small></div></div>${menuHTML()}</div></div>`:""}
@@ -7292,7 +7292,7 @@ return {html};})();
 }
 /* ============ Geliştirici: rol değiştir (yalnız geliştirme süresince; kaldırmak için DEV_ROLES=false) ============ */
 const DEV_ROLES=true;
-const DEVR=(function(){if(!DEV_ROLES)return {paint(){},items(){return ""}};
+const DEVR=(function(){if(!DEV_ROLES)return {paint(){},items(){return ""},site(){return ""}};
  const own=u=>S.projects.some(p=>(p.members[u.id]||[]).includes("owner"));
  const ok=k=>u=>O(u.org)?.kind===k;
  const G=[["Müşteri","r:giris-musteri",[["r:mulk-sahibi","Mülk sahibi",u=>u.group==="CUSTOMER"&&!u.hide&&own(u)],["r:yetki-verilen-kisi","Yetki verilen kişi",u=>u.group==="CUSTOMER"&&!u.hide&&!own(u)]]],
@@ -7329,6 +7329,8 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){},items(){return ""}};
  setInterval(()=>{const f=el.querySelector(".devr-fab");if(!f)return;const n=dms().length;const mn=document.querySelector(".devr-mn");if(mn){mn.hidden=!n;if(mn.textContent!==String(n))mn.textContent=n}let b=f.querySelector(".devr-n");if(!n){if(b)b.remove();return}if(!b){b=document.createElement("em");b.className="devr-n";f.appendChild(b)}if(b.textContent!==String(n))b.textContent=n},800);
  /* Rol ve sıfırlama sağ üstteki profil menüsünde (2027-01-01); profil düğmesi olmayan giriş ekranında ayrı düğme kalır */
  function items(){const w=where(cur());return `<i class="dvsep"></i><button class="ddi" data-dvo="t">${ic("users")}<span>Rol değiştir</span>${w?`<small>${G[w[0]][2][w[1]][1]}</small>`:""}<em class="devr-mn" hidden></em></button><button class="ddi" data-dvo="rst">${ic("r:sifirla")}<span>Demoyu sıfırla</span></button>`}
+ /* Tanıtım sitesi: üst şeritte tek dokunuş, tüm roller (sistem bitene kadar; DEV_ROLES=false ile kalkar) */
+ const site=()=>`<button class="erp-hb devr-web" data-act="site" title="Tanıtım sitesi" aria-label="Tanıtım sitesi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i3b" x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17"/><path class="i3k" d="M7 13h5M7 16h3"/><rect class="i3a" x="14.5" y="12.5" width="3" height="3.5" rx=".6"/></svg><span>Tanıtım sitesi</span></button>`;
  const shut=()=>{if(!open)return;open=false;try{sessionStorage.setItem("r15-dev","0")}catch(_){}paint()};
  const toggle=()=>{open=!open;if(open){const w=where(cur());og=w?w[0]:-1;ot=w?w.join("-"):"";q=""}try{sessionStorage.setItem("r15-dev",open?"1":"0")}catch(_){}};
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dvo]");
@@ -7338,7 +7340,7 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){},items(){return ""}};
  function paint(){const c=cur();el.classList.toggle("in",!!c&&!!document.querySelector(".avd"));const w=where(c);let curT="Giriş yapılmadı";if(w)curT=`${G[w[0]][0]} · ${G[w[0]][2][w[1]][1]}`;
   el.innerHTML=`<button class="devr-rst" data-dv="rst" title="Demo verilerini sıfırla">${ic("r:sifirla")}<span>Demoyu sıfırla</span></button><button class="devr-fab" data-dv="t" aria-expanded="${open}" title="Geliştirici: rol değiştir">${ic("users")}<span><small>Geliştirici</small><b>${curT}</b></span></button>`+(open?`<div class="devr-pn" role="dialog" aria-label="Rol değiştir"><div class="devr-hd"><b>Rol değiştir</b><small>Grup › tür › kullanıcı</small><button class="devr-x" data-dv="t" aria-label="Kapat">×</button></div>${dmHTML()}
    ${G.map(([g,gi,T],n)=>{const op=og===n;const tot=T.reduce((a,_,t)=>a+users(n,t).length,0);return `<div class="devr-g${op?" op":""}"><button class="devr-gh" data-dv="g" data-n="${n}" aria-expanded="${op}">${ic(gi)}<span>${g}</span>${w&&w[0]===n?`<i class="devr-dot"></i>`:""}<small>${tot}</small><b class="devr-ch">›</b></button>${op?`<div class="devr-gb">${T.map(([i,t],ti)=>{const key=n+"-"+ti;const to=ot===key;const cnt=users(n,ti).length;return `<div class="devr-t${to?" op":""}"><button class="devr-th" data-dv="ty" data-k="${key}" aria-expanded="${to}">${ic(i)}<span>${t}</span>${w&&w[0]===n&&w[1]===ti?`<i class="devr-dot"></i>`:""}<small>${cnt}</small><b class="devr-ch">›</b></button>${to?`<div class="devr-tb">${cnt>5?`<label class="devr-s">${ic("search")}<input id="devr-q" type="search" placeholder="Kullanıcı ara…" value="${esc(q)}" autocomplete="off"></label>`:""}<div class="devr-l" data-n="${n}" data-t="${ti}">${listHTML(n,ti)}</div></div>`:""}</div>`}).join("")}</div>`:""}</div>`}).join("")}
-   <div class="devr-ft"><button data-dv="giris">Giriş ekranı</button><button data-dv="site">Tanıtım sitesi</button></div></div>`:"");
+   <div class="devr-ft"><button data-dv="giris">Giriş ekranı</button></div></div>`:"");
   if(S.lang&&S.lang!=="tr")R360I18N.apply(el,S.lang)}
  el.addEventListener("input",e=>{if(e.target.id!=="devr-q")return;q=e.target.value;const l=el.querySelector(".devr-l");if(l){l.innerHTML=listHTML(+l.dataset.n,+l.dataset.t);if(S.lang&&S.lang!=="tr")R360I18N.apply(l,S.lang)}});
  el.addEventListener("click",e=>{const b=e.target.closest("[data-dv]");if(b){e.stopPropagation();const v=b.dataset.dv;
@@ -7353,7 +7355,7 @@ const DEVR=(function(){if(!DEV_ROLES)return {paint(){},items(){return ""}};
    paint();return}
   if(e.target.closest("[data-act=login]")){open=false;try{sessionStorage.setItem("r15-dev","0")}catch(_){}
    setTimeout(()=>{window.scrollTo({top:0,behavior:"instant"});paint()},0)}});
- return {paint,items}})();
+ return {paint,items,site}})();
 /* ===== Sadeleştirme (2026-12-06): uygulayıcı, partner, yönetim ===== */
 {
  const hintK=t=>`<details class="shint"><summary aria-label="Bilgi" title="Bilgi">i</summary><div class="shint-b">${t}</div></details>`;
@@ -8746,5 +8748,10 @@ html.r15d .own .side.lp .brand{height:77px!important;padding-top:12px!important}
 html .devr.in,html.r15d .devr.in{top:64px!important}
 html.r15d .own details.tk-gc .gr.gh{top:138px!important}
 }
+.devr-web{white-space:nowrap}
+/* giriş ekranı: dil ve site düğmeleri Rol/Sıfırla düğmelerinin altında kalmasın */
+.site.enter .snav .tright:has(.devr-web){margin-right:290px;position:relative;top:10px}
+@media (max-width:760px){.site.enter .snav .tright:has(.devr-web){margin-right:84px;top:4px}}
+.devr-web svg{color:#12395E!important}
 </style>
 </body></html>
